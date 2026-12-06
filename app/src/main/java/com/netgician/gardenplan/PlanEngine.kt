@@ -328,7 +328,7 @@ class Garden(val plan: Plan, val frost: Frost) {
             val ovs = plan.overrides.filter { it.year == year && it.task == t.id }
             if (ovs.any { it.action == "skip" }) continue
             var title = t.title
-            var how = t.how
+            var how = listOfNotNull(t.how.ifBlank { null }, t.note?.ifBlank { null }).joinToString(" ")
             var crops = t.crops
             var seeds = t.seedStarts
             var taskWhere = t.where

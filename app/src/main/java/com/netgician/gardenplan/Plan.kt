@@ -292,7 +292,7 @@ class Plan(
                 where = o.obj("where")?.let(::parseWhere),
                 kind = o.str("kind"),
                 category = o.str("category"),
-                fromYear = o.int("fromYear") ?: 2028,
+                fromYear = o.int("fromYear") ?: o.int("onlyYear") ?: 2028,
                 onlyYear = o.int("onlyYear"),
                 intervalYears = o.int("intervalYears") ?: if (o.bool("every2to3Years") == true) 2 else null,
                 note = o.str("note"),

@@ -179,11 +179,22 @@ class PlanEngineTest {
 
     @Test fun realRepeatingJobsStayInsideTheirWindows() {
         for (t in plan.tasks.filter { it.repeatDays.isNotEmpty() }) {
-            val (s, e) = garden.range(t.start, t.end, 2028)
-            val occ = garden.occurrences(2028).filter { it.series == t.id }
+            val y = t.onlyYear ?: 2028
+            val (s, e) = garden.range(t.start, t.end, y)
+            val occ = garden.occurrences(y).filter { it.series == t.id }
             assertTrue(t.id, occ.isNotEmpty())
             assertTrue(t.id, occ.all { it.on in s..e && it.on.dayOfWeek in t.repeatDays })
         }
+    }
+
+    @Test fun bugCheckInThePlan() {
+        val bugs2028 = garden.occurrences(2028).filter { it.series == "apr-bug-check" }
+        assertEquals(61, bugs2028.size)
+        assertEquals(LocalDate.of(2028, 4, 1), bugs2028.first().on)
+        assertEquals(LocalDate.of(2028, 10, 28), bugs2028.last().on)
+        val bugs2027 = garden.occurrences(2027).filter { it.series == "aug-bug-check-2027" }
+        assertEquals(LocalDate.of(2027, 8, 18), bugs2027.first().on)
+        assertTrue(garden.occurrences(2028).none { it.series == "aug-bug-check-2027" })
     }
 
     @Test fun versionParsing() {

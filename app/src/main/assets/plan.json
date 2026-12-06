@@ -3225,6 +3225,112 @@
    }
   },
   {
+   "id": "mar-net-brassicas",
+   "month": 3,
+   "title": "Net the spring cabbage and broccoli",
+   "how": "The same day you set them out: push hoops into the west bed of this year's sweet-potato row every 3-4 ft, pull insect netting over them and weigh the edges down. Keep it on until harvest.",
+   "window": {
+    "start": {
+     "md": "03-01",
+     "anchor": "lastFrost",
+     "offsetDays": -31,
+     "relative": "about 4 weeks before last frost"
+    },
+    "end": {
+     "md": "03-15",
+     "anchor": "lastFrost",
+     "offsetDays": -17,
+     "relative": "about 2 weeks before last frost"
+    }
+   },
+   "crops": [
+    "broccoli",
+    "cabbage"
+   ],
+   "where": {
+    "group": "sweetPotato",
+    "season": "spring",
+    "bed": "W"
+   },
+   "kind": "pests",
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "03-01",
+    "anchor": "lastFrost",
+    "offsetDays": -31,
+    "relative": "about 4 weeks before last frost"
+   }
+  },
+  {
+   "id": "apr-bug-check",
+   "month": 4,
+   "title": "Bug check",
+   "how": "Walk the beds and look under the leaves. Pick off hornworms, squash bugs and their bronze egg clusters, and the yellow bean beetle larvae; the hens will eat what you pick. Knock aphids off with a hard spray from the hose. Leave any hornworm carrying white cocoons: a wasp has already got it. Most bugs are harmless or helpful.",
+   "window": {
+    "start": {
+     "md": "04-01",
+     "anchor": "lastFrost",
+     "offsetDays": 0,
+     "relative": "on the last frost date"
+    },
+    "end": {
+     "md": "10-31",
+     "anchor": "firstFrost",
+     "offsetDays": -5,
+     "relative": "5 days before first frost"
+    }
+   },
+   "repeat": {
+    "daysOfWeek": [
+     "WED",
+     "SAT"
+    ]
+   },
+   "kind": "pests",
+   "fromYear": 2028,
+   "note": "If caterpillars or aphids get ahead of you: Bt (caterpillars only) or insecticidal soap (aphids) are low-toxicity organic backups. They are still sprays, so use them only when hand-picking can't keep up.",
+   "category": "upkeep",
+   "notifyOn": null
+  },
+  {
+   "id": "apr-net-squash",
+   "month": 4,
+   "title": "Net the squash",
+   "how": "When you sow the squash in this year's tomato-row east bed, set hoops over the squash strip only (not over the cucumber trellis), cover with insect netting and weigh the edges down.",
+   "window": {
+    "start": {
+     "md": "04-15",
+     "anchor": "lastFrost",
+     "offsetDays": 14,
+     "relative": "2 weeks after last frost"
+    },
+    "end": {
+     "md": "05-15",
+     "anchor": "lastFrost",
+     "offsetDays": 44,
+     "relative": "about 6 weeks after last frost"
+    }
+   },
+   "crops": [
+    "squash"
+   ],
+   "where": {
+    "group": "tomato",
+    "season": "summer",
+    "bed": "E"
+   },
+   "kind": "pests",
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "04-15",
+    "anchor": "lastFrost",
+    "offsetDays": 14,
+    "relative": "2 weeks after last frost"
+   }
+  },
+  {
    "id": "apr-harden-off",
    "month": 4,
    "title": "Harden off seedlings",
@@ -3509,6 +3615,43 @@
    }
   },
   {
+   "id": "may-uncover-squash",
+   "month": 5,
+   "title": "Uncover the squash when it flowers",
+   "how": "Take the netting off the squash when the first flowers open so the bees can pollinate. Store it for the fall greens.",
+   "window": {
+    "start": {
+     "md": "05-25",
+     "anchor": "lastFrost",
+     "offsetDays": 54,
+     "relative": "about 8 weeks after last frost"
+    },
+    "end": {
+     "md": "06-10",
+     "anchor": "lastFrost",
+     "offsetDays": 70,
+     "relative": "10 weeks after last frost"
+    }
+   },
+   "crops": [
+    "squash"
+   ],
+   "where": {
+    "group": "tomato",
+    "season": "summer",
+    "bed": "E"
+   },
+   "kind": "pests",
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "05-25",
+    "anchor": "lastFrost",
+    "offsetDays": 54,
+    "relative": "about 8 weeks after last frost"
+   }
+  },
+  {
    "id": "jun-dig-garlic-onions",
    "month": 6,
    "title": "Dig garlic and onions",
@@ -3729,7 +3872,7 @@
    "id": "aug-sow-carrots",
    "month": 8,
    "title": "Sow carrots",
-   "how": "Pull the bush beans, then sow carrots in 3 rows where they were, in the bean-row west bed. Keep the seedbed moist.",
+   "how": "Pull the bush beans, then sow 3 rows of carrots in their place in the bean-row west bed. Keep the seed moist.",
    "window": {
     "start": {
      "md": "08-01",
@@ -3764,7 +3907,7 @@
    "id": "aug-plant-collards-cabbage",
    "month": 8,
    "title": "Set out collards and cabbage",
-   "how": "Make room as the summer crops finish. Tomato-row west bed: pull the tomatoes, basil and marigolds; the peppers stay until frost, so plant around them. Set 16 cabbage along the north edge where the tomatoes stood (from Aug 20). East bed: pull the cucumbers and squash and plant 11 collards. Spare transplants go in the east bed.",
+   "how": "As summer crops finish: in the tomato-row west bed, pull the tomatoes, basil and marigolds and set 16 cabbage along the north edge (from Aug 20); the peppers stay until frost. East bed: pull the cucumbers and squash, plant 11 collards. Spares go in the east bed.",
    "window": {
     "start": {
      "md": "08-15",
@@ -3896,6 +4039,76 @@
     "anchor": "fixed",
     "offsetDays": null
    }
+  },
+  {
+   "id": "aug-net-fall-brassicas",
+   "month": 8,
+   "title": "Net the fall cabbage family",
+   "how": "The day each bed is planted, set hoops every 3-4 ft, cover with insect netting and weigh the edges down: both tomato-row beds and the sweet-potato-row east bed. Keep it on all fall.",
+   "window": {
+    "start": {
+     "md": "08-15",
+     "anchor": "firstFrost",
+     "offsetDays": -82,
+     "relative": "about 12 weeks before first frost"
+    },
+    "end": {
+     "md": "09-15",
+     "anchor": "firstFrost",
+     "offsetDays": -51,
+     "relative": "about 7 weeks before first frost"
+    }
+   },
+   "crops": [
+    "cabbage",
+    "broccoli",
+    "collards",
+    "kale"
+   ],
+   "where": {
+    "fallAfter": "tomato",
+    "bed": "both"
+   },
+   "kind": "pests",
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "08-15",
+    "anchor": "firstFrost",
+    "offsetDays": -82,
+    "relative": "about 12 weeks before first frost"
+   }
+  },
+  {
+   "id": "aug-bug-check-2027",
+   "month": 8,
+   "title": "Bug check",
+   "how": "Lift a corner of the netting and look under the leaves. Pick off green cabbage worms, black-and-orange harlequin bugs and their egg clusters; the hens will eat what you pick. Knock aphids off with a hard spray from the hose, then pin the netting back down.",
+   "window": {
+    "start": {
+     "md": "08-18",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "10-31",
+     "anchor": "firstFrost",
+     "offsetDays": -5,
+     "relative": "5 days before first frost"
+    }
+   },
+   "repeat": {
+    "daysOfWeek": [
+     "WED",
+     "SAT"
+    ]
+   },
+   "kind": "pests",
+   "onlyYear": 2027,
+   "firstYearOnly": true,
+   "note": "If caterpillars or aphids get ahead of you: Bt (caterpillars only) or insecticidal soap (aphids) are low-toxicity organic backups. They are still sprays, so use them only when hand-picking can't keep up.",
+   "category": "upkeep",
+   "notifyOn": null
   },
   {
    "id": "sep-set-broccoli-kale",
@@ -4992,7 +5205,7 @@
    "year": 2027,
    "task": "aug-sow-carrots",
    "action": "skip",
-   "reason": "The north-west bed gets kale instead (see First fall, 2027), since raw crops stay out of the ground until spring 2029."
+   "reason": "Kale goes in this bed instead (raw crops stay out of the ground until spring 2029)."
   },
   {
    "year": 2027,
@@ -5147,7 +5360,7 @@
    "year": 2028,
    "task": "aug-sow-carrots",
    "action": "skip",
-   "reason": "Kale goes in this bed instead (planted in September), since raw crops stay out of the ground until spring 2029."
+   "reason": "Kale goes in this bed instead (raw crops stay out of the ground until spring 2029)."
   },
   {
    "year": 2028,
@@ -5190,6 +5403,12 @@
    "task": "dec-harvest-greens",
    "action": "howReplace",
    "how": "Pick collards, kale, cabbage, broccoli and turnips as they are ready (no carrots this year)."
+  },
+  {
+   "year": 2027,
+   "task": "aug-net-fall-brassicas",
+   "action": "replaceHow",
+   "how": "Net both south-row beds, the middle-row east bed and the north-row west bed, each the day it's planted."
   },
   {
    "year": 2027,

@@ -86,6 +86,10 @@ class ScreenshotTest {
         Box(Modifier.padding(16.dp)) { NotificationPreview(job.title, job.how, "7:00 AM") }
     }
 
+    @Test fun aprilWeek() = shot("11-week-apr-2028", Tab.WEEK) {
+        WeekScreen(garden, user, LocalDate.of(2028, 4, 3), {}, {})
+    }
+
     @Test fun resetWeek() = shot("10-week-dec-2026", Tab.WEEK) {
         WeekScreen(garden, user, LocalDate.of(2026, 12, 10), {}, {})
     }
