@@ -28,6 +28,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -172,12 +176,43 @@ fun JobRow(
                 if (dayLabel != null) Text(dayLabel, fontSize = g.fsS, fontWeight = FontWeight.SemiBold, color = g.muted)
             }
             if (job.how.isNotBlank()) Text(job.how, fontSize = g.fsS, color = g.muted, lineHeight = g.fsS * 1.35f)
+            if (job.steps.isNotEmpty()) Steps(job)
+            job.note?.let { Text(it, fontSize = g.fsC, color = g.muted, lineHeight = g.fsC * 1.35f) }
             if (showChips && job.chips.isNotEmpty()) {
                 FlowRow(
                     Modifier.padding(top = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) { job.chips.forEach { Pill(it) } }
+            }
+        }
+    }
+}
+
+/** A session's steps as bullets: the first two, then "Show all N steps" (its own 48-dp target). */
+@Composable
+private fun Steps(job: Occurrence) {
+    val g = LocalGarden.current
+    var all by remember(job.key) { mutableStateOf(false) }
+    val shown = if (all || job.steps.size <= 2) job.steps else job.steps.take(2)
+    Column(Modifier.padding(top = 2.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        shown.forEach { step ->
+            Row {
+                Text("•", fontSize = g.fsS, color = g.muted, modifier = Modifier.width(14.dp))
+                Text(step, fontSize = g.fsS, color = g.muted, lineHeight = g.fsS * 1.35f)
+            }
+        }
+        if (job.steps.size > 2) {
+            Box(
+                Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button, onClick = { all = !all })
+                    .padding(horizontal = 4.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    if (all) "Show fewer steps" else "Show all ${job.steps.size} steps",
+                    fontSize = g.fsS, fontWeight = FontWeight.Bold, color = g.accent,
+                )
             }
         }
     }

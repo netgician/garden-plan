@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -29,6 +33,8 @@ data class DatedJob(val job: Occurrence, val label: String)
 data class WeekData(
     val banner: String?,
     val today: List<Occurrence>,
+    /** Not checked off, window over within the last 14 days. Shown folded under Today. */
+    val missed: List<Occurrence>,
     val week: List<DatedJob>,
     val coming: List<DatedJob>,
     val ready: List<String>,
@@ -49,15 +55,16 @@ fun nextOfEachSeries(jobs: List<Occurrence>, done: Set<String>, today: LocalDate
 
 fun buildWeek(garden: Garden, user: UserState, today: LocalDate): WeekData {
     val done = user.checked
-    val jobs = nextOfEachSeries(jobsAround(garden, today), done, today)
+    // "Ready to pick" notices aren't jobs; they only feed the Ready-to-pick line and a notification.
+    val jobs = nextOfEachSeries(jobsAround(garden, today), done, today).filterNot { it.info }
     val snoozedToday = user.snoozed.filterValues { it == today }.keys
     val todayJobs = jobs.filter { it.on == today || (it.key in snoozedToday && it.key !in done) }
     val todayKeys = todayJobs.map { it.key }.toSet()
     val weekEnd = today.plusDays(6)
     val week = ArrayList<DatedJob>()
-    // Missed in the last two weeks, still open.
-    jobs.filter { it.key !in done && it.key !in todayKeys && it.end < today && it.end >= today.minusDays(14) }
-        .forEach { week += DatedJob(it, "Missed") }
+    // Missed: window (or one-time date) ended in the last 14 days and still open.
+    val missed = jobs.filter { it.key !in done && it.key !in todayKeys && it.end < today && it.end >= today.minusDays(14) }
+        .sortedBy { it.end }
     // Due earlier, still open, window not over yet.
     jobs.filter { it.key !in done && it.key !in todayKeys && it.on < today && it.end >= today }
         .sortedBy { it.end }
@@ -66,7 +73,7 @@ fun buildWeek(garden: Garden, user: UserState, today: LocalDate): WeekData {
         .forEach { week += DatedJob(it, it.on.format(WEEKDAY_NUM)) }
     val coming = jobs.filter { it.on > weekEnd && it.on <= today.plusDays(21) }
         .map { DatedJob(it, it.on.format(SHORT_DAY)) }
-    return WeekData(banner(garden, today), todayJobs, week, coming, garden.readyToPick(today))
+    return WeekData(banner(garden, today), todayJobs, missed, week, coming, garden.readyToPick(today))
 }
 
 fun banner(garden: Garden, today: LocalDate): String? {
@@ -97,6 +104,7 @@ fun WeekScreen(
 ) {
     val g = LocalGarden.current
     val data = buildWeek(garden, user, today)
+    var showMissed by remember { mutableStateOf(false) }
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
@@ -115,6 +123,20 @@ fun WeekScreen(
         data.today.forEach { job ->
             item(key = "t-" + job.key) {
                 JobRow(job, job.key in user.checked, { onToggle(job.key) }, showChips = true, modifier = Modifier.card(g))
+            }
+        }
+        if (data.missed.isNotEmpty()) item {
+            val n = data.missed.size
+            Column(Modifier.fillMaxWidth().card(g)) {
+                SettingsRow(
+                    "$n earlier ${if (n == 1) "job" else "jobs"} not checked off",
+                    value = if (showMissed) "Hide" else "Show",
+                    onClick = { showMissed = !showMissed },
+                )
+                if (showMissed) data.missed.forEach { job ->
+                    Divider()
+                    JobRow(job, job.key in user.checked, { onToggle(job.key) }, dayLabel = job.end.short(), inset = true)
+                }
             }
         }
         if (data.ready.isNotEmpty()) item {

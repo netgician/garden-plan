@@ -153,7 +153,9 @@ fun CropDetailScreen(garden: Garden, today: LocalDate, cropId: String, onBack: (
                         Swatch(r.window.type, Modifier.padding(top = 4.dp))
                         val what = when (r.window.type) { 'S' -> "Start indoors"; 'P' -> "Plant out"; else -> "Pick" }
                         val dates = if (r.start == r.end) r.start.short() else "${r.start.short()} to ${r.end.short()}"
-                        val rel = r.window.start.relative?.let { ", $it" } ?: ""
+                        val rel = r.window.start.relative?.takeIf { r.window.start.anchor != Anchor.FIXED }?.let {
+                            " (starts ${if (it.first().isDigit()) "about $it" else it})"
+                        } ?: ""
                         Text(
                             "$what $dates$rel", fontSize = g.fsS, color = g.ink, lineHeight = g.fsS * 1.3f,
                         )

@@ -107,17 +107,21 @@ object Reminders {
             val id = j.key.hashCode()
             val closing = j.on != today && user.snoozed[j.key] != today
             val title = if (closing) "${j.title} (by ${j.end.short()})" else j.title
-            val n = NotificationCompat.Builder(context, CH_JOBS)
+            val body = (listOf(j.how) + j.steps.map { "• $it" }).filter { it.isNotBlank() }.joinToString("\n")
+            val b = NotificationCompat.Builder(context, CH_JOBS)
                 .setSmallIcon(R.drawable.ic_notify)
                 .setContentTitle(title)
-                .setContentText(j.how)
-                .setStyle(NotificationCompat.BigTextStyle().bigText(j.how))
+                .setContentText(body.lineSequence().firstOrNull().orEmpty())
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 .setContentIntent(openApp(context))
                 .setAutoCancel(true)
                 .setGroup(GROUP)
-                .addAction(0, "Mark done", action(context, ACTION_DONE, j.key, id))
-                .addAction(0, "Remind me tomorrow", action(context, ACTION_SNOOZE, j.key, id + 1))
-                .build()
+            // "Ready to pick" notices are not jobs, so there is nothing to mark done.
+            if (!j.info) {
+                b.addAction(0, "Mark done", action(context, ACTION_DONE, j.key, id))
+                b.addAction(0, "Remind me tomorrow", action(context, ACTION_SNOOZE, j.key, id + 1))
+            }
+            val n = b.build()
             try { nm.notify(id, n) } catch (e: SecurityException) { }
         }
         if (due.size > 1) {
@@ -136,7 +140,7 @@ object Reminders {
         if (!canNotify(context) || !user.settings.weeklySummary) return
         val end = today.plusDays(7)
         val jobs = nextOfEachSeries(jobsAround(garden, today), user.checked, today)
-            .filter { it.key !in user.checked && it.on > today && it.on <= end }
+            .filter { !it.info && it.key !in user.checked && it.on > today && it.on <= end }
         if (jobs.isEmpty()) return
         val lines = jobs.map { "${it.on.format(WEEKDAY_NUM)}: ${it.title}" }
         val n = NotificationCompat.Builder(context, CH_WEEKLY)

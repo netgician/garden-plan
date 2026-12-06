@@ -59,7 +59,7 @@ fun CalendarScreen(
     var month by remember { mutableStateOf(initialMonth) }
     var picked by remember { mutableStateOf<LocalDate?>(null) }
     val jobs = remember(month, garden) {
-        (month.year - 1..month.year + 1).flatMap { garden.occurrences(it) }.distinctBy { it.key }
+        (month.year - 1..month.year + 1).flatMap { garden.occurrences(it) }.distinctBy { it.key }.filterNot { it.info }
     }
     val byDay = jobs.groupBy { it.on }
     val bars = remember(month, garden) { garden.monthBars(month) }

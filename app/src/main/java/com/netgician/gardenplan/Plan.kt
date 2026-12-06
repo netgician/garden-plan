@@ -121,6 +121,8 @@ data class FixedTask(
     val start: LocalDate,
     val end: LocalDate,
     val category: String?,
+    val steps: List<String> = emptyList(),
+    val notes: List<String> = emptyList(),
 )
 
 /** A yearly cat-proofing check. */
@@ -382,15 +384,15 @@ class Plan(
             val title = o.str("title") ?: return emptyList()
             val steps = o.arr("steps").mapNotNull { s -> s.prim() ?: (s as? JsonObject)?.str("text") }
             val notes = o.arr("notes").mapNotNull { s -> s.prim() ?: (s as? JsonObject)?.str("text") }
-            val how = o.str("how") ?: o.str("detail") ?: (steps + notes).joinToString("\n").trim()
+            val how = o.str("how") ?: o.str("detail") ?: ""
             val category = o.str("category")
             val dates = o.arr("dates").mapNotNull { it.prim()?.let(::isoDate) }
             if (dates.isNotEmpty()) {
-                return dates.map { d -> FixedTask("$id-$d", title, how, d, d, category) }
+                return dates.map { d -> FixedTask("$id-$d", title, how, d, d, category, steps, notes) }
             }
             val start = (o.str("date") ?: o.str("start"))?.let(::isoDate) ?: return emptyList()
             val end = o.str("end")?.let(::isoDate) ?: start
-            return listOf(FixedTask(id, title, how, start, if (end < start) start else end, category))
+            return listOf(FixedTask(id, title, how, start, if (end < start) start else end, category, steps, notes))
         }
 
         private fun isoDate(s: String): LocalDate? = runCatching { LocalDate.parse(s.take(10)) }.getOrNull()

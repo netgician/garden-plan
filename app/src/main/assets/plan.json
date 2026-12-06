@@ -2814,7 +2814,7 @@
    "id": "jan-order-seeds",
    "month": 1,
    "title": "Order seeds",
-   "how": "Order any vegetable and flower seed you don't already have.",
+   "how": "Check your saved seed first, then order only what's missing. Choose open-pollinated (heirloom) beans, southern peas, okra and tomatoes so you can save their seed.",
    "window": {
     "start": {
      "md": "01-01",
@@ -2828,6 +2828,7 @@
     }
    },
    "fromYear": 2028,
+   "note": "Save seed only from open-pollinated (heirloom) varieties. Don't save squash, cucumber, pepper or cabbage-family seed (cabbage, broccoli, collards, kale): they cross with each other and won't come true.",
    "category": "upkeep",
    "notifyOn": {
     "md": "01-01",
@@ -3194,10 +3195,42 @@
    }
   },
   {
+   "id": "mar-sprout-slips",
+   "month": 3,
+   "title": "Sprout sweet potato slips",
+   "how": "Half-bury the 4 saved sweet potatoes in moist potting mix on the heat mat (75-80°F). Snap off sprouts at 6-8 in and root them in water. You need 28 by Jun 1.",
+   "window": {
+    "start": {
+     "md": "03-20",
+     "anchor": "lastFrost",
+     "offsetDays": -12,
+     "relative": "12 days before last frost"
+    },
+    "end": {
+     "md": "04-01",
+     "anchor": "lastFrost",
+     "offsetDays": 0,
+     "relative": "on the last frost date"
+    }
+   },
+   "crops": [
+    "sweet_potato"
+   ],
+   "kind": "saving",
+   "fromYear": 2029,
+   "category": "seeds",
+   "notifyOn": {
+    "md": "03-20",
+    "anchor": "lastFrost",
+    "offsetDays": -12,
+    "relative": "12 days before last frost"
+   }
+  },
+  {
    "id": "mar-trellises",
    "month": 3,
    "title": "Put up or move the trellises",
-   "how": "Set the 3 cattle panels on the north edges of this year's tomato-row beds (west and east) and the bean-row west bed.",
+   "how": "Set the 3 cattle panels on the north edges of this year's tomato-row beds (west and east) and the bean-row west bed. Lift the netting only where the posts go; re-pin it the same day.",
    "window": {
     "start": {
      "md": "03-01",
@@ -3260,6 +3293,32 @@
     "anchor": "lastFrost",
     "offsetDays": -31,
     "relative": "about 4 weeks before last frost"
+   }
+  },
+  {
+   "id": "mar-turn-compost",
+   "month": 3,
+   "title": "Turn the compost pile",
+   "how": "Fork it over, outside to the middle. Mix in coop bedding, garden waste and leaves; water if dry. The middle should be hot (130°F+ on the soil thermometer). Keep it covered so cats stay out.",
+   "window": {
+    "start": {
+     "md": "03-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "03-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "soil",
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "03-01",
+    "anchor": "fixed",
+    "offsetDays": null
    }
   },
   {
@@ -3582,7 +3641,7 @@
    "id": "may-set-slips",
    "month": 5,
    "title": "Plant sweet potato slips",
-   "how": "Finish picking the spring cabbage and broccoli in the west bed and pull them, then plant 28 slips 10 in apart: 20 down the middle of the west bed, 8 in the east bed. Done by Jun 1.",
+   "how": "Finish picking the spring cabbage and broccoli in the west bed and pull them, then plant 28 slips 10 in apart: 20 down the middle of the west bed, 8 in the east bed. Done by Jun 1. Buy slips in 2028 only; from 2029 use your own.",
    "window": {
     "start": {
      "md": "05-20",
@@ -3652,10 +3711,62 @@
    }
   },
   {
+   "id": "may-turn-compost",
+   "month": 5,
+   "title": "Turn the compost pile",
+   "how": "Fork it over, outside to the middle. Mix in coop bedding, garden waste and leaves; water if dry. The middle should be hot (130°F+ on the soil thermometer). Keep it covered so cats stay out.",
+   "window": {
+    "start": {
+     "md": "05-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "05-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "soil",
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "05-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "may-mulch-summer",
+   "month": 5,
+   "title": "Mulch the summer crops",
+   "how": "Once the soil is warm, spread 2-3 in of saved shredded leaves (or straw) around the tomatoes, peppers, squash and beans. It holds water, smothers weeds and keeps soil off the fruit.",
+   "window": {
+    "start": {
+     "md": "05-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "06-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "soil",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "05-15",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
    "id": "jun-dig-garlic-onions",
    "month": 6,
    "title": "Dig garlic and onions",
-   "how": "Dig onions when the tops fall over and garlic when the lower leaves brown. Dry them in shade for 2-3 weeks.",
+   "how": "Dig onions when the tops fall over and garlic when the lower leaves brown. Dry them in shade for 2-3 weeks. Save the 8-10 biggest garlic heads to replant in October.",
    "window": {
     "start": {
      "md": "05-15",
@@ -3728,7 +3839,7 @@
    "id": "jun-pull-strawberries",
    "month": 6,
    "title": "Pull the strawberry plants",
-   "how": "After the last pick, pull the plants, add compost to raised bed 2 and close the lid.",
+   "how": "After the last pick, pull the plants (keep 8 if you're rooting your own runners), add bagged compost to the cleared soil and close the lid.",
    "window": {
     "start": {
      "md": "06-01",
@@ -3756,6 +3867,73 @@
     "anchor": "lastFrost",
     "offsetDays": 61,
     "relative": "about 9 weeks after last frost"
+   }
+  },
+  {
+   "id": "jun-keep-strawberries",
+   "month": 6,
+   "title": "Optional: keep 8 strawberry plants for runners",
+   "how": "Leave the 8 healthiest plants at one end of raised bed 2 to make runners in July. Any leaf spots? Pull them all and buy plugs in August.",
+   "window": {
+    "start": {
+     "md": "06-01",
+     "anchor": "lastFrost",
+     "offsetDays": 61,
+     "relative": "about 9 weeks after last frost"
+    },
+    "end": {
+     "md": "06-15",
+     "anchor": "lastFrost",
+     "offsetDays": 75,
+     "relative": "about 11 weeks after last frost"
+    }
+   },
+   "crops": [
+    "strawberry"
+   ],
+   "where": {
+    "bed": "RB2"
+   },
+   "kind": "saving",
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "06-01",
+    "anchor": "lastFrost",
+    "offsetDays": 61,
+    "relative": "about 9 weeks after last frost"
+   }
+  },
+  {
+   "id": "jul-root-runners",
+   "month": 7,
+   "title": "Optional: root strawberry runners",
+   "how": "Pin runner tips from the 8 saved plants into cells of potting mix; keep them moist. Cut them free once rooted (2-3 weeks). Grow 32 plus spares until late September.",
+   "window": {
+    "start": {
+     "md": "07-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "07-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "strawberry"
+   ],
+   "where": {
+    "bed": "RB2"
+   },
+   "kind": "saving",
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "07-01",
+    "anchor": "fixed",
+    "offsetDays": null
    }
   },
   {
@@ -3862,6 +4040,32 @@
    "kind": "preserve",
    "fromYear": 2028,
    "category": "harvest",
+   "notifyOn": {
+    "md": "07-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "jul-turn-compost",
+   "month": 7,
+   "title": "Turn the compost pile",
+   "how": "Fork it over, outside to the middle. Mix in coop bedding, garden waste and leaves; water if dry. The middle should be hot (130°F+ on the soil thermometer). Keep it covered so cats stay out.",
+   "window": {
+    "start": {
+     "md": "07-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "07-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "soil",
+   "fromYear": 2027,
+   "category": "upkeep",
    "notifyOn": {
     "md": "07-01",
     "anchor": "fixed",
@@ -4013,8 +4217,8 @@
   {
    "id": "aug-order",
    "month": 8,
-   "title": "Order garlic, onions and strawberry plugs",
-   "how": "Order about 1.5 lb seed garlic (about 68 cloves), 100 onion sets or plants, and 32 Chandler strawberry plugs.",
+   "title": "Order onions, and strawberry plugs if needed",
+   "how": "Order 100 onion sets or plants (no seed garlic: you saved your own). Order 32 strawberry plugs only if you didn't root runners or your plants had leaf spots.",
    "window": {
     "start": {
      "md": "08-01",
@@ -4111,6 +4315,125 @@
    "notifyOn": null
   },
   {
+   "id": "aug-save-tomato-seed",
+   "month": 8,
+   "title": "Save tomato seed",
+   "how": "Heirloom tomatoes only: ferment the seeds of 2 ripe fruits from your best plant in a jar of water for 3 days, rinse, dry on a plate and jar them.",
+   "window": {
+    "start": {
+     "md": "08-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "08-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "tomato"
+   ],
+   "kind": "saving",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "08-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "aug-save-bean-seed",
+   "month": 8,
+   "title": "Save bean and pea seed",
+   "how": "Leave a few of the best bean and pea plants unpicked. Shell the dry brown pods, dry the seeds a week, freeze 3 days (kills weevils) and jar them.",
+   "window": {
+    "start": {
+     "md": "08-20",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "09-30",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "pole_bean",
+    "bush_bean",
+    "southern_pea"
+   ],
+   "kind": "saving",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "08-20",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "sep-save-okra-seed",
+   "month": 9,
+   "title": "Save okra seed",
+   "how": "Let 2-3 pods on your best plant dry brown on the stalk, then shell and store the seeds.",
+   "window": {
+    "start": {
+     "md": "09-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "10-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "okra"
+   ],
+   "kind": "saving",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "09-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "sep-save-flower-seed",
+   "month": 9,
+   "title": "Save marigold and zinnia seed",
+   "how": "Pick dry marigold and zinnia heads on a dry day; dry the seeds a week and store them in envelopes.",
+   "window": {
+    "start": {
+     "md": "09-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "10-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "marigold",
+    "zinnia"
+   ],
+   "kind": "saving",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "09-15",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
    "id": "sep-set-broccoli-kale",
    "month": 9,
    "title": "Set out broccoli and kale",
@@ -4185,7 +4508,7 @@
    "id": "sep-dig-sweet-potatoes",
    "month": 9,
    "title": "Dig sweet potatoes",
-   "how": "Dig the west bed by Sep 30 so the onions can go in Oct 1; the east bed can wait until late October. Dig carefully with a fork, then cure somewhere warm for 7-10 days before storing.",
+   "how": "Dig the west bed by Sep 30 so the onions can go in Oct 1; the east bed can wait until late October. Dig carefully with a fork, then cure somewhere warm for 7-10 days before storing. Keep 4 medium, unblemished roots for next year's slips.",
    "window": {
     "start": {
      "md": "09-10",
@@ -4222,7 +4545,7 @@
    "id": "sep-plant-strawberries",
    "month": 9,
    "title": "Plant strawberries",
-   "how": "Plant 32 Chandler plugs 1 ft apart in raised bed 2, then close the lid.",
+   "how": "Plant 32 Chandler plugs 1 ft apart in raised bed 2, then close the lid. From 2028, if you rooted runners, pull the 8 mother plants and plant those instead.",
    "window": {
     "start": {
      "md": "09-20",
@@ -4250,6 +4573,32 @@
     "anchor": "firstFrost",
     "offsetDays": -46,
     "relative": "about 7 weeks before first frost"
+   }
+  },
+  {
+   "id": "sep-turn-compost",
+   "month": 9,
+   "title": "Turn the compost pile",
+   "how": "Fork it over, outside to the middle. Mix in coop bedding, garden waste and leaves; water if dry. The middle should be hot (130°F+ on the soil thermometer). Keep it covered so cats stay out.",
+   "window": {
+    "start": {
+     "md": "09-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "09-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "soil",
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "09-01",
+    "anchor": "fixed",
+    "offsetDays": null
    }
   },
   {
@@ -4291,7 +4640,7 @@
    "id": "oct-plant-garlic",
    "month": 10,
    "title": "Plant garlic",
-   "how": "Plant about 68 cloves pointed end up, 2 in deep and 6 in apart, beside the onions.",
+   "how": "Break apart the garlic heads you saved in June and plant about 68 of the biggest cloves pointed end up, 2 in deep and 6 in apart, beside the onions.",
    "window": {
     "start": {
      "md": "10-15",
@@ -4448,6 +4797,58 @@
    }
   },
   {
+   "id": "nov-turn-compost",
+   "month": 11,
+   "title": "Turn the compost pile",
+   "how": "Fork it over, outside to the middle. Mix in coop bedding, garden waste and leaves; water if dry. The middle should be hot (130°F+ on the soil thermometer). Keep it covered so cats stay out.",
+   "window": {
+    "start": {
+     "md": "11-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "11-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "soil",
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "11-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "nov-save-leaves",
+   "month": 11,
+   "title": "Shred and save leaves",
+   "how": "Mow fall leaves with the bagger to shred them. Spread 2-3 in around the fall crops, right over the netting, and pile the rest under the old black tarp for compost and next summer's mulch.",
+   "window": {
+    "start": {
+     "md": "11-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "12-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "soil",
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "11-15",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
    "id": "dec-harvest-greens",
    "month": 12,
    "title": "Pick greens",
@@ -4511,7 +4912,7 @@
    "id": "dec-order-seeds",
    "month": 12,
    "title": "Order seeds for next year",
-   "how": "Check leftover seed and order what's missing.",
+   "how": "Check leftover and saved seed, then order only what's missing.",
    "window": {
     "start": {
      "md": "12-15",
@@ -4528,6 +4929,33 @@
    "category": "upkeep",
    "notifyOn": {
     "md": "12-15",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "dec-spread-compost",
+   "month": 12,
+   "title": "Spread finished compost",
+   "how": "Through January, spread 1 in of finished compost (dark, crumbly, cool, 4-6+ months old) on beds as they clear. Raised beds get bagged compost only.",
+   "window": {
+    "start": {
+     "md": "12-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "12-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "soil",
+   "fromYear": 2027,
+   "note": "If you're not sure the pile got hot, treat it as raw manure: spread it at least 120 days before you harvest crops that touch the soil, and 90 days before the rest.",
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "12-01",
     "anchor": "fixed",
     "offsetDays": null
    }
@@ -5251,6 +5679,12 @@
   },
   {
    "year": 2027,
+   "task": "oct-plant-garlic",
+   "action": "howReplace",
+   "how": "First fall: plant about 68 cloves of the seed garlic you bought, pointed end up, 2 in deep and 6 in apart, in the middle-row west bed beside the onions."
+  },
+  {
+   "year": 2027,
    "task": "oct-plant-onions",
    "action": "replaceHow",
    "how": "First fall: set 100 onion plants or sets 4 in apart in the middle-row west bed."
@@ -5414,13 +5848,13 @@
    "year": 2027,
    "task": "jul-start-fall-brassicas",
    "action": "skip",
-   "reason": "Covered by the one-time reset task on Jul 3, 2027."
+   "reason": "Done on Jul 3, 2027 in the reset."
   },
   {
    "year": 2027,
    "task": "aug-order",
    "action": "skip",
-   "reason": "Covered by the one-time reset task on Aug 7, 2027."
+   "reason": "Done on Aug 7, 2027 in the reset."
   }
  ],
  "firstFall2027": {
@@ -5833,35 +6267,6 @@
     "md": "03-01",
     "anchor": "fixed",
     "offsetDays": null
-   }
-  },
-  {
-   "id": "cp-mar-2",
-   "month": 3,
-   "title": "Move the trellises",
-   "how": "Lift the netting only where the T-posts go in, set the panels, and re-pin the same day.",
-   "window": {
-    "start": {
-     "md": "03-01",
-     "anchor": "lastFrost",
-     "offsetDays": -31,
-     "relative": "about 4 weeks before last frost"
-    },
-    "end": {
-     "md": "03-31",
-     "anchor": "lastFrost",
-     "offsetDays": -1,
-     "relative": "1 days before last frost"
-    }
-   },
-   "kind": "catproof",
-   "fromYear": 2028,
-   "category": "upkeep",
-   "notifyOn": {
-    "md": "03-01",
-    "anchor": "lastFrost",
-    "offsetDays": -31,
-    "relative": "about 4 weeks before last frost"
    }
   },
   {
@@ -6322,6 +6727,42 @@
    "oneTime": true
   },
   {
+   "id": "reset-2027-01-09-start-a-covered-compost-bin",
+   "date": "2027-01-09",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Winter: clear and smother",
+   "title": "Start a covered compost bin",
+   "steps": [
+    {
+     "text": "Stand 4 pallets on edge in a square and tie the corners with wire, somewhere you can reach with a wheelbarrow.",
+     "pageId": "b16"
+    },
+    {
+     "text": "Cover it with a lid (a sheet of plywood, or a tarp held down with blocks) so cats can't use it. Keep it covered from now on.",
+     "pageId": "b17"
+    },
+    {
+     "text": "Start adding coop bedding and manure, kitchen scraps (no meat, dairy or grease) and dry leaves. Keep it about as damp as a wrung-out sponge.",
+     "pageId": "b18"
+    }
+   ],
+   "notes": [
+    "Finished compost from this bin goes on the in-ground beds only. The raised beds get bagged compost."
+   ],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-01-09"
+   },
+   "pageIds": [
+    "b16",
+    "b17",
+    "b18"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
    "id": "reset-2027-02-06-tarp-check",
    "date": "2027-02-06",
    "weekday": "Saturday",
@@ -6551,6 +6992,10 @@
     {
      "text": "Pick out sticks and rocks, then rake the surface smooth.",
      "pageId": "c16"
+    },
+    {
+     "text": "Fold the black tarp and keep it. From now on it covers the compost and leaf piles.",
+     "pageId": "b19"
     }
    ],
    "notes": [],
@@ -6562,7 +7007,8 @@
     "c13",
     "c14",
     "c15",
-    "c16"
+    "c16",
+    "b19"
    ],
    "recurring": false,
    "oneTime": true

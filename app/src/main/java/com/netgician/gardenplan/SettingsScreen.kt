@@ -97,7 +97,7 @@ fun SettingsScreen(
                 Divider()
                 ToggleRow("Harvest", null, settings.notifyHarvest) { onChange(settings.copy(notifyHarvest = it)) }
                 Divider()
-                ToggleRow("Garden upkeep", "Trellis moves, sprinkler on and off, soil test, cat-proofing", settings.notifyUpkeep) {
+                ToggleRow("Garden upkeep", "Bug checks, compost, trellises, sprinkler, soil test, cat-proofing", settings.notifyUpkeep) {
                     onChange(settings.copy(notifyUpkeep = it))
                 }
                 Divider()

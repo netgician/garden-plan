@@ -197,6 +197,26 @@ class PlanEngineTest {
         assertTrue(garden.occurrences(2028).none { it.series == "aug-bug-check-2027" })
     }
 
+    @Test fun pickNoticesAreNotJobsAndMissedJobsFold() {
+        val today = LocalDate.of(2028, 4, 3)
+        val week = buildWeek(garden, UserState(), today)
+        val listed = week.today + week.missed + week.week.map { it.job } + week.coming.map { it.job }
+        assertTrue(listed.none { it.info })
+        assertTrue(garden.occurrences(2028).any { it.info }) // they still exist for notifications
+        assertTrue(week.missed.isNotEmpty())
+        assertTrue(week.missed.all { it.end < today && it.end >= today.minusDays(14) })
+        assertTrue(week.week.none { it.label == "Missed" })
+        assertTrue(week.missed.none { it.key == "mar-start-peppers@2028" }) // window ended Mar 7, over 14 days ago
+    }
+
+    @Test fun resetSessionsKeepTheirSteps() {
+        val first = garden.occurrences(2026).first { it.key.startsWith("reset:") }
+        assertEquals(LocalDate.of(2026, 12, 12), first.on)
+        assertEquals(6, first.steps.size)
+        assertTrue(first.note!!.contains("Forest Service"))
+        assertTrue(garden.occurrences(2027).any { it.key.startsWith("reset:") && it.on == LocalDate.of(2027, 1, 9) })
+    }
+
     @Test fun versionParsing() {
         assertEquals(10203, Updater.versionCode("v1.2.3"))
         assertEquals(10000, Updater.versionCode("1.0.0"))

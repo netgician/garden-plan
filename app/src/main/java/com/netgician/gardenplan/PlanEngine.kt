@@ -48,6 +48,13 @@ data class Occurrence(
     val year: Int,
     val on: LocalDate = start,
     val series: String? = null,
+    /** Steps for a multi-step session (the reset), shown as a list. */
+    val steps: List<String> = emptyList(),
+    val note: String? = null,
+    /** "Ready to pick" notices: not jobs, never checked off or missed. */
+    val info: Boolean = false,
+    /** A job that happens once (the reset, first-year planting) rather than every year. */
+    val oneTime: Boolean = false,
 )
 
 data class BedItem(val planting: Planting, val crop: Crop, val plantYear: Int, val carried: Boolean)
@@ -366,6 +373,8 @@ class Garden(val plan: Plan, val frost: Frost) {
                 chips = chips,
                 year = year,
                 on = on,
+                info = t.id.startsWith("pick-"),
+                oneTime = t.onlyYear != null,
             )
         }
         val upkeepFrom = ff?.year ?: plan.firstPlanYear
@@ -379,8 +388,11 @@ class Garden(val plan: Plan, val frost: Frost) {
         }
         for (f in plan.reset) {
             if (f.start.year != year) continue
-            out += Occurrence("reset:${f.id}", f.title, f.how, f.start, f.end,
-                Category.from(f.category) ?: Category.UPKEEP, listOf("Garden reset"), year)
+            out += Occurrence(
+                "reset:${f.id}", f.title, f.how, f.start, f.end,
+                Category.from(f.category) ?: Category.UPKEEP, listOf("Garden reset"), year,
+                steps = f.steps, note = f.notes.joinToString(" ").ifBlank { null }, oneTime = true,
+            )
         }
         // plan.json may carry its own "Ready to pick" jobs; otherwise work them out from the harvest windows.
         if (plan.tasks.none { it.id.startsWith("pick-") }) out += pickOccurrences(year, out)
@@ -416,6 +428,7 @@ class Garden(val plan: Plan, val frost: Frost) {
                 category = Category.HARVEST,
                 chips = names.take(4),
                 year = year,
+                info = true,
             )
         }
     }

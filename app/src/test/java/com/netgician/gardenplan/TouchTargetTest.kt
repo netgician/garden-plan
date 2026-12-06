@@ -158,6 +158,8 @@ class TouchTargetTest {
 
     @Test fun week() = check(Tab.WEEK) { WeekScreen(garden, UserState(), day, {}, {}) }
 
+    @Test fun weekInApril() = check(Tab.WEEK) { WeekScreen(garden, UserState(), LocalDate.of(2028, 4, 3), {}, {}) }
+
     @Test fun weekDuringReset() = check(Tab.WEEK) { WeekScreen(garden, UserState(), LocalDate.of(2026, 12, 10), {}, {}) }
 
     @Test fun weekWithUpdate() = check(Tab.WEEK) {

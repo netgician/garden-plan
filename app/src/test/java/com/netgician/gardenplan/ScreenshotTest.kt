@@ -93,4 +93,8 @@ class ScreenshotTest {
     @Test fun resetWeek() = shot("10-week-dec-2026", Tab.WEEK) {
         WeekScreen(garden, user, LocalDate.of(2026, 12, 10), {}, {})
     }
+
+    @Test fun resetWeekJan() = shot("12-week-jan-2027", Tab.WEEK) {
+        WeekScreen(garden, user, LocalDate.of(2027, 1, 7), {}, {})
+    }
 }
