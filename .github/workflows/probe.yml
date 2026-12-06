@@ -1,7 +1,0 @@
-name: probe
-on: [push]
-jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "sdk=$ANDROID_HOME" && ls $ANDROID_HOME/platforms | tail -3 && java -version
