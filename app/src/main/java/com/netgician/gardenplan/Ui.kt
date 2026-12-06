@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -135,7 +137,11 @@ fun Modifier.card(g: GardenColors, radius: Dp = g.radius): Modifier =
     this.clip(RoundedCornerShape(radius)).background(g.surface)
         .then(if (g.border > 0.dp) Modifier.border(g.border, g.line, RoundedCornerShape(radius)) else Modifier)
 
-/** One job row: big checkbox, title, one-line how, optional chips and a date on the right. */
+/**
+ * One job row: big checkbox, title, one-line how, optional chips and a date on the right.
+ * The whole row is the tap target. Rows inside a grouped card are inset 4 dp so neighbouring
+ * targets stay 8 dp apart and each target sits centered on its visible row.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun JobRow(
@@ -144,13 +150,16 @@ fun JobRow(
     onToggle: () -> Unit,
     dayLabel: String? = null,
     showChips: Boolean = false,
+    inset: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val g = LocalGarden.current
     Row(
         modifier.fillMaxWidth()
+            .then(if (inset) Modifier.padding(4.dp).clip(RoundedCornerShape(12.dp)) else Modifier)
+            .heightIn(min = 48.dp)
             .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() })
-            .padding(14.dp),
+            .padding(if (inset) 10.dp else 14.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         BigCheck(checked)
@@ -186,17 +195,18 @@ fun Divider() {
     HorizontalDivider(thickness = maxOf(1.dp, g.border), color = g.line)
 }
 
-/** Rounded segmented buttons (years, seasons). */
+/** A row of choices (years, seasons). Each is a 48-dp pill with 8 dp between pills. */
 @Composable
-fun Segments(options: List<String>, selected: String, onSelect: (String) -> Unit, itemWidth: Dp, modifier: Modifier = Modifier) {
+fun ChoiceRow(options: List<String>, selected: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
     val g = LocalGarden.current
     val shape = RoundedCornerShape(24.dp)
-    Row(modifier.clip(shape).border(1.5.dp, g.line, shape)) {
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { o ->
             val on = o == selected
             Box(
-                Modifier.width(itemWidth).height(46.dp)
+                Modifier.weight(1f).height(48.dp).clip(shape)
                     .background(if (on) g.accent else g.surface)
+                    .border(1.5.dp, if (on) g.accent else g.line, shape)
                     .selectable(selected = on, role = Role.Tab, onClick = { onSelect(o) }),
                 contentAlignment = Alignment.Center,
             ) {
@@ -211,11 +221,14 @@ fun BottomNav(selected: Tab, onSelect: (Tab) -> Unit) {
     val g = LocalGarden.current
     Column(Modifier.fillMaxWidth().background(g.nav)) {
         if (g.border > 0.dp) HorizontalDivider(thickness = g.border, color = g.line)
-        Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 12.dp)) {
+        Row(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Tab.entries.forEach { t ->
                 val on = t == selected
                 Column(
-                    Modifier.weight(1f).heightIn(min = 56.dp)
+                    Modifier.weight(1f).heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp))
                         .selectable(selected = on, role = Role.Tab, onClick = { onSelect(t) }),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
@@ -237,13 +250,29 @@ fun BottomNav(selected: Tab, onSelect: (Tab) -> Unit) {
     }
 }
 
+/**
+ * A tappable row inside a grouped card. Inset 4 dp so neighbouring rows' targets stay 8 dp apart.
+ * Pass [toggle] for an on/off row: the whole row flips it and the switch is just the indicator.
+ */
 @Composable
-fun SettingsRow(title: String, value: String? = null, detail: String? = null, onClick: (() -> Unit)? = null, trailing: (@Composable () -> Unit)? = null) {
+fun SettingsRow(
+    title: String,
+    value: String? = null,
+    detail: String? = null,
+    onClick: (() -> Unit)? = null,
+    toggle: Boolean? = null,
+) {
     val g = LocalGarden.current
+    val target = when {
+        toggle != null && onClick != null -> Modifier.toggleable(value = toggle, role = Role.Switch, onValueChange = { onClick() })
+        onClick != null -> Modifier.clickable(role = Role.Button, onClick = onClick)
+        else -> Modifier
+    }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 56.dp)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().padding(4.dp).clip(RoundedCornerShape(12.dp))
+            .then(target)
+            .heightIn(min = 52.dp)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -252,8 +281,17 @@ fun SettingsRow(title: String, value: String? = null, detail: String? = null, on
             if (detail != null) Text(detail, fontSize = g.fsC, color = g.muted)
         }
         if (value != null) Text(value, fontSize = g.fs, fontWeight = FontWeight.SemiBold, color = g.ink)
-        if (onClick != null && trailing == null) Icon(GardenIcons.Next, contentDescription = null, tint = g.muted, modifier = Modifier.size(20.dp))
-        trailing?.invoke()
+        if (toggle != null) {
+            Switch(
+                checked = toggle, onCheckedChange = null,
+                colors = SwitchDefaults.colors(
+                    checkedTrackColor = g.accent, checkedThumbColor = g.onAccent, checkedBorderColor = g.accent,
+                    uncheckedTrackColor = g.surface2, uncheckedBorderColor = g.muted, uncheckedThumbColor = g.muted,
+                ),
+            )
+        } else if (onClick != null) {
+            Icon(GardenIcons.Next, contentDescription = null, tint = g.muted, modifier = Modifier.size(20.dp))
+        }
     }
 }
 

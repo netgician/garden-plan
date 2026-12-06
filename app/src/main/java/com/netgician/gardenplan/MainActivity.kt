@@ -15,8 +15,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -122,7 +129,20 @@ fun GardenApp(store: Store, openSettingsRequest: Boolean, onSettingsOpened: () -
         )
     }
 
-    val toggle: (String) -> Unit = { key -> scope.launch { store.toggle(key) } }
+    // Every check-off can be undone from the snackbar, so a slip with gloves on costs nothing.
+    val snackbar = remember { SnackbarHostState() }
+    val toggle: (String) -> Unit = { key ->
+        val wasDone = key in u.checked
+        scope.launch {
+            store.setChecked(key, !wasDone)
+            snackbar.currentSnackbarData?.dismiss()
+            val r = snackbar.showSnackbar(
+                if (wasDone) "Marked not done" else "Marked done",
+                actionLabel = "Undo", withDismissAction = false, duration = SnackbarDuration.Short,
+            )
+            if (r == SnackbarResult.ActionPerformed) store.setChecked(key, wasDone)
+        }
+    }
     val openSettings = { showSettings = true }
 
     BackHandler(enabled = showSettings || cropId != null) {
@@ -194,6 +214,12 @@ fun GardenApp(store: Store, openSettingsRequest: Boolean, onSettingsOpened: () -
                     Tab.CROPS -> CropsScreen(garden, today, openSettings) { cropId = it }
                 }
             }
+        }
+        SnackbarHost(snackbar) { data ->
+            Snackbar(
+                data, containerColor = g.ink, contentColor = g.bg, actionColor = if (g.dark) g.bg else g.accentSoft,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            )
         }
         if (!showSettings) BottomNav(tab) { tab = it; cropId = null }
     }

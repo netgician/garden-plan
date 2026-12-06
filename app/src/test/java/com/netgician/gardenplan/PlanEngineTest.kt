@@ -121,6 +121,12 @@ class PlanEngineTest {
         assertTrue(garden.occurrences(2027).none { !it.key.startsWith("reset:") && it.start < ff.takeover })
     }
 
+    @Test fun chardStaysInRaisedBed1() {
+        assertEquals(listOf("chard", "basil"), garden.bedItems("RB1", 2028, Season.SUMMER).map { it.crop.id })
+        assertTrue(garden.bedItems("RB1", 2028, Season.FALL).any { it.crop.id == "chard" })
+        assertTrue(garden.bedItems("RB2", 2028, Season.SUMMER).isEmpty())
+    }
+
     @Test fun weekOfFeb15_2028() {
         val week = buildWeek(garden, UserState(), LocalDate.of(2028, 2, 15))
         val todayKeys = week.today.map { it.key }
@@ -136,7 +142,8 @@ class PlanEngineTest {
         val labels = bars.map { "${it.type}:${it.label}" }
         assertTrue(labels.toString(), "S:Tomatoes" in labels)
         assertTrue(labels.toString(), labels.any { it.startsWith("P:Blueberries") })
-        assertTrue(labels.toString(), labels.any { it.startsWith("H:") && it.contains("Collards") })
+        assertTrue(labels.toString(), "H:Collards, kale" in labels)
+        assertTrue(labels.toString(), "S:Cabbage, broccoli" in labels)
     }
 
     @Test fun versionParsing() {

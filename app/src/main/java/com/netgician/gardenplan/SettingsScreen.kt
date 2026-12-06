@@ -17,8 +17,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
@@ -114,14 +112,14 @@ fun SettingsScreen(
                 if (avail != null) {
                     Text("Version ${avail.tag.removePrefix("v")} is ready to install.", fontSize = g.fs, fontWeight = FontWeight.Bold, color = g.ink)
                     Button(
-                        onClick = onInstall, enabled = !update.busy, modifier = Modifier.fillMaxWidth().height(52.dp),
-                        shape = RoundedCornerShape(26.dp),
+                        onClick = onInstall, enabled = !update.busy, modifier = Modifier.fillMaxWidth().height(56.dp),
+                        shape = RoundedCornerShape(28.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = g.accent, contentColor = g.onAccent),
                     ) { Text("Install update", fontSize = g.fs, fontWeight = FontWeight.Bold) }
                 } else {
                     Button(
-                        onClick = onCheckUpdate, enabled = !update.busy, modifier = Modifier.fillMaxWidth().height(52.dp),
-                        shape = RoundedCornerShape(26.dp),
+                        onClick = onCheckUpdate, enabled = !update.busy, modifier = Modifier.fillMaxWidth().height(56.dp),
+                        shape = RoundedCornerShape(28.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = g.accent, contentColor = g.onAccent),
                     ) { Text(if (update.busy) "Checking…" else "Check for updates", fontSize = g.fs, fontWeight = FontWeight.Bold) }
                 }
@@ -148,18 +146,8 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun ToggleRow(title: String, detail: String?, on: Boolean, onSet: (Boolean) -> Unit) {
-    val g = LocalGarden.current
-    SettingsRow(title, detail = detail, onClick = { onSet(!on) }) {
-        Switch(
-            checked = on, onCheckedChange = onSet,
-            colors = SwitchDefaults.colors(
-                checkedTrackColor = g.accent, checkedThumbColor = g.onAccent,
-                uncheckedTrackColor = g.surface2, uncheckedBorderColor = g.muted, uncheckedThumbColor = g.muted,
-            ),
-        )
-    }
-}
+private fun ToggleRow(title: String, detail: String?, on: Boolean, onSet: (Boolean) -> Unit) =
+    SettingsRow(title, detail = detail, onClick = { onSet(!on) }, toggle = on)
 
 @Composable
 private fun FrostDialog(title: String, value: MonthDay, onDismiss: () -> Unit, onSave: (MonthDay) -> Unit) {

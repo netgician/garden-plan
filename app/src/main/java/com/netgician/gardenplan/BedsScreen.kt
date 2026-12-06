@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -77,9 +76,9 @@ fun BedsScreen(
     ) {
         item { ScreenHeader("Beds", onSettings = onSettings) }
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Segments(years.map { it.toString() }, year.toString(), { year = it.toInt() }, itemWidth = 54.dp)
-                Segments(Season.entries.map { it.label }, season.label, { s -> season = Season.entries.first { it.label == s } }, itemWidth = 70.dp)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                ChoiceRow(years.map { it.toString() }, year.toString(), { year = it.toInt() })
+                ChoiceRow(Season.entries.map { it.label }, season.label, { s -> season = Season.entries.first { it.label == s } })
             }
         }
         item {
@@ -88,15 +87,18 @@ fun BedsScreen(
                     Text("N ↑", fontSize = g.fsC, fontWeight = FontWeight.Bold, color = g.ink)
                     Text("40 × 20 ft · tap a bed", fontSize = g.fsC, color = g.muted)
                 }
-                BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(2f).clip(RoundedCornerShape(8.dp)).background(g.path)) {
+                // East-west is to scale. North-south is stretched a little so each bed is at least 48 dp tall to tap.
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val unit = maxWidth / 40f
+                    val unitY = maxOf(unit, 13.dp)
+                    Box(Modifier.fillMaxWidth().height(unitY * 20f).clip(RoundedCornerShape(8.dp)).background(g.path))
                     for (b in inGround) {
                         val v = garden.bedView(b.id, year, season)
                         val on = b.id == bed
                         val hasTrellis = b.id in trellis
                         val shape = RoundedCornerShape(4.dp)
                         Column(
-                            Modifier.offset(x = unit * b.x, y = unit * b.y).width(unit * b.w).height(unit * b.h)
+                            Modifier.offset(x = unit * b.x, y = unitY * b.y).width(unit * b.w).height(unitY * b.h)
                                 .clip(shape)
                                 .background(if (on) g.accentSoft else g.bed)
                                 .border(if (on) 3.dp else maxOf(1.dp, g.border), if (on) g.accent else g.line, shape)
@@ -113,7 +115,7 @@ fun BedsScreen(
                         }
                     }
                     Box(
-                        Modifier.offset(x = unit * 20f - 7.dp, y = unit * 10f - 7.dp).size(14.dp).clip(CircleShape)
+                        Modifier.offset(x = unit * 20f - 7.dp, y = unitY * 10f - 7.dp).size(14.dp).clip(CircleShape)
                             .background(g.accent).border(3.dp, g.bg, CircleShape)
                             .semantics { contentDescription = "Motion sprinkler" },
                     )

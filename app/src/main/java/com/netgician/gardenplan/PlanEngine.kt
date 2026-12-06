@@ -164,9 +164,17 @@ class Garden(val plan: Plan, val frost: Frost) {
         val bed = plan.bed(bedId) ?: return emptyList()
         if (bed.kind == "raised") {
             val now = items(raisedPlantings(bedId, season.key, year), year, false)
-            if (season != Season.SPRING) return now
-            val carried = items(raisedPlantings(bedId, "fall", year - 1).filter(::carries), year - 1, true)
-            return carried + now
+            if (season == Season.SPRING) {
+                val carried = items(raisedPlantings(bedId, "fall", year - 1).filter(::carries), year - 1, true)
+                return carried + now
+            }
+            // Raised-bed crops like chard keep going from one season into the next.
+            val seasonStart = LocalDate.of(year, if (season == Season.SUMMER) 6 else 9, 15)
+            val earlier = Season.entries.filter { it.ordinal < season.ordinal }
+                .flatMap { s -> items(raisedPlantings(bedId, s.key, year), year, false) }
+                .filter { e -> now.none { it.crop.id == e.crop.id } && harvestRanges(e).any { it.end >= seasonStart } }
+                .distinctBy { it.crop.id }
+            return earlier + now
         }
         val row = bed.row ?: return emptyList()
         val side = bed.side ?: return emptyList()
@@ -445,7 +453,7 @@ class Garden(val plan: Plan, val frost: Frost) {
         for ((crop, r) in fruitRanges(month.year)) add(crop, r.window.type, r, false)
         val groups = segs.groupBy { listOf(it.type, it.s, it.e, it.rb1) }
         return groups.map { (_, list) ->
-            val names = list.map { shortName(it.crop) }.distinct()
+            val names = list.sortedBy { plan.cropOrder.indexOf(it.crop.id) }.map { shortName(it.crop) }.distinct()
             val label = if (list.first().rb1 && names.size > 1) "Raised bed 1 greens"
             else names.mapIndexed { i, n -> if (i == 0) n else n.lowercase() }.joinToString(", ")
             Bar(label, list.first().type, list.first().s, list.first().e)

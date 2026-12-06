@@ -95,7 +95,7 @@ fun WeekScreen(
     ) {
         item { ScreenHeader("This week", subtitle = today.format(LONG_DATE), onSettings = onSettings) }
         if (updateBanner != null) item {
-            Column(Modifier.fillMaxWidth().card(g).padding(4.dp)) {
+            Column(Modifier.fillMaxWidth().card(g)) {
                 SettingsRow(updateBanner, onClick = onUpdateBanner)
             }
         }
@@ -124,7 +124,7 @@ fun WeekScreen(
             JobGroup {
                 data.week.forEachIndexed { i, d ->
                     if (i > 0) Divider()
-                    JobRow(d.job, d.job.key in user.checked, { onToggle(d.job.key) }, dayLabel = d.label)
+                    JobRow(d.job, d.job.key in user.checked, { onToggle(d.job.key) }, dayLabel = d.label, inset = true)
                 }
             }
         }

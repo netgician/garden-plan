@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import java.time.LocalDate
@@ -68,7 +69,9 @@ fun CropsScreen(garden: Garden, today: LocalDate, onSettings: () -> Unit, onOpen
                     list.forEachIndexed { i, c ->
                         if (i > 0) Divider()
                         Row(
-                            Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable { onOpen(c.id) }.padding(horizontal = 16.dp, vertical = 10.dp),
+                            Modifier.fillMaxWidth().padding(4.dp).clip(RoundedCornerShape(12.dp))
+                                .clickable(role = Role.Button) { onOpen(c.id) }
+                                .heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(Modifier.weight(1f)) {

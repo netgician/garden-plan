@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -66,7 +67,7 @@ fun CalendarScreen(
 
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
@@ -82,12 +83,13 @@ fun CalendarScreen(
                 IconButton(onClick = { month = month.plusMonths(1); picked = null }, modifier = Modifier.size(48.dp)) {
                     Icon(GardenIcons.Next, contentDescription = "Next month", tint = g.ink)
                 }
+                Spacer(Modifier.width(8.dp))
                 IconButton(onClick = onSettings, modifier = Modifier.size(48.dp)) {
                     Icon(GardenIcons.Settings, contentDescription = "Settings", tint = g.ink)
                 }
             }
         }
-        item { YearStrip(garden, month) { month = it; picked = null } }
+        item { YearStrip(garden, month) }
         item { MonthGrid(month, today, picked, byDay) { picked = if (picked == it) null else it } }
         picked?.let { day ->
             item { SectionLabel("On ${day.format(SHORT_DAY)}") }
@@ -97,7 +99,7 @@ fun CalendarScreen(
                 JobGroup {
                     list.forEachIndexed { i, j ->
                         if (i > 0) Divider()
-                        JobRow(j, j.key in user.checked, { onToggle(j.key) }, dayLabel = if (j.end > j.start) "By ${j.end.short()}" else null)
+                        JobRow(j, j.key in user.checked, { onToggle(j.key) }, dayLabel = if (j.end > j.start) "By ${j.end.short()}" else null, inset = true)
                     }
                 }
             }
@@ -110,7 +112,7 @@ fun CalendarScreen(
 }
 
 @Composable
-private fun YearStrip(garden: Garden, month: YearMonth, onPick: (YearMonth) -> Unit) {
+private fun YearStrip(garden: Garden, month: YearMonth) {
     val g = LocalGarden.current
     val year = month.year
     val days = YearMonth.of(year, 12).atEndOfMonth().dayOfYear.toFloat()
@@ -124,9 +126,7 @@ private fun YearStrip(garden: Garden, month: YearMonth, onPick: (YearMonth) -> U
                     val on = m == month.monthValue
                     Box(
                         Modifier.weight(1f).height(30.dp).clip(RoundedCornerShape(6.dp))
-                            .background(if (on) g.accent else g.surface2)
-                            .selectable(selected = on, onClick = { onPick(YearMonth.of(year, m)) })
-                            .semantics { contentDescription = YearMonth.of(year, m).month.getDisplayName(TextStyle.FULL, Locale.US) },
+                            .background(if (on) g.accent else g.surface2),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
@@ -160,45 +160,50 @@ private fun MonthGrid(month: YearMonth, today: LocalDate, picked: LocalDate?, by
     val lead = first.dayOfWeek.value % 7 // Sunday first
     val start = first.minusDays(lead.toLong())
     val cells = ((lead + month.lengthOfMonth() + 6) / 7) * 7
-    Column(Modifier.fillMaxWidth().card(g).padding(horizontal = 6.dp, vertical = 8.dp)) {
-        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
-            listOf(DayOfWeek.SUNDAY, DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY)
-                .forEach {
-                    Text(it.getDisplayName(TextStyle.NARROW, Locale.US), Modifier.weight(1f), fontSize = g.fsC,
-                        fontWeight = FontWeight.Bold, color = g.muted, textAlign = TextAlign.Center)
-                }
-        }
-        for (week in 0 until cells / 7) {
-            Row(Modifier.fillMaxWidth()) {
-                for (d in 0..6) {
-                    val day = start.plusDays((week * 7 + d).toLong())
-                    val inMonth = YearMonth.from(day) == month
-                    val isToday = day == today
-                    val isPicked = day == picked
-                    val cats = byDay[day].orEmpty().map { it.category }.distinct().sortedBy { it.ordinal }.take(3)
-                    Column(
-                        Modifier.weight(1f).height(46.dp)
-                            .selectable(selected = isPicked, onClick = { onPick(day) })
-                            .semantics {
-                                contentDescription = day.format(SHORT_DAY) + if (cats.isNotEmpty()) ", has jobs" else ""
-                            },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
-                    ) {
-                        Box(
-                            Modifier.size(30.dp).clip(CircleShape)
-                                .background(if (isToday) g.accent else if (isPicked) g.accentSoft else g.surface.copy(alpha = 0f)),
-                            contentAlignment = Alignment.Center,
+    BoxWithConstraints(Modifier.fillMaxWidth().card(g).padding(vertical = 8.dp)) {
+        // 48-dp day cells with 8 dp between them (narrower only if the screen can't fit that).
+        val gap = 8.dp
+        val cell = minOf(48.dp, (maxWidth - gap * 6) / 7)
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally)) {
+                listOf(DayOfWeek.SUNDAY, DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY)
+                    .forEach {
+                        Text(it.getDisplayName(TextStyle.NARROW, Locale.US), Modifier.width(cell), fontSize = g.fsC,
+                            fontWeight = FontWeight.Bold, color = g.muted, textAlign = TextAlign.Center)
+                    }
+            }
+            for (week in 0 until cells / 7) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally)) {
+                    for (d in 0..6) {
+                        val day = start.plusDays((week * 7 + d).toLong())
+                        val inMonth = YearMonth.from(day) == month
+                        val isToday = day == today
+                        val isPicked = day == picked
+                        val cats = byDay[day].orEmpty().map { it.category }.distinct().sortedBy { it.ordinal }.take(3)
+                        Column(
+                            Modifier.size(cell).clip(RoundedCornerShape(12.dp))
+                                .selectable(selected = isPicked, onClick = { onPick(day) })
+                                .semantics {
+                                    contentDescription = day.format(SHORT_DAY) + if (cats.isNotEmpty()) ", has jobs" else ""
+                                },
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                         ) {
-                            Text(
-                                "${day.dayOfMonth}", fontSize = g.fsS,
-                                fontWeight = if (isToday) FontWeight.Bold else FontWeight.SemiBold,
-                                color = if (isToday) g.onAccent else if (isPicked) g.onAccentSoft else g.ink,
-                                modifier = Modifier.alpha(if (inMonth) 1f else 0.45f),
-                            )
-                        }
-                        Row(Modifier.height(7.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                            cats.forEach { Dot(it) }
+                            Box(
+                                Modifier.size(30.dp).clip(CircleShape)
+                                    .background(if (isToday) g.accent else if (isPicked) g.accentSoft else g.surface.copy(alpha = 0f)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    "${day.dayOfMonth}", fontSize = g.fsS,
+                                    fontWeight = if (isToday) FontWeight.Bold else FontWeight.SemiBold,
+                                    color = if (isToday) g.onAccent else if (isPicked) g.onAccentSoft else g.ink,
+                                    modifier = Modifier.alpha(if (inMonth) 1f else 0.45f),
+                                )
+                            }
+                            Row(Modifier.height(7.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                                cats.forEach { Dot(it) }
+                            }
                         }
                     }
                 }
