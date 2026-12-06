@@ -126,7 +126,8 @@ class TouchTargetTest {
             if (a.isEmpty || b.isEmpty) continue
             val ix = a.intersect(b)
             if (ix.width > 0.5f && ix.height > 0.5f) {
-                out += "Overlap: ${label(nodes[i])}  <>  ${label(nodes[j])}"
+                fun dp(r: Rect) = "[%.0f,%.0f %.0fx%.0f dp]".format(r.left / density, r.top / density, r.width / density, r.height / density)
+                out += "Overlap: ${label(nodes[i])} ${dp(a)} full ${dp(full[i])}  <>  ${label(nodes[j])} ${dp(b)} full ${dp(full[j])}"
                 continue
             }
             if (!whole[i] || !whole[j]) continue
