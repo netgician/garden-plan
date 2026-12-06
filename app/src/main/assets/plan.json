@@ -1,0 +1,6891 @@
+{
+ "meta": {
+  "name": "Yearly Garden Plan",
+  "version": "1.0.0",
+  "schema": 1,
+  "generated": "2026-12-06",
+  "location": {
+   "county": "Harnett County",
+   "state": "NC",
+   "zone": "8a"
+  },
+  "frostDefaults": {
+   "lastFrost": "04-01",
+   "firstFrost": "11-05"
+  },
+  "warmCropsDate": "04-15",
+  "firstPlanYear": 2028,
+  "offsetReferenceYear": 2027,
+  "dateRule": "date = default MM-DD in the target year + (user frost date - default frost date) for the endpoint's anchor; fixed endpoints never move.",
+  "source": "spec/shared.md (approved plan, Dec 2026)"
+ },
+ "layout": {
+  "units": "ft",
+  "width": 40,
+  "height": 20,
+  "origin": "north-west corner; x runs east, y runs south (north is up)",
+  "rows": [
+   {
+    "id": "N",
+    "name": "North row",
+    "y": 2,
+    "h": 4
+   },
+   {
+    "id": "M",
+    "name": "Middle row",
+    "y": 8,
+    "h": 4
+   },
+   {
+    "id": "S",
+    "name": "South row",
+    "y": 14,
+    "h": 4
+   }
+  ],
+  "paths": [
+   {
+    "id": "edge-N",
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 2
+   },
+   {
+    "id": "edge-S",
+    "x": 0,
+    "y": 18,
+    "w": 40,
+    "h": 2
+   },
+   {
+    "id": "edge-W",
+    "x": 0,
+    "y": 0,
+    "w": 2,
+    "h": 20
+   },
+   {
+    "id": "edge-E",
+    "x": 38,
+    "y": 0,
+    "w": 2,
+    "h": 20
+   },
+   {
+    "id": "between-N-M",
+    "x": 0,
+    "y": 6,
+    "w": 40,
+    "h": 2
+   },
+   {
+    "id": "between-M-S",
+    "x": 0,
+    "y": 12,
+    "w": 40,
+    "h": 2
+   },
+   {
+    "id": "center",
+    "x": 19,
+    "y": 0,
+    "w": 2,
+    "h": 20
+   }
+  ],
+  "pathMaterial": "Cardboard under wood chips",
+  "bedAreaSqFt": 408,
+  "pathAreaSqFt": 392,
+  "motionSprinkler": {
+   "x": 20,
+   "y": 10,
+   "note": "In the center path"
+  },
+  "trellis": {
+   "panels": 3,
+   "panelLengthFt": 16,
+   "tPostsPerPanel": 3,
+   "edge": "north",
+   "positionsByGroup": {
+    "tomato": [
+     "W",
+     "E"
+    ],
+    "bean": [
+     "W"
+    ]
+   },
+   "note": "Panels sit on the north edge of the bed, centered (0.5 ft in from each end). They move with the rotation each March."
+  }
+ },
+ "beds": [
+  {
+   "id": "N-W",
+   "kind": "inGround",
+   "row": "N",
+   "side": "W",
+   "name": "North row, west bed",
+   "x": 2,
+   "y": 2,
+   "w": 17,
+   "h": 4,
+   "areaSqFt": 68
+  },
+  {
+   "id": "N-E",
+   "kind": "inGround",
+   "row": "N",
+   "side": "E",
+   "name": "North row, east bed",
+   "x": 21,
+   "y": 2,
+   "w": 17,
+   "h": 4,
+   "areaSqFt": 68
+  },
+  {
+   "id": "M-W",
+   "kind": "inGround",
+   "row": "M",
+   "side": "W",
+   "name": "Middle row, west bed",
+   "x": 2,
+   "y": 8,
+   "w": 17,
+   "h": 4,
+   "areaSqFt": 68
+  },
+  {
+   "id": "M-E",
+   "kind": "inGround",
+   "row": "M",
+   "side": "E",
+   "name": "Middle row, east bed",
+   "x": 21,
+   "y": 8,
+   "w": 17,
+   "h": 4,
+   "areaSqFt": 68
+  },
+  {
+   "id": "S-W",
+   "kind": "inGround",
+   "row": "S",
+   "side": "W",
+   "name": "South row, west bed",
+   "x": 2,
+   "y": 14,
+   "w": 17,
+   "h": 4,
+   "areaSqFt": 68
+  },
+  {
+   "id": "S-E",
+   "kind": "inGround",
+   "row": "S",
+   "side": "E",
+   "name": "South row, east bed",
+   "x": 21,
+   "y": 14,
+   "w": 17,
+   "h": 4,
+   "areaSqFt": 68
+  },
+  {
+   "id": "RB1",
+   "kind": "raised",
+   "name": "Raised bed 1",
+   "sizeFt": [
+    4,
+    8
+   ],
+   "placement": "Outside the garden, full sun",
+   "use": "Raw-eaten greens: lettuce, spinach, radishes, Swiss chard in 2-ft blocks; 4 basil in summer",
+   "lid": "Hinged box lid, about 18 in tall, 1/2-in hardware cloth"
+  },
+  {
+   "id": "RB2",
+   "kind": "raised",
+   "name": "Raised bed 2",
+   "sizeFt": [
+    4,
+    8
+   ],
+   "placement": "Outside the garden, full sun",
+   "use": "32 'Chandler' strawberries, replanted each fall",
+   "lid": "Hinged box lid, about 18 in tall, 1/2-in hardware cloth"
+  },
+  {
+   "id": "BLUEBERRIES",
+   "kind": "fruit",
+   "name": "Blueberry row",
+   "placement": "Separate acidic spot where they won't shade the garden",
+   "plants": 3,
+   "spacingFt": 6
+  },
+  {
+   "id": "MUSCADINE-WIRE",
+   "kind": "fruit",
+   "name": "Muscadine wire",
+   "placement": "Along the north side of the garden; shade falls north, away from the beds",
+   "plants": 2,
+   "spacingFt": 20,
+   "wireFt": 45,
+   "posts": 3,
+   "vineX": [
+    10,
+    30
+   ],
+   "note": "x positions are measured on the garden's 40-ft east-west axis; distance north of the garden is your choice."
+  }
+ ],
+ "rotation": {
+  "baseYear": 2028,
+  "rows": [
+   "N",
+   "M",
+   "S"
+  ],
+  "groups": {
+   "tomato": {
+    "name": "Tomato group",
+    "crops": [
+     "tomato",
+     "pepper",
+     "cucumber",
+     "squash",
+     "basil",
+     "marigold",
+     "nasturtium"
+    ]
+   },
+   "bean": {
+    "name": "Bean group",
+    "crops": [
+     "pole_bean",
+     "bush_bean",
+     "southern_pea",
+     "zinnia"
+    ]
+   },
+   "sweetPotato": {
+    "name": "Sweet-potato group",
+    "crops": [
+     "sweet_potato",
+     "okra"
+    ]
+   }
+  },
+  "table": {
+   "2028": {
+    "N": "tomato",
+    "M": "bean",
+    "S": "sweetPotato"
+   },
+   "2029": {
+    "N": "sweetPotato",
+    "M": "tomato",
+    "S": "bean"
+   },
+   "2030": {
+    "N": "bean",
+    "M": "sweetPotato",
+    "S": "tomato"
+   }
+  },
+  "baseRowIndex": {
+   "tomato": 0,
+   "bean": 1,
+   "sweetPotato": 2
+  },
+  "formula": "rowIndex(group, year) = (baseRowIndex[group] + (year - 2028)) mod 3, with rows indexed N=0, M=1, S=2. Use a non-negative mod.",
+  "rule": "Each December every group moves one row south; the south row's group wraps to the north row. The cycle repeats every 3 years (2031 = 2028).",
+  "fallRule": "Fall crops go in the same row as that year's summer group: after tomato -> cabbage/broccoli (W) + collards/kale (E); after bean -> carrots (W) + turnips/mustard (E); after sweet potato -> garlic + onions (W) + extra collards/kale (E).",
+  "seasonOrderInARow": "A row runs tomato -> sweet potato -> bean -> tomato, so the spring of a tomato year follows a bean fall, and so on."
+ },
+ "crops": [
+  {
+   "id": "tomato",
+   "name": "Tomatoes",
+   "group": "tomato",
+   "rawEaten": true,
+   "where": "Tomato row, west bed, north edge on the trellis",
+   "spacing": "18 in apart along the trellis",
+   "spacingSource": "spec",
+   "counts": {
+    "summer": 10
+   },
+   "seedCounts": {
+    "feb": 14
+   },
+   "companions": [
+    "basil",
+    "marigold"
+   ],
+   "howTo": "Start seeds indoors in mid-February. Set plants out along the trellis about 2 weeks after last frost and tie them up as they grow. Pick when fully colored.",
+   "windows": [
+    {
+     "id": "start",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "02-18",
+      "anchor": "lastFrost",
+      "offsetDays": -42,
+      "relative": "6 weeks before last frost"
+     },
+     "end": {
+      "md": "04-14",
+      "anchor": "lastFrost",
+      "offsetDays": 13,
+      "relative": "13 days after last frost"
+     }
+    },
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     },
+     "end": {
+      "md": "05-01",
+      "anchor": "lastFrost",
+      "offsetDays": 30,
+      "relative": "about 4 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "07-01",
+      "anchor": "lastFrost",
+      "offsetDays": 91,
+      "relative": "13 weeks after last frost"
+     },
+     "end": {
+      "md": "09-15",
+      "anchor": "lastFrost",
+      "offsetDays": 167,
+      "relative": "about 24 weeks after last frost"
+     }
+    }
+   ],
+   "rawRule": false,
+   "flexible": false
+  },
+  {
+   "id": "pepper",
+   "name": "Peppers",
+   "group": "tomato",
+   "rawEaten": true,
+   "where": "Tomato row, west bed, middle",
+   "spacing": "18 in apart",
+   "spacingSource": "spec",
+   "counts": {
+    "summer": 11
+   },
+   "seedCounts": {
+    "mar": 14
+   },
+   "companions": [
+    "basil"
+   ],
+   "howTo": "Start seeds indoors Mar 1; they are slow. Plant out once nights stay warm, in early May. They keep producing until frost.",
+   "windows": [
+    {
+     "id": "start",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "03-01",
+      "anchor": "lastFrost",
+      "offsetDays": -31,
+      "relative": "about 4 weeks before last frost"
+     },
+     "end": {
+      "md": "04-30",
+      "anchor": "lastFrost",
+      "offsetDays": 29,
+      "relative": "about 4 weeks after last frost"
+     }
+    },
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "05-01",
+      "anchor": "lastFrost",
+      "offsetDays": 30,
+      "relative": "about 4 weeks after last frost"
+     },
+     "end": {
+      "md": "05-20",
+      "anchor": "lastFrost",
+      "offsetDays": 49,
+      "relative": "7 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "07-15",
+      "anchor": "lastFrost",
+      "offsetDays": 105,
+      "relative": "15 weeks after last frost"
+     },
+     "end": {
+      "md": "11-01",
+      "anchor": "firstFrost",
+      "offsetDays": -4,
+      "relative": "4 days before first frost"
+     }
+    }
+   ],
+   "rawRule": false,
+   "flexible": false
+  },
+  {
+   "id": "basil",
+   "name": "Basil",
+   "group": "tomato",
+   "rawEaten": true,
+   "where": "Tomato row, west bed, along the front (6); raised bed 1 in summer (4)",
+   "spacing": "12 in apart",
+   "spacingSource": "standard",
+   "counts": {
+    "summerInGround": 6,
+    "summerRB1": 4
+   },
+   "seedCounts": {
+    "mar": 12
+   },
+   "companions": [
+    "tomato",
+    "pepper"
+   ],
+   "howTo": "Start seeds indoors in mid-March. Plant out in early May. Pinch off flower heads so it keeps making leaves.",
+   "windows": [
+    {
+     "id": "start",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "03-15",
+      "anchor": "lastFrost",
+      "offsetDays": -17,
+      "relative": "about 2 weeks before last frost"
+     },
+     "end": {
+      "md": "04-30",
+      "anchor": "lastFrost",
+      "offsetDays": 29,
+      "relative": "about 4 weeks after last frost"
+     }
+    },
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "05-01",
+      "anchor": "lastFrost",
+      "offsetDays": 30,
+      "relative": "about 4 weeks after last frost"
+     },
+     "end": {
+      "md": "05-15",
+      "anchor": "lastFrost",
+      "offsetDays": 44,
+      "relative": "about 6 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "06-01",
+      "anchor": "lastFrost",
+      "offsetDays": 61,
+      "relative": "about 9 weeks after last frost"
+     },
+     "end": {
+      "md": "09-30",
+      "anchor": "firstFrost",
+      "offsetDays": -36,
+      "relative": "about 5 weeks before first frost"
+     }
+    }
+   ],
+   "rawRule": false,
+   "flexible": false
+  },
+  {
+   "id": "marigold",
+   "name": "Marigolds",
+   "group": "tomato",
+   "flexible": true,
+   "where": "Tomato row, west bed, along the front",
+   "spacing": "12 in apart",
+   "spacingSource": "standard",
+   "counts": {
+    "summer": 6
+   },
+   "seedCounts": {
+    "feb": 8
+   },
+   "companions": [
+    "tomato"
+   ],
+   "howTo": "Start indoors in mid-February and plant out with the tomatoes. They draw pollinators and helpful insects. They only fight nematodes if grown as a cover crop and turned under.",
+   "windows": [
+    {
+     "id": "start",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "02-15",
+      "anchor": "lastFrost",
+      "offsetDays": -45,
+      "relative": "about 6 weeks before last frost"
+     },
+     "end": {
+      "md": "04-01",
+      "anchor": "lastFrost",
+      "offsetDays": 0,
+      "relative": "on the last frost date"
+     }
+    },
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     },
+     "end": {
+      "md": "05-15",
+      "anchor": "lastFrost",
+      "offsetDays": 44,
+      "relative": "about 6 weeks after last frost"
+     }
+    }
+   ],
+   "rawEaten": false,
+   "rawRule": false
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumbers",
+   "group": "tomato",
+   "rawEaten": true,
+   "where": "Tomato row, east bed, north edge on the trellis",
+   "spacing": "1 ft apart along the trellis",
+   "spacingSource": "spec",
+   "counts": {
+    "summer": 16
+   },
+   "companions": [
+    "nasturtium"
+   ],
+   "howTo": "Sow seed straight in the ground at the trellis about 2 weeks after last frost. Guide vines up the panel. Pick often, while small.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     },
+     "end": {
+      "md": "05-15",
+      "anchor": "lastFrost",
+      "offsetDays": 44,
+      "relative": "about 6 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "06-01",
+      "anchor": "lastFrost",
+      "offsetDays": 61,
+      "relative": "about 9 weeks after last frost"
+     },
+     "end": {
+      "md": "07-31",
+      "anchor": "lastFrost",
+      "offsetDays": 121,
+      "relative": "about 17 weeks after last frost"
+     }
+    }
+   ],
+   "rawRule": false,
+   "flexible": false
+  },
+  {
+   "id": "squash",
+   "name": "Squash and zucchini",
+   "group": "tomato",
+   "where": "Tomato row, east bed, middle",
+   "spacing": "about 3 ft apart",
+   "spacingSource": "spec",
+   "counts": {
+    "summer": 6
+   },
+   "companions": [
+    "nasturtium"
+   ],
+   "howTo": "Sow seed in the ground about 2 weeks after last frost. Pick zucchini at 6-8 in. Optional: a blue hubbard squash at a corner draws squash bugs away.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     },
+     "end": {
+      "md": "05-15",
+      "anchor": "lastFrost",
+      "offsetDays": 44,
+      "relative": "about 6 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "06-01",
+      "anchor": "lastFrost",
+      "offsetDays": 61,
+      "relative": "about 9 weeks after last frost"
+     },
+     "end": {
+      "md": "08-15",
+      "anchor": "lastFrost",
+      "offsetDays": 136,
+      "relative": "about 19 weeks after last frost"
+     }
+    }
+   ],
+   "rawEaten": false,
+   "rawRule": false,
+   "flexible": false
+  },
+  {
+   "id": "nasturtium",
+   "name": "Nasturtiums",
+   "group": "tomato",
+   "flexible": true,
+   "where": "Tomato row, east bed, both ends",
+   "spacing": "a few plants at each end",
+   "spacingSource": "spec",
+   "counts": {},
+   "companions": [
+    "cucumber",
+    "squash"
+   ],
+   "howTo": "Sow seed at both ends of the bed when you sow the cucumbers and squash. Direct-sown; no indoor start.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     },
+     "end": {
+      "md": "05-15",
+      "anchor": "lastFrost",
+      "offsetDays": 44,
+      "relative": "about 6 weeks after last frost"
+     }
+    }
+   ],
+   "rawEaten": false,
+   "rawRule": false
+  },
+  {
+   "id": "pole_bean",
+   "name": "Pole and butter beans",
+   "group": "bean",
+   "where": "Bean row, west bed, north edge on the trellis",
+   "spacing": "6 in apart along the trellis (about 34 seeds)",
+   "spacingSource": "spec",
+   "counts": {},
+   "companions": [
+    "zinnia"
+   ],
+   "howTo": "Sow seed at the trellis in early June. Vines climb on their own. Pick snap beans young; let butter beans fill out.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "06-01",
+      "anchor": "lastFrost",
+      "offsetDays": 61,
+      "relative": "about 9 weeks after last frost"
+     },
+     "end": {
+      "md": "06-15",
+      "anchor": "lastFrost",
+      "offsetDays": 75,
+      "relative": "about 11 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "07-25",
+      "anchor": "lastFrost",
+      "offsetDays": 115,
+      "relative": "about 16 weeks after last frost"
+     },
+     "end": {
+      "md": "09-30",
+      "anchor": "firstFrost",
+      "offsetDays": -36,
+      "relative": "about 5 weeks before first frost"
+     }
+    }
+   ],
+   "rawEaten": false,
+   "rawRule": false,
+   "flexible": false
+  },
+  {
+   "id": "bush_bean",
+   "name": "Bush beans",
+   "group": "bean",
+   "where": "Bean row, west bed, middle (2 rows)",
+   "spacing": "2 rows, seeds 3 in apart",
+   "spacingSource": "spec",
+   "counts": {},
+   "companions": [
+    "zinnia"
+   ],
+   "howTo": "Sow seed in early June. Most of the crop comes in over 2-3 weeks, good for freezing.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "06-01",
+      "anchor": "lastFrost",
+      "offsetDays": 61,
+      "relative": "about 9 weeks after last frost"
+     },
+     "end": {
+      "md": "06-15",
+      "anchor": "lastFrost",
+      "offsetDays": 75,
+      "relative": "about 11 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "07-25",
+      "anchor": "lastFrost",
+      "offsetDays": 115,
+      "relative": "about 16 weeks after last frost"
+     },
+     "end": {
+      "md": "08-31",
+      "anchor": "lastFrost",
+      "offsetDays": 152,
+      "relative": "about 22 weeks after last frost"
+     }
+    }
+   ],
+   "rawEaten": false,
+   "rawRule": false,
+   "flexible": false
+  },
+  {
+   "id": "southern_pea",
+   "name": "Southern peas",
+   "group": "bean",
+   "where": "Bean row, east bed (3 rows)",
+   "spacing": "3 rows, seeds 4 in apart",
+   "spacingSource": "spec",
+   "counts": {},
+   "companions": [
+    "zinnia"
+   ],
+   "howTo": "Sow seed in early June. They handle heat and dry spells well. Pick pods green for shelling or dry for storage.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "06-01",
+      "anchor": "lastFrost",
+      "offsetDays": 61,
+      "relative": "about 9 weeks after last frost"
+     },
+     "end": {
+      "md": "06-15",
+      "anchor": "lastFrost",
+      "offsetDays": 75,
+      "relative": "about 11 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "07-25",
+      "anchor": "lastFrost",
+      "offsetDays": 115,
+      "relative": "about 16 weeks after last frost"
+     },
+     "end": {
+      "md": "08-31",
+      "anchor": "lastFrost",
+      "offsetDays": 152,
+      "relative": "about 22 weeks after last frost"
+     }
+    }
+   ],
+   "rawEaten": false,
+   "rawRule": false,
+   "flexible": false
+  },
+  {
+   "id": "zinnia",
+   "name": "Zinnias",
+   "group": "bean",
+   "flexible": true,
+   "where": "Bean row, both ends of both beds",
+   "spacing": "a few plants at each end",
+   "spacingSource": "spec",
+   "counts": {},
+   "companions": [
+    "pole_bean",
+    "bush_bean",
+    "southern_pea"
+   ],
+   "howTo": "Sow seed at the bed ends in late April or early May. They bring pollinators all summer. Direct-sown; no indoor start.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     },
+     "end": {
+      "md": "05-15",
+      "anchor": "lastFrost",
+      "offsetDays": 44,
+      "relative": "about 6 weeks after last frost"
+     }
+    }
+   ],
+   "rawEaten": false,
+   "rawRule": false
+  },
+  {
+   "id": "sweet_potato",
+   "name": "Sweet potatoes",
+   "group": "sweetPotato",
+   "where": "Sweet-potato row: 20 slips down the middle of the west bed, 8 in the east bed",
+   "spacing": "10 in apart",
+   "spacingSource": "spec",
+   "counts": {
+    "summerW": 20,
+    "summerE": 8,
+    "total": 28
+   },
+   "howTo": "Plant slips late May once the soil is warm. Vines fill the bed and spill into the paths. Dig before frost and cure somewhere warm for 7-10 days.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "05-20",
+      "anchor": "lastFrost",
+      "offsetDays": 49,
+      "relative": "7 weeks after last frost"
+     },
+     "end": {
+      "md": "06-01",
+      "anchor": "lastFrost",
+      "offsetDays": 61,
+      "relative": "about 9 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "09-10",
+      "anchor": "firstFrost",
+      "offsetDays": -56,
+      "relative": "8 weeks before first frost"
+     },
+     "end": {
+      "md": "10-25",
+      "anchor": "firstFrost",
+      "offsetDays": -11,
+      "relative": "11 days before first frost"
+     }
+    }
+   ],
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "okra",
+   "name": "Okra",
+   "group": "sweetPotato",
+   "where": "Sweet-potato row, east bed, north edge",
+   "spacing": "about 16 in apart",
+   "spacingSource": "spec",
+   "counts": {
+    "summer": 12
+   },
+   "howTo": "Sow seed in May after the winter greens come out. Pick pods at 3-4 in, every day or two in summer.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "05-01",
+      "anchor": "lastFrost",
+      "offsetDays": 30,
+      "relative": "about 4 weeks after last frost"
+     },
+     "end": {
+      "md": "05-31",
+      "anchor": "lastFrost",
+      "offsetDays": 60,
+      "relative": "about 9 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "07-01",
+      "anchor": "lastFrost",
+      "offsetDays": 91,
+      "relative": "13 weeks after last frost"
+     },
+     "end": {
+      "md": "10-31",
+      "anchor": "firstFrost",
+      "offsetDays": -5,
+      "relative": "5 days before first frost"
+     }
+    }
+   ],
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "collards",
+   "name": "Collards",
+   "where": "Fall: tomato row east bed (11); extras in the sweet-potato row east bed",
+   "spacing": "18 in apart",
+   "spacingSource": "standard",
+   "counts": {
+    "fall": 11
+   },
+   "seedCounts": {
+    "jul": 22
+   },
+   "howTo": "Start indoors in July and set out in late August. Pick lower leaves all winter; frost makes them sweeter.",
+   "windows": [
+    {
+     "id": "winterHarvest",
+     "type": "H",
+     "label": "Harvest (winter)",
+     "start": {
+      "md": "01-01",
+      "anchor": "fixed",
+      "offsetDays": null
+     },
+     "end": {
+      "md": "04-20",
+      "anchor": "lastFrost",
+      "offsetDays": 19,
+      "relative": "about 3 weeks after last frost"
+     }
+    },
+    {
+     "id": "fallStart",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "07-01",
+      "anchor": "firstFrost",
+      "offsetDays": -127,
+      "relative": "about 18 weeks before first frost"
+     },
+     "end": {
+      "md": "08-14",
+      "anchor": "firstFrost",
+      "offsetDays": -83,
+      "relative": "about 12 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "08-15",
+      "anchor": "firstFrost",
+      "offsetDays": -82,
+      "relative": "about 12 weeks before first frost"
+     },
+     "end": {
+      "md": "08-31",
+      "anchor": "firstFrost",
+      "offsetDays": -66,
+      "relative": "about 9 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "10-15",
+      "anchor": "firstFrost",
+      "offsetDays": -21,
+      "relative": "3 weeks before first frost"
+     },
+     "end": {
+      "md": "12-31",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    }
+   ],
+   "group": null,
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "where": "Spring: sweet-potato row west bed. Fall: tomato row west bed.",
+   "spacing": "18 in apart",
+   "spacingSource": "standard",
+   "counts": {
+    "spring": 16,
+    "fall": 16
+   },
+   "seedCounts": {
+    "jan": 20,
+    "jul": 20
+   },
+   "howTo": "Start indoors in mid-January for spring and in July for fall. Set out Mar 1-15 and again Aug 20-Sep 15. Cut heads when firm.",
+   "windows": [
+    {
+     "id": "springStart",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "01-10",
+      "anchor": "lastFrost",
+      "offsetDays": -81,
+      "relative": "about 12 weeks before last frost"
+     },
+     "end": {
+      "md": "02-28",
+      "anchor": "lastFrost",
+      "offsetDays": -32,
+      "relative": "about 5 weeks before last frost"
+     }
+    },
+    {
+     "id": "springPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "03-01",
+      "anchor": "lastFrost",
+      "offsetDays": -31,
+      "relative": "about 4 weeks before last frost"
+     },
+     "end": {
+      "md": "03-15",
+      "anchor": "lastFrost",
+      "offsetDays": -17,
+      "relative": "about 2 weeks before last frost"
+     }
+    },
+    {
+     "id": "springHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "05-10",
+      "anchor": "lastFrost",
+      "offsetDays": 39,
+      "relative": "about 6 weeks after last frost"
+     },
+     "end": {
+      "md": "06-05",
+      "anchor": "lastFrost",
+      "offsetDays": 65,
+      "relative": "about 9 weeks after last frost"
+     }
+    },
+    {
+     "id": "fallStart",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "07-01",
+      "anchor": "firstFrost",
+      "offsetDays": -127,
+      "relative": "about 18 weeks before first frost"
+     },
+     "end": {
+      "md": "08-20",
+      "anchor": "firstFrost",
+      "offsetDays": -77,
+      "relative": "11 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "08-20",
+      "anchor": "firstFrost",
+      "offsetDays": -77,
+      "relative": "11 weeks before first frost"
+     },
+     "end": {
+      "md": "09-15",
+      "anchor": "firstFrost",
+      "offsetDays": -51,
+      "relative": "about 7 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "11-01",
+      "anchor": "firstFrost",
+      "offsetDays": -4,
+      "relative": "4 days before first frost"
+     },
+     "end": {
+      "md": "12-31",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    }
+   ],
+   "group": null,
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "where": "Spring: sweet-potato row west bed. Fall: tomato row west bed.",
+   "spacing": "18 in apart",
+   "spacingSource": "standard",
+   "counts": {
+    "spring": 11,
+    "fall": 11
+   },
+   "seedCounts": {
+    "jan": 14,
+    "jul": 14
+   },
+   "howTo": "Start indoors in mid-January for spring and in July for fall. Set out Mar 1-15 and again Aug 20-Sep 15. Cut the main head while buds are tight; side shoots follow.",
+   "windows": [
+    {
+     "id": "springStart",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "01-10",
+      "anchor": "lastFrost",
+      "offsetDays": -81,
+      "relative": "about 12 weeks before last frost"
+     },
+     "end": {
+      "md": "02-28",
+      "anchor": "lastFrost",
+      "offsetDays": -32,
+      "relative": "about 5 weeks before last frost"
+     }
+    },
+    {
+     "id": "springPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "03-01",
+      "anchor": "lastFrost",
+      "offsetDays": -31,
+      "relative": "about 4 weeks before last frost"
+     },
+     "end": {
+      "md": "03-15",
+      "anchor": "lastFrost",
+      "offsetDays": -17,
+      "relative": "about 2 weeks before last frost"
+     }
+    },
+    {
+     "id": "springHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "05-10",
+      "anchor": "lastFrost",
+      "offsetDays": 39,
+      "relative": "about 6 weeks after last frost"
+     },
+     "end": {
+      "md": "06-05",
+      "anchor": "lastFrost",
+      "offsetDays": 65,
+      "relative": "about 9 weeks after last frost"
+     }
+    },
+    {
+     "id": "fallStart",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "07-01",
+      "anchor": "firstFrost",
+      "offsetDays": -127,
+      "relative": "about 18 weeks before first frost"
+     },
+     "end": {
+      "md": "08-20",
+      "anchor": "firstFrost",
+      "offsetDays": -77,
+      "relative": "11 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "08-20",
+      "anchor": "firstFrost",
+      "offsetDays": -77,
+      "relative": "11 weeks before first frost"
+     },
+     "end": {
+      "md": "09-15",
+      "anchor": "firstFrost",
+      "offsetDays": -51,
+      "relative": "about 7 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "11-01",
+      "anchor": "firstFrost",
+      "offsetDays": -4,
+      "relative": "4 days before first frost"
+     },
+     "end": {
+      "md": "12-31",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    }
+   ],
+   "group": null,
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "kale",
+   "name": "Kale",
+   "where": "Fall: tomato row east bed (17); extras in the sweet-potato row east bed",
+   "spacing": "18 in apart",
+   "spacingSource": "standard",
+   "counts": {
+    "fall": 17
+   },
+   "seedCounts": {
+    "jul": 30
+   },
+   "howTo": "Start indoors in mid-July and set out early September. Pick outer leaves all winter.",
+   "windows": [
+    {
+     "id": "winterHarvest",
+     "type": "H",
+     "label": "Harvest (winter)",
+     "start": {
+      "md": "01-01",
+      "anchor": "fixed",
+      "offsetDays": null
+     },
+     "end": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     }
+    },
+    {
+     "id": "fallStart",
+     "type": "S",
+     "label": "Start indoors",
+     "start": {
+      "md": "07-15",
+      "anchor": "firstFrost",
+      "offsetDays": -113,
+      "relative": "about 16 weeks before first frost"
+     },
+     "end": {
+      "md": "08-31",
+      "anchor": "firstFrost",
+      "offsetDays": -66,
+      "relative": "about 9 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "09-01",
+      "anchor": "firstFrost",
+      "offsetDays": -65,
+      "relative": "about 9 weeks before first frost"
+     },
+     "end": {
+      "md": "09-15",
+      "anchor": "firstFrost",
+      "offsetDays": -51,
+      "relative": "about 7 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "10-15",
+      "anchor": "firstFrost",
+      "offsetDays": -21,
+      "relative": "3 weeks before first frost"
+     },
+     "end": {
+      "md": "12-31",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    }
+   ],
+   "group": null,
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "turnip",
+   "name": "Turnips",
+   "where": "Fall: bean row east bed (4 rows with mustard/turnips). Spring: tomato row quick greens.",
+   "spacing": "4 rows across the bed; thin to about 4 in",
+   "spacingSource": "spec+standard",
+   "counts": {},
+   "howTo": "Sow seed straight in the ground. Thin seedlings and eat the thinnings. Pull roots at 2-3 in; greens are good too.",
+   "windows": [
+    {
+     "id": "springPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "02-15",
+      "anchor": "lastFrost",
+      "offsetDays": -45,
+      "relative": "about 6 weeks before last frost"
+     },
+     "end": {
+      "md": "03-15",
+      "anchor": "lastFrost",
+      "offsetDays": -17,
+      "relative": "about 2 weeks before last frost"
+     }
+    },
+    {
+     "id": "springHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "03-25",
+      "anchor": "lastFrost",
+      "offsetDays": -7,
+      "relative": "1 week before last frost"
+     },
+     "end": {
+      "md": "04-14",
+      "anchor": "lastFrost",
+      "offsetDays": 13,
+      "relative": "13 days after last frost"
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "08-15",
+      "anchor": "firstFrost",
+      "offsetDays": -82,
+      "relative": "about 12 weeks before first frost"
+     },
+     "end": {
+      "md": "09-15",
+      "anchor": "firstFrost",
+      "offsetDays": -51,
+      "relative": "about 7 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "10-01",
+      "anchor": "firstFrost",
+      "offsetDays": -35,
+      "relative": "5 weeks before first frost"
+     },
+     "end": {
+      "md": "12-15",
+      "anchor": "firstFrost",
+      "offsetDays": 40,
+      "relative": "about 6 weeks after first frost"
+     }
+    }
+   ],
+   "group": null,
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "mustard",
+   "name": "Mustard greens",
+   "where": "Fall: bean row east bed (4 rows with mustard/turnips). Spring: tomato row quick greens.",
+   "spacing": "4 rows across the bed; thin to about 4 in",
+   "spacingSource": "spec+standard",
+   "counts": {},
+   "howTo": "Sow seed straight in the ground. Thin seedlings and eat the thinnings. Pick leaves young.",
+   "windows": [
+    {
+     "id": "springPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "02-15",
+      "anchor": "lastFrost",
+      "offsetDays": -45,
+      "relative": "about 6 weeks before last frost"
+     },
+     "end": {
+      "md": "03-15",
+      "anchor": "lastFrost",
+      "offsetDays": -17,
+      "relative": "about 2 weeks before last frost"
+     }
+    },
+    {
+     "id": "springHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "03-25",
+      "anchor": "lastFrost",
+      "offsetDays": -7,
+      "relative": "1 week before last frost"
+     },
+     "end": {
+      "md": "04-14",
+      "anchor": "lastFrost",
+      "offsetDays": 13,
+      "relative": "13 days after last frost"
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "08-15",
+      "anchor": "firstFrost",
+      "offsetDays": -82,
+      "relative": "about 12 weeks before first frost"
+     },
+     "end": {
+      "md": "09-15",
+      "anchor": "firstFrost",
+      "offsetDays": -51,
+      "relative": "about 7 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "10-01",
+      "anchor": "firstFrost",
+      "offsetDays": -35,
+      "relative": "5 weeks before first frost"
+     },
+     "end": {
+      "md": "12-15",
+      "anchor": "firstFrost",
+      "offsetDays": 40,
+      "relative": "about 6 weeks after first frost"
+     }
+    }
+   ],
+   "group": null,
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "carrot",
+   "name": "Carrots",
+   "rawEaten": true,
+   "rawRule": true,
+   "where": "Fall: bean row west bed, 3 rows where the bush beans were",
+   "spacing": "3 rows; thin to 2 in",
+   "spacingSource": "spec+standard",
+   "counts": {},
+   "howTo": "Sow seed early August and keep the soil moist until they sprout. Thin to 2 in. Dig from November through January.",
+   "windows": [
+    {
+     "id": "winterHarvest",
+     "type": "H",
+     "label": "Harvest (winter)",
+     "start": {
+      "md": "01-01",
+      "anchor": "fixed",
+      "offsetDays": null
+     },
+     "end": {
+      "md": "01-31",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "08-01",
+      "anchor": "firstFrost",
+      "offsetDays": -96,
+      "relative": "about 14 weeks before first frost"
+     },
+     "end": {
+      "md": "08-15",
+      "anchor": "firstFrost",
+      "offsetDays": -82,
+      "relative": "about 12 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "11-01",
+      "anchor": "firstFrost",
+      "offsetDays": -4,
+      "relative": "4 days before first frost"
+     },
+     "end": {
+      "md": "12-31",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    }
+   ],
+   "group": null,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "where": "Fall: sweet-potato row west bed (with the onions)",
+   "spacing": "6 in apart, 2 in deep",
+   "spacingSource": "standard",
+   "counts": {
+    "fall": 68
+   },
+   "howTo": "Plant single cloves pointed end up mid-October to early November. Mulch with straw. Dig when the lower leaves brown, late May to early June.",
+   "windows": [
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "05-25",
+      "anchor": "fixed",
+      "offsetDays": null
+     },
+     "end": {
+      "md": "06-10",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    },
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "10-15",
+      "anchor": "firstFrost",
+      "offsetDays": -21,
+      "relative": "3 weeks before first frost"
+     },
+     "end": {
+      "md": "11-10",
+      "anchor": "firstFrost",
+      "offsetDays": 5,
+      "relative": "5 days after first frost"
+     }
+    }
+   ],
+   "group": null,
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "onion",
+   "name": "Onions",
+   "where": "Fall: sweet-potato row west bed (with the garlic)",
+   "spacing": "4 in apart",
+   "spacingSource": "standard",
+   "counts": {
+    "fall": 100
+   },
+   "howTo": "Set onion plants or sets Oct 1-15. Dig when the tops fall over in late May or early June, then dry them in shade.",
+   "windows": [
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "05-15",
+      "anchor": "fixed",
+      "offsetDays": null
+     },
+     "end": {
+      "md": "06-05",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    },
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "10-01",
+      "anchor": "firstFrost",
+      "offsetDays": -35,
+      "relative": "5 weeks before first frost"
+     },
+     "end": {
+      "md": "10-15",
+      "anchor": "firstFrost",
+      "offsetDays": -21,
+      "relative": "3 weeks before first frost"
+     }
+    }
+   ],
+   "group": null,
+   "rawEaten": false,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "lettuce",
+   "name": "Leaf lettuce",
+   "rawEaten": true,
+   "rawRule": true,
+   "where": "Raised bed 1 (2-ft block); from spring 2029 also tomato-row quick greens",
+   "spacing": "8 in apart",
+   "spacingSource": "standard",
+   "counts": {},
+   "howTo": "Sow seed in a 2-ft block. Cut outer leaves and let the plants regrow. Rinse well.",
+   "windows": [
+    {
+     "id": "springPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "02-15",
+      "anchor": "lastFrost",
+      "offsetDays": -45,
+      "relative": "about 6 weeks before last frost"
+     },
+     "end": {
+      "md": "03-31",
+      "anchor": "lastFrost",
+      "offsetDays": -1,
+      "relative": "1 days before last frost"
+     }
+    },
+    {
+     "id": "springHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "04-01",
+      "anchor": "lastFrost",
+      "offsetDays": 0,
+      "relative": "on the last frost date"
+     },
+     "end": {
+      "md": "05-15",
+      "anchor": "lastFrost",
+      "offsetDays": 44,
+      "relative": "about 6 weeks after last frost"
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "09-01",
+      "anchor": "firstFrost",
+      "offsetDays": -65,
+      "relative": "about 9 weeks before first frost"
+     },
+     "end": {
+      "md": "09-15",
+      "anchor": "firstFrost",
+      "offsetDays": -51,
+      "relative": "about 7 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "10-15",
+      "anchor": "firstFrost",
+      "offsetDays": -21,
+      "relative": "3 weeks before first frost"
+     },
+     "end": {
+      "md": "12-15",
+      "anchor": "firstFrost",
+      "offsetDays": 40,
+      "relative": "about 6 weeks after first frost"
+     }
+    }
+   ],
+   "group": null,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "spinach",
+   "name": "Spinach",
+   "rawEaten": true,
+   "rawRule": true,
+   "where": "Raised bed 1 (2-ft block)",
+   "spacing": "4 in apart",
+   "spacingSource": "standard",
+   "counts": {},
+   "howTo": "Sow seed in a 2-ft block in cool weather. It bolts once days get hot.",
+   "windows": [
+    {
+     "id": "springPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "02-15",
+      "anchor": "lastFrost",
+      "offsetDays": -45,
+      "relative": "about 6 weeks before last frost"
+     },
+     "end": {
+      "md": "03-15",
+      "anchor": "lastFrost",
+      "offsetDays": -17,
+      "relative": "about 2 weeks before last frost"
+     }
+    },
+    {
+     "id": "springHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "04-05",
+      "anchor": "lastFrost",
+      "offsetDays": 4,
+      "relative": "4 days after last frost"
+     },
+     "end": {
+      "md": "05-10",
+      "anchor": "lastFrost",
+      "offsetDays": 39,
+      "relative": "about 6 weeks after last frost"
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "08-15",
+      "anchor": "firstFrost",
+      "offsetDays": -82,
+      "relative": "about 12 weeks before first frost"
+     },
+     "end": {
+      "md": "09-15",
+      "anchor": "firstFrost",
+      "offsetDays": -51,
+      "relative": "about 7 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "10-10",
+      "anchor": "firstFrost",
+      "offsetDays": -26,
+      "relative": "about 4 weeks before first frost"
+     },
+     "end": {
+      "md": "12-31",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    }
+   ],
+   "group": null,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "radish",
+   "name": "Radishes",
+   "rawEaten": true,
+   "rawRule": true,
+   "where": "Raised bed 1 (2-ft block); from spring 2029 also tomato-row quick greens",
+   "spacing": "2 in apart",
+   "spacingSource": "standard",
+   "counts": {},
+   "howTo": "Sow a short row every 2 weeks. Ready in about a month; kids like pulling them.",
+   "windows": [
+    {
+     "id": "springPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "02-15",
+      "anchor": "lastFrost",
+      "offsetDays": -45,
+      "relative": "about 6 weeks before last frost"
+     },
+     "end": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     }
+    },
+    {
+     "id": "springHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "03-15",
+      "anchor": "lastFrost",
+      "offsetDays": -17,
+      "relative": "about 2 weeks before last frost"
+     },
+     "end": {
+      "md": "05-15",
+      "anchor": "lastFrost",
+      "offsetDays": 44,
+      "relative": "about 6 weeks after last frost"
+     }
+    },
+    {
+     "id": "fallPlant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "08-15",
+      "anchor": "firstFrost",
+      "offsetDays": -82,
+      "relative": "about 12 weeks before first frost"
+     },
+     "end": {
+      "md": "09-15",
+      "anchor": "firstFrost",
+      "offsetDays": -51,
+      "relative": "about 7 weeks before first frost"
+     }
+    },
+    {
+     "id": "fallHarvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "09-15",
+      "anchor": "firstFrost",
+      "offsetDays": -51,
+      "relative": "about 7 weeks before first frost"
+     },
+     "end": {
+      "md": "10-31",
+      "anchor": "firstFrost",
+      "offsetDays": -5,
+      "relative": "5 days before first frost"
+     }
+    }
+   ],
+   "group": null,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "chard",
+   "name": "Swiss chard",
+   "rawEaten": true,
+   "rawRule": true,
+   "where": "Raised bed 1 (2-ft block); stays all season",
+   "spacing": "12 in apart",
+   "spacingSource": "standard",
+   "counts": {},
+   "howTo": "Sow seed in late winter. Pick outer leaves from late April until mid-November.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "02-15",
+      "anchor": "lastFrost",
+      "offsetDays": -45,
+      "relative": "about 6 weeks before last frost"
+     },
+     "end": {
+      "md": "04-01",
+      "anchor": "lastFrost",
+      "offsetDays": 0,
+      "relative": "on the last frost date"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "04-20",
+      "anchor": "lastFrost",
+      "offsetDays": 19,
+      "relative": "about 3 weeks after last frost"
+     },
+     "end": {
+      "md": "11-15",
+      "anchor": "firstFrost",
+      "offsetDays": 10,
+      "relative": "10 days after first frost"
+     }
+    }
+   ],
+   "group": null,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberries ('Chandler')",
+   "rawEaten": true,
+   "rawRule": true,
+   "where": "Raised bed 2 (lidded), 32 plants",
+   "spacing": "1 ft apart each way, hill method, runners pinched off",
+   "spacingSource": "spec",
+   "counts": {
+    "fall": 32
+   },
+   "howTo": "Plant plugs Sep 20-Oct 10 and keep the lid closed. Pinch off runners. Pick April-May, then pull the plants in June and replant in fall.",
+   "windows": [
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "04-01",
+      "anchor": "lastFrost",
+      "offsetDays": 0,
+      "relative": "on the last frost date"
+     },
+     "end": {
+      "md": "05-31",
+      "anchor": "lastFrost",
+      "offsetDays": 60,
+      "relative": "about 9 weeks after last frost"
+     }
+    },
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant outside",
+     "start": {
+      "md": "09-20",
+      "anchor": "firstFrost",
+      "offsetDays": -46,
+      "relative": "about 7 weeks before first frost"
+     },
+     "end": {
+      "md": "10-10",
+      "anchor": "firstFrost",
+      "offsetDays": -26,
+      "relative": "about 4 weeks before first frost"
+     }
+    }
+   ],
+   "group": null,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "blueberry",
+   "name": "Blueberries (rabbiteye)",
+   "rawEaten": true,
+   "where": "Separate acidic spot away from the garden, 3 varieties (e.g. Climax, Premier, Tifblue or Powderblue)",
+   "spacing": "6 ft apart",
+   "spacingSource": "spec",
+   "counts": {
+    "plants": 3
+   },
+   "perennial": true,
+   "howTo": "Plant in February, first year only. Plant 3 different varieties so they cross-pollinate. Mulch with pine bark.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant (first year only)",
+     "start": {
+      "md": "02-01",
+      "anchor": "lastFrost",
+      "offsetDays": -59,
+      "relative": "about 8 weeks before last frost"
+     },
+     "end": {
+      "md": "02-28",
+      "anchor": "lastFrost",
+      "offsetDays": -32,
+      "relative": "about 5 weeks before last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "06-01",
+      "anchor": "fixed",
+      "offsetDays": null
+     },
+     "end": {
+      "md": "08-15",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    }
+   ],
+   "group": null,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  },
+  {
+   "id": "muscadine",
+   "name": "Muscadines",
+   "rawEaten": true,
+   "where": "Wire along the north side of the garden; Carlos and Noble (both self-fertile)",
+   "spacing": "20 ft apart",
+   "spacingSource": "spec",
+   "counts": {
+    "plants": 2
+   },
+   "perennial": true,
+   "howTo": "Plant Mar 15-Apr 15, first year only. Train one trunk to the wire and two arms along it. Prune side shoots back to 2-3 buds each January.",
+   "windows": [
+    {
+     "id": "plant",
+     "type": "P",
+     "label": "Plant (first year only)",
+     "start": {
+      "md": "03-15",
+      "anchor": "lastFrost",
+      "offsetDays": -17,
+      "relative": "about 2 weeks before last frost"
+     },
+     "end": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     }
+    },
+    {
+     "id": "harvest",
+     "type": "H",
+     "label": "Harvest",
+     "start": {
+      "md": "08-20",
+      "anchor": "fixed",
+      "offsetDays": null
+     },
+     "end": {
+      "md": "09-30",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    }
+   ],
+   "group": null,
+   "rawRule": false,
+   "companions": [],
+   "flexible": false
+  }
+ ],
+ "bedPlans": {
+  "tomato": {
+   "spring": {
+    "note": "Quick greens sown Feb 15 in both beds; everything is out by Apr 15 so the tomatoes can go in.",
+    "W": [
+     {
+      "crop": "radish",
+      "plant": "springPlant",
+      "harvest": [
+       "springHarvest"
+      ],
+      "zone": "north",
+      "note": "Suggested strip",
+      "outBy": {
+       "md": "04-15",
+       "anchor": "lastFrost",
+       "offsetDays": 14,
+       "relative": "2 weeks after last frost"
+      }
+     },
+     {
+      "crop": "mustard",
+      "plant": "springPlant",
+      "harvest": [
+       "springHarvest"
+      ],
+      "zone": "middle",
+      "note": "Suggested strip",
+      "outBy": {
+       "md": "04-15",
+       "anchor": "lastFrost",
+       "offsetDays": 14,
+       "relative": "2 weeks after last frost"
+      }
+     },
+     {
+      "crop": "lettuce",
+      "plant": "springPlant",
+      "harvest": [
+       "springHarvest"
+      ],
+      "zone": "south",
+      "note": "Suggested strip",
+      "outBy": {
+       "md": "04-15",
+       "anchor": "lastFrost",
+       "offsetDays": 14,
+       "relative": "2 weeks after last frost"
+      }
+     }
+    ],
+    "E": [
+     {
+      "crop": "radish",
+      "plant": "springPlant",
+      "harvest": [
+       "springHarvest"
+      ],
+      "zone": "north",
+      "note": "Suggested strip",
+      "outBy": {
+       "md": "04-15",
+       "anchor": "lastFrost",
+       "offsetDays": 14,
+       "relative": "2 weeks after last frost"
+      }
+     },
+     {
+      "crop": "mustard",
+      "plant": "springPlant",
+      "harvest": [
+       "springHarvest"
+      ],
+      "zone": "middle",
+      "note": "Suggested strip",
+      "outBy": {
+       "md": "04-15",
+       "anchor": "lastFrost",
+       "offsetDays": 14,
+       "relative": "2 weeks after last frost"
+      }
+     },
+     {
+      "crop": "lettuce",
+      "plant": "springPlant",
+      "harvest": [
+       "springHarvest"
+      ],
+      "zone": "south",
+      "note": "Suggested strip",
+      "outBy": {
+       "md": "04-15",
+       "anchor": "lastFrost",
+       "offsetDays": 14,
+       "relative": "2 weeks after last frost"
+      }
+     }
+    ]
+   },
+   "summer": {
+    "W": [
+     {
+      "crop": "tomato",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "north",
+      "count": 10,
+      "seedCount": 14,
+      "note": "On the trellis, 18 in apart",
+      "trellis": true
+     },
+     {
+      "crop": "pepper",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "middle",
+      "count": 11,
+      "seedCount": 14,
+      "note": "18 in apart"
+     },
+     {
+      "crop": "basil",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "south",
+      "count": 6,
+      "note": "Along the front"
+     },
+     {
+      "crop": "marigold",
+      "plant": "plant",
+      "harvest": [],
+      "zone": "south",
+      "count": 6,
+      "seedCount": 8,
+      "note": "Along the front"
+     }
+    ],
+    "E": [
+     {
+      "crop": "cucumber",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "north",
+      "count": 16,
+      "note": "On the trellis, 1 ft apart",
+      "trellis": true
+     },
+     {
+      "crop": "squash",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "middle",
+      "count": 6,
+      "note": "About 3 ft apart"
+     },
+     {
+      "crop": "nasturtium",
+      "plant": "plant",
+      "harvest": [],
+      "zone": "ends",
+      "note": "Both ends of the bed"
+     }
+    ]
+   },
+   "fall": {
+    "note": "Same row, after the summer crops. Pull tomatoes, basil and marigolds as they finish; the peppers stay until frost, so plant around them. Spare transplants go in the east bed.",
+    "W": [
+     {
+      "crop": "cabbage",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest"
+      ],
+      "zone": "north",
+      "count": 16,
+      "seedCount": 20,
+      "note": "North edge, where the tomatoes were"
+     },
+     {
+      "crop": "broccoli",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest"
+      ],
+      "zone": "south",
+      "count": 11,
+      "seedCount": 14,
+      "note": "Along the front, where the basil and marigolds were"
+     }
+    ],
+    "E": [
+     {
+      "crop": "collards",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "all",
+      "count": 11,
+      "seedCount": 22,
+      "note": "After the cucumbers and squash come out"
+     },
+     {
+      "crop": "kale",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "all",
+      "count": 17,
+      "seedCount": 30
+     }
+    ]
+   }
+  },
+  "bean": {
+   "spring": {
+    "note": "Last fall's garlic and onions (west) and extra greens (east) finish here.",
+    "W": [],
+    "E": []
+   },
+   "summer": {
+    "W": [
+     {
+      "crop": "pole_bean",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "north",
+      "note": "On the trellis, 6 in apart (about 34 seeds)",
+      "trellis": true
+     },
+     {
+      "crop": "bush_bean",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "middle",
+      "note": "2 rows, seeds 3 in apart"
+     },
+     {
+      "crop": "zinnia",
+      "plant": "plant",
+      "harvest": [],
+      "zone": "ends",
+      "note": "Both ends"
+     }
+    ],
+    "E": [
+     {
+      "crop": "southern_pea",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "all",
+      "note": "3 rows, seeds 4 in apart"
+     },
+     {
+      "crop": "zinnia",
+      "plant": "plant",
+      "harvest": [],
+      "zone": "ends",
+      "note": "Both ends"
+     }
+    ]
+   },
+   "fall": {
+    "W": [
+     {
+      "crop": "carrot",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "middle",
+      "note": "3 rows where the bush beans were (pull the bush beans first)"
+     }
+    ],
+    "E": [
+     {
+      "crop": "turnip",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest"
+      ],
+      "zone": "all",
+      "note": "4 rows shared with mustard, after the southern peas come out"
+     },
+     {
+      "crop": "mustard",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest"
+      ],
+      "zone": "all",
+      "note": "4 rows shared with turnips"
+     }
+    ]
+   }
+  },
+  "sweetPotato": {
+   "spring": {
+    "note": "Spring broccoli and cabbage go in the west bed; last fall's collards and kale finish in the east bed by late April.",
+    "W": [
+     {
+      "crop": "broccoli",
+      "plant": "springPlant",
+      "harvest": [
+       "springHarvest"
+      ],
+      "zone": "all",
+      "count": 11,
+      "seedCount": 14
+     },
+     {
+      "crop": "cabbage",
+      "plant": "springPlant",
+      "harvest": [
+       "springHarvest"
+      ],
+      "zone": "all",
+      "count": 16,
+      "seedCount": 20
+     }
+    ],
+    "E": []
+   },
+   "summer": {
+    "W": [
+     {
+      "crop": "sweet_potato",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "all",
+      "count": 20,
+      "note": "Down the middle, 10 in apart; vines fill the bed"
+     }
+    ],
+    "E": [
+     {
+      "crop": "okra",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "north",
+      "count": 12,
+      "note": "North edge, about 16 in apart"
+     },
+     {
+      "crop": "sweet_potato",
+      "plant": "plant",
+      "harvest": [
+       "harvest"
+      ],
+      "zone": "middle",
+      "count": 8,
+      "note": "10 in apart"
+     }
+    ]
+   },
+   "fall": {
+    "W": [
+     {
+      "crop": "garlic",
+      "plant": "plant",
+      "harvest": [
+       "+1:harvest"
+      ],
+      "zone": "all",
+      "count": 68,
+      "note": "About 68 cloves"
+     },
+     {
+      "crop": "onion",
+      "plant": "plant",
+      "harvest": [
+       "+1:harvest"
+      ],
+      "zone": "all",
+      "count": 100,
+      "note": "100 plants or sets"
+     }
+    ],
+    "E": [
+     {
+      "crop": "collards",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "south",
+      "note": "Extra for the freezer: the rest of the July collard seedlings, along the south front while the okra keeps going on the north edge"
+     },
+     {
+      "crop": "kale",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "south",
+      "note": "Extra for the freezer: the rest of the July kale seedlings, along the south front"
+     }
+    ]
+   }
+  }
+ },
+ "raisedBedPlans": {
+  "RB1": {
+   "note": "2-ft blocks (a 4x8 bed holds eight). Raw-eaten greens live here.",
+   "spring": [
+    {
+     "crop": "lettuce",
+     "plant": "springPlant",
+     "harvest": [
+      "springHarvest"
+     ],
+     "zone": "block-lettuce"
+    },
+    {
+     "crop": "spinach",
+     "plant": "springPlant",
+     "harvest": [
+      "springHarvest"
+     ],
+     "zone": "block-spinach"
+    },
+    {
+     "crop": "radish",
+     "plant": "springPlant",
+     "harvest": [
+      "springHarvest"
+     ],
+     "zone": "block-radish"
+    },
+    {
+     "crop": "chard",
+     "plant": "plant",
+     "harvest": [
+      "harvest"
+     ],
+     "zone": "block-chard",
+     "note": "Stays through summer and fall"
+    }
+   ],
+   "summer": [
+    {
+     "crop": "basil",
+     "plant": "plant",
+     "harvest": [
+      "harvest"
+     ],
+     "zone": "block-basil",
+     "count": 4,
+     "note": "Joins the chard for summer"
+    }
+   ],
+   "fall": [
+    {
+     "crop": "spinach",
+     "plant": "fallPlant",
+     "harvest": [
+      "fallHarvest"
+     ],
+     "zone": "block-spinach"
+    },
+    {
+     "crop": "radish",
+     "plant": "fallPlant",
+     "harvest": [
+      "fallHarvest"
+     ],
+     "zone": "block-radish"
+    },
+    {
+     "crop": "lettuce",
+     "plant": "fallPlant",
+     "harvest": [
+      "fallHarvest"
+     ],
+     "zone": "block-lettuce"
+    }
+   ]
+  },
+  "RB2": {
+   "note": "Strawberries are grown as an annual: planted each fall, pulled after the spring harvest.",
+   "fall": [
+    {
+     "crop": "strawberry",
+     "plant": "plant",
+     "harvest": [
+      "+1:harvest"
+     ],
+     "zone": "all",
+     "count": 32,
+     "note": "1 ft apart, hill method, runners pinched off",
+     "outByNextYear": {
+      "md": "06-15",
+      "anchor": "fixed",
+      "offsetDays": null
+     }
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "id": "jan-start-brassicas",
+   "month": 1,
+   "title": "Start spring broccoli and cabbage indoors",
+   "how": "Sow 14 broccoli and 20 cabbage in cell trays under the lights.",
+   "window": {
+    "start": {
+     "md": "01-10",
+     "anchor": "lastFrost",
+     "offsetDays": -81,
+     "relative": "about 12 weeks before last frost"
+    },
+    "end": {
+     "md": "01-20",
+     "anchor": "lastFrost",
+     "offsetDays": -71,
+     "relative": "about 10 weeks before last frost"
+    }
+   },
+   "crops": [
+    "broccoli",
+    "cabbage"
+   ],
+   "seedStarts": [
+    {
+     "crop": "broccoli",
+     "count": 14
+    },
+    {
+     "crop": "cabbage",
+     "count": 20
+    }
+   ],
+   "fromYear": 2028,
+   "category": "seeds",
+   "notifyOn": {
+    "md": "01-10",
+    "anchor": "lastFrost",
+    "offsetDays": -81,
+    "relative": "about 12 weeks before last frost"
+   }
+  },
+  {
+   "id": "jan-order-seeds",
+   "month": 1,
+   "title": "Order seeds",
+   "how": "Order any vegetable and flower seed you don't already have.",
+   "window": {
+    "start": {
+     "md": "01-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "01-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "01-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "jan-prune-muscadines",
+   "month": 1,
+   "title": "Prune the muscadines",
+   "how": "Cut last year's side shoots back to 2-3 buds each, leaving the trunk and the two arms.",
+   "window": {
+    "start": {
+     "md": "01-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "01-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "muscadine"
+   ],
+   "fromYear": 2029,
+   "note": "First pruning is the winter after planting.",
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "01-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "jan-harvest",
+   "month": 1,
+   "title": "Pick collards, kale and carrots",
+   "how": "Pick lower leaves of collards and kale; dig carrots as needed.",
+   "window": {
+    "start": {
+     "md": "01-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "01-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "collards",
+    "kale",
+    "carrot"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "01-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "feb-start-tomatoes",
+   "month": 2,
+   "title": "Start tomatoes and marigolds indoors",
+   "how": "Sow 14 tomatoes (from Feb 18) and 8 marigolds under the lights.",
+   "window": {
+    "start": {
+     "md": "02-15",
+     "anchor": "lastFrost",
+     "offsetDays": -45,
+     "relative": "about 6 weeks before last frost"
+    },
+    "end": {
+     "md": "02-25",
+     "anchor": "lastFrost",
+     "offsetDays": -35,
+     "relative": "5 weeks before last frost"
+    }
+   },
+   "crops": [
+    "tomato",
+    "marigold"
+   ],
+   "seedStarts": [
+    {
+     "crop": "tomato",
+     "count": 14
+    },
+    {
+     "crop": "marigold",
+     "count": 8
+    }
+   ],
+   "fromYear": 2028,
+   "category": "seeds",
+   "notifyOn": {
+    "md": "02-18",
+    "anchor": "lastFrost",
+    "offsetDays": -42,
+    "relative": "6 weeks before last frost"
+   }
+  },
+  {
+   "id": "feb-sow-quick-greens",
+   "month": 2,
+   "title": "Sow quick greens in the tomato row",
+   "how": "Sow radishes, mustard and leaf lettuce in both beds of this year's tomato row. They must be out by Apr 15.",
+   "window": {
+    "start": {
+     "md": "02-15",
+     "anchor": "lastFrost",
+     "offsetDays": -45,
+     "relative": "about 6 weeks before last frost"
+    },
+    "end": {
+     "md": "03-01",
+     "anchor": "lastFrost",
+     "offsetDays": -31,
+     "relative": "about 4 weeks before last frost"
+    }
+   },
+   "crops": [
+    "radish",
+    "mustard",
+    "lettuce"
+   ],
+   "where": {
+    "group": "tomato",
+    "season": "spring",
+    "bed": "both"
+   },
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "02-15",
+    "anchor": "lastFrost",
+    "offsetDays": -45,
+    "relative": "about 6 weeks before last frost"
+   }
+  },
+  {
+   "id": "feb-sow-rb1",
+   "month": 2,
+   "title": "Sow raised bed 1",
+   "how": "Sow lettuce, spinach, radishes and Swiss chard in 2-ft blocks.",
+   "window": {
+    "start": {
+     "md": "02-15",
+     "anchor": "lastFrost",
+     "offsetDays": -45,
+     "relative": "about 6 weeks before last frost"
+    },
+    "end": {
+     "md": "03-15",
+     "anchor": "lastFrost",
+     "offsetDays": -17,
+     "relative": "about 2 weeks before last frost"
+    }
+   },
+   "crops": [
+    "lettuce",
+    "spinach",
+    "radish",
+    "chard"
+   ],
+   "where": {
+    "bed": "RB1"
+   },
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "02-15",
+    "anchor": "lastFrost",
+    "offsetDays": -45,
+    "relative": "about 6 weeks before last frost"
+   }
+  },
+  {
+   "id": "feb-plant-blueberries",
+   "month": 2,
+   "title": "Plant the blueberries",
+   "how": "Plant 3 rabbiteye blueberries of different varieties, 6 ft apart, in their acidic spot. Mulch with pine bark.",
+   "window": {
+    "start": {
+     "md": "02-01",
+     "anchor": "lastFrost",
+     "offsetDays": -59,
+     "relative": "about 8 weeks before last frost"
+    },
+    "end": {
+     "md": "02-28",
+     "anchor": "lastFrost",
+     "offsetDays": -32,
+     "relative": "about 5 weeks before last frost"
+    }
+   },
+   "crops": [
+    "blueberry"
+   ],
+   "where": {
+    "bed": "BLUEBERRIES"
+   },
+   "firstYearOnly": true,
+   "onlyYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "02-01",
+    "anchor": "lastFrost",
+    "offsetDays": -59,
+    "relative": "about 8 weeks before last frost"
+   }
+  },
+  {
+   "id": "mar-start-peppers",
+   "month": 3,
+   "title": "Start peppers indoors",
+   "how": "Sow 14 peppers under the lights. A heat mat helps them sprout.",
+   "window": {
+    "start": {
+     "md": "03-01",
+     "anchor": "lastFrost",
+     "offsetDays": -31,
+     "relative": "about 4 weeks before last frost"
+    },
+    "end": {
+     "md": "03-07",
+     "anchor": "lastFrost",
+     "offsetDays": -25,
+     "relative": "about 4 weeks before last frost"
+    }
+   },
+   "crops": [
+    "pepper"
+   ],
+   "seedStarts": [
+    {
+     "crop": "pepper",
+     "count": 14
+    }
+   ],
+   "fromYear": 2028,
+   "category": "seeds",
+   "notifyOn": {
+    "md": "03-01",
+    "anchor": "lastFrost",
+    "offsetDays": -31,
+    "relative": "about 4 weeks before last frost"
+   }
+  },
+  {
+   "id": "mar-start-basil",
+   "month": 3,
+   "title": "Start basil indoors",
+   "how": "Sow 12 basil under the lights.",
+   "window": {
+    "start": {
+     "md": "03-15",
+     "anchor": "lastFrost",
+     "offsetDays": -17,
+     "relative": "about 2 weeks before last frost"
+    },
+    "end": {
+     "md": "03-22",
+     "anchor": "lastFrost",
+     "offsetDays": -10,
+     "relative": "10 days before last frost"
+    }
+   },
+   "crops": [
+    "basil"
+   ],
+   "seedStarts": [
+    {
+     "crop": "basil",
+     "count": 12
+    }
+   ],
+   "fromYear": 2028,
+   "category": "seeds",
+   "notifyOn": {
+    "md": "03-15",
+    "anchor": "lastFrost",
+    "offsetDays": -17,
+    "relative": "about 2 weeks before last frost"
+   }
+  },
+  {
+   "id": "mar-set-brassicas",
+   "month": 3,
+   "title": "Set out spring broccoli and cabbage",
+   "how": "Plant 11 broccoli and 16 cabbage, 18 in apart, in the west bed of this year's sweet-potato row.",
+   "window": {
+    "start": {
+     "md": "03-01",
+     "anchor": "lastFrost",
+     "offsetDays": -31,
+     "relative": "about 4 weeks before last frost"
+    },
+    "end": {
+     "md": "03-15",
+     "anchor": "lastFrost",
+     "offsetDays": -17,
+     "relative": "about 2 weeks before last frost"
+    }
+   },
+   "crops": [
+    "broccoli",
+    "cabbage"
+   ],
+   "where": {
+    "group": "sweetPotato",
+    "season": "spring",
+    "bed": "W"
+   },
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "03-01",
+    "anchor": "lastFrost",
+    "offsetDays": -31,
+    "relative": "about 4 weeks before last frost"
+   }
+  },
+  {
+   "id": "mar-plant-muscadines",
+   "month": 3,
+   "title": "Plant the muscadines",
+   "how": "Plant Carlos and Noble 20 ft apart under the north wire.",
+   "window": {
+    "start": {
+     "md": "03-15",
+     "anchor": "lastFrost",
+     "offsetDays": -17,
+     "relative": "about 2 weeks before last frost"
+    },
+    "end": {
+     "md": "04-15",
+     "anchor": "lastFrost",
+     "offsetDays": 14,
+     "relative": "2 weeks after last frost"
+    }
+   },
+   "crops": [
+    "muscadine"
+   ],
+   "where": {
+    "bed": "MUSCADINE-WIRE"
+   },
+   "firstYearOnly": true,
+   "onlyYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "03-15",
+    "anchor": "lastFrost",
+    "offsetDays": -17,
+    "relative": "about 2 weeks before last frost"
+   }
+  },
+  {
+   "id": "mar-trellises",
+   "month": 3,
+   "title": "Put up or move the trellises",
+   "how": "Set the 3 cattle panels on the north edges of this year's tomato-row beds (west and east) and the bean-row west bed.",
+   "window": {
+    "start": {
+     "md": "03-01",
+     "anchor": "lastFrost",
+     "offsetDays": -31,
+     "relative": "about 4 weeks before last frost"
+    },
+    "end": {
+     "md": "03-31",
+     "anchor": "lastFrost",
+     "offsetDays": -1,
+     "relative": "1 days before last frost"
+    }
+   },
+   "where": {
+    "trellis": true
+   },
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "03-01",
+    "anchor": "lastFrost",
+    "offsetDays": -31,
+    "relative": "about 4 weeks before last frost"
+   }
+  },
+  {
+   "id": "apr-harden-off",
+   "month": 4,
+   "title": "Harden off seedlings",
+   "how": "Set tomatoes, peppers, basil and marigolds outside a few hours a day, a little longer each day, for 7-10 days.",
+   "window": {
+    "start": {
+     "md": "04-05",
+     "anchor": "lastFrost",
+     "offsetDays": 4,
+     "relative": "4 days after last frost"
+    },
+    "end": {
+     "md": "04-14",
+     "anchor": "lastFrost",
+     "offsetDays": 13,
+     "relative": "13 days after last frost"
+    }
+   },
+   "crops": [
+    "tomato",
+    "pepper",
+    "basil",
+    "marigold"
+   ],
+   "fromYear": 2028,
+   "category": "seeds",
+   "notifyOn": {
+    "md": "04-05",
+    "anchor": "lastFrost",
+    "offsetDays": 4,
+    "relative": "4 days after last frost"
+   }
+  },
+  {
+   "id": "apr-plant-tomatoes",
+   "month": 4,
+   "title": "Plant tomatoes and marigolds",
+   "how": "Clear the spring greens, then plant 10 tomatoes along the west trellis, 18 in apart, and 6 marigolds along the front.",
+   "window": {
+    "start": {
+     "md": "04-15",
+     "anchor": "lastFrost",
+     "offsetDays": 14,
+     "relative": "2 weeks after last frost"
+    },
+    "end": {
+     "md": "05-01",
+     "anchor": "lastFrost",
+     "offsetDays": 30,
+     "relative": "about 4 weeks after last frost"
+    }
+   },
+   "crops": [
+    "tomato",
+    "marigold"
+   ],
+   "where": {
+    "group": "tomato",
+    "season": "summer",
+    "bed": "W"
+   },
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "04-15",
+    "anchor": "lastFrost",
+    "offsetDays": 14,
+    "relative": "2 weeks after last frost"
+   }
+  },
+  {
+   "id": "apr-sow-cukes-squash",
+   "month": 4,
+   "title": "Sow cucumbers and squash",
+   "how": "Sow 16 cucumbers at the east trellis, 1 ft apart, and 6 squash or zucchini about 3 ft apart.",
+   "window": {
+    "start": {
+     "md": "04-15",
+     "anchor": "lastFrost",
+     "offsetDays": 14,
+     "relative": "2 weeks after last frost"
+    },
+    "end": {
+     "md": "05-15",
+     "anchor": "lastFrost",
+     "offsetDays": 44,
+     "relative": "about 6 weeks after last frost"
+    }
+   },
+   "crops": [
+    "cucumber",
+    "squash"
+   ],
+   "where": {
+    "group": "tomato",
+    "season": "summer",
+    "bed": "E"
+   },
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "04-15",
+    "anchor": "lastFrost",
+    "offsetDays": 14,
+    "relative": "2 weeks after last frost"
+   }
+  },
+  {
+   "id": "apr-sow-flowers",
+   "month": 4,
+   "title": "Sow nasturtiums and zinnias",
+   "how": "Nasturtiums at both ends of the tomato-row east bed; zinnias at both ends of both bean-row beds.",
+   "window": {
+    "start": {
+     "md": "04-15",
+     "anchor": "lastFrost",
+     "offsetDays": 14,
+     "relative": "2 weeks after last frost"
+    },
+    "end": {
+     "md": "05-15",
+     "anchor": "lastFrost",
+     "offsetDays": 44,
+     "relative": "about 6 weeks after last frost"
+    }
+   },
+   "crops": [
+    "nasturtium",
+    "zinnia"
+   ],
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "04-15",
+    "anchor": "lastFrost",
+    "offsetDays": 14,
+    "relative": "2 weeks after last frost"
+   }
+  },
+  {
+   "id": "apr-strawberries",
+   "month": 4,
+   "title": "Pick strawberries",
+   "how": "Pick every day or two as they ripen. Rinse before eating.",
+   "window": {
+    "start": {
+     "md": "04-01",
+     "anchor": "lastFrost",
+     "offsetDays": 0,
+     "relative": "on the last frost date"
+    },
+    "end": {
+     "md": "05-31",
+     "anchor": "lastFrost",
+     "offsetDays": 60,
+     "relative": "about 9 weeks after last frost"
+    }
+   },
+   "crops": [
+    "strawberry"
+   ],
+   "where": {
+    "bed": "RB2"
+   },
+   "kind": "harvest",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "04-01",
+    "anchor": "lastFrost",
+    "offsetDays": 0,
+    "relative": "on the last frost date"
+   }
+  },
+  {
+   "id": "may-plant-peppers-basil",
+   "month": 5,
+   "title": "Plant peppers and basil",
+   "how": "Plant 11 peppers 18 in apart and 6 basil along the front of the tomato-row west bed; 4 basil in raised bed 1.",
+   "window": {
+    "start": {
+     "md": "05-01",
+     "anchor": "lastFrost",
+     "offsetDays": 30,
+     "relative": "about 4 weeks after last frost"
+    },
+    "end": {
+     "md": "05-15",
+     "anchor": "lastFrost",
+     "offsetDays": 44,
+     "relative": "about 6 weeks after last frost"
+    }
+   },
+   "crops": [
+    "pepper",
+    "basil"
+   ],
+   "where": {
+    "group": "tomato",
+    "season": "summer",
+    "bed": "W"
+   },
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "05-01",
+    "anchor": "lastFrost",
+    "offsetDays": 30,
+    "relative": "about 4 weeks after last frost"
+   }
+  },
+  {
+   "id": "may-sow-okra",
+   "month": 5,
+   "title": "Pull the winter greens, then sow okra",
+   "how": "Pull the last collards and kale in the sweet-potato-row east bed, then sow 12 okra along the north edge, about 16 in apart.",
+   "window": {
+    "start": {
+     "md": "05-01",
+     "anchor": "lastFrost",
+     "offsetDays": 30,
+     "relative": "about 4 weeks after last frost"
+    },
+    "end": {
+     "md": "05-31",
+     "anchor": "lastFrost",
+     "offsetDays": 60,
+     "relative": "about 9 weeks after last frost"
+    }
+   },
+   "crops": [
+    "okra"
+   ],
+   "where": {
+    "group": "sweetPotato",
+    "season": "summer",
+    "bed": "E"
+   },
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "05-01",
+    "anchor": "lastFrost",
+    "offsetDays": 30,
+    "relative": "about 4 weeks after last frost"
+   }
+  },
+  {
+   "id": "may-set-slips",
+   "month": 5,
+   "title": "Plant sweet potato slips",
+   "how": "Finish picking the spring cabbage and broccoli in the west bed and pull them, then plant 28 slips 10 in apart: 20 down the middle of the west bed, 8 in the east bed. Done by Jun 1.",
+   "window": {
+    "start": {
+     "md": "05-20",
+     "anchor": "lastFrost",
+     "offsetDays": 49,
+     "relative": "7 weeks after last frost"
+    },
+    "end": {
+     "md": "06-01",
+     "anchor": "lastFrost",
+     "offsetDays": 61,
+     "relative": "about 9 weeks after last frost"
+    }
+   },
+   "crops": [
+    "sweet_potato"
+   ],
+   "where": {
+    "group": "sweetPotato",
+    "season": "summer",
+    "bed": "both"
+   },
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "05-20",
+    "anchor": "lastFrost",
+    "offsetDays": 49,
+    "relative": "7 weeks after last frost"
+   }
+  },
+  {
+   "id": "jun-dig-garlic-onions",
+   "month": 6,
+   "title": "Dig garlic and onions",
+   "how": "Dig onions when the tops fall over and garlic when the lower leaves brown. Dry them in shade for 2-3 weeks.",
+   "window": {
+    "start": {
+     "md": "05-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "06-10",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "garlic",
+    "onion"
+   ],
+   "where": {
+    "group": "bean",
+    "season": "spring",
+    "bed": "W"
+   },
+   "kind": "harvest",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "05-15",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "jun-sow-beans",
+   "month": 6,
+   "title": "Sow beans and southern peas",
+   "how": "Dig the garlic and onions first, then sow by Jun 15: pole and butter beans at the west trellis 6 in apart, bush beans in 2 rows 3 in apart; southern peas in 3 rows 4 in apart in the east bed.",
+   "window": {
+    "start": {
+     "md": "06-01",
+     "anchor": "lastFrost",
+     "offsetDays": 61,
+     "relative": "about 9 weeks after last frost"
+    },
+    "end": {
+     "md": "06-15",
+     "anchor": "lastFrost",
+     "offsetDays": 75,
+     "relative": "about 11 weeks after last frost"
+    }
+   },
+   "crops": [
+    "pole_bean",
+    "bush_bean",
+    "southern_pea"
+   ],
+   "where": {
+    "group": "bean",
+    "season": "summer",
+    "bed": "both"
+   },
+   "fromYear": 2028,
+   "category": "plant",
+   "notifyOn": {
+    "md": "06-01",
+    "anchor": "lastFrost",
+    "offsetDays": 61,
+    "relative": "about 9 weeks after last frost"
+   }
+  },
+  {
+   "id": "jun-pull-strawberries",
+   "month": 6,
+   "title": "Pull the strawberry plants",
+   "how": "After the last pick, pull the plants, add compost to raised bed 2 and close the lid.",
+   "window": {
+    "start": {
+     "md": "06-01",
+     "anchor": "lastFrost",
+     "offsetDays": 61,
+     "relative": "about 9 weeks after last frost"
+    },
+    "end": {
+     "md": "06-15",
+     "anchor": "lastFrost",
+     "offsetDays": 75,
+     "relative": "about 11 weeks after last frost"
+    }
+   },
+   "crops": [
+    "strawberry"
+   ],
+   "where": {
+    "bed": "RB2"
+   },
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "06-01",
+    "anchor": "lastFrost",
+    "offsetDays": 61,
+    "relative": "about 9 weeks after last frost"
+   }
+  },
+  {
+   "id": "jul-start-fall-brassicas",
+   "month": 7,
+   "title": "Start fall cabbage, broccoli and collards indoors",
+   "how": "Sow 20 cabbage, 14 broccoli and 22 collards. Use two 72-cell trays for July.",
+   "window": {
+    "start": {
+     "md": "07-01",
+     "anchor": "firstFrost",
+     "offsetDays": -127,
+     "relative": "about 18 weeks before first frost"
+    },
+    "end": {
+     "md": "07-10",
+     "anchor": "firstFrost",
+     "offsetDays": -118,
+     "relative": "about 17 weeks before first frost"
+    }
+   },
+   "crops": [
+    "cabbage",
+    "broccoli",
+    "collards"
+   ],
+   "seedStarts": [
+    {
+     "crop": "cabbage",
+     "count": 20
+    },
+    {
+     "crop": "broccoli",
+     "count": 14
+    },
+    {
+     "crop": "collards",
+     "count": 22
+    }
+   ],
+   "fromYear": 2027,
+   "category": "seeds",
+   "notifyOn": {
+    "md": "07-01",
+    "anchor": "firstFrost",
+    "offsetDays": -127,
+    "relative": "about 18 weeks before first frost"
+   }
+  },
+  {
+   "id": "jul-start-kale",
+   "month": 7,
+   "title": "Start kale indoors",
+   "how": "Sow 30 kale.",
+   "window": {
+    "start": {
+     "md": "07-15",
+     "anchor": "firstFrost",
+     "offsetDays": -113,
+     "relative": "about 16 weeks before first frost"
+    },
+    "end": {
+     "md": "07-25",
+     "anchor": "firstFrost",
+     "offsetDays": -103,
+     "relative": "about 15 weeks before first frost"
+    }
+   },
+   "crops": [
+    "kale"
+   ],
+   "seedStarts": [
+    {
+     "crop": "kale",
+     "count": 30
+    }
+   ],
+   "fromYear": 2027,
+   "category": "seeds",
+   "notifyOn": {
+    "md": "07-15",
+    "anchor": "firstFrost",
+    "offsetDays": -113,
+    "relative": "about 16 weeks before first frost"
+   }
+  },
+  {
+   "id": "jul-preserve",
+   "month": 7,
+   "title": "Can and freeze",
+   "how": "Put up the summer harvest: tomatoes, beans, peas, squash, okra, peppers.",
+   "window": {
+    "start": {
+     "md": "07-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "08-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "preserve",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "07-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "aug-sow-carrots",
+   "month": 8,
+   "title": "Sow carrots",
+   "how": "Pull the bush beans, then sow carrots in 3 rows where they were, in the bean-row west bed. Keep the seedbed moist.",
+   "window": {
+    "start": {
+     "md": "08-01",
+     "anchor": "firstFrost",
+     "offsetDays": -96,
+     "relative": "about 14 weeks before first frost"
+    },
+    "end": {
+     "md": "08-15",
+     "anchor": "firstFrost",
+     "offsetDays": -82,
+     "relative": "about 12 weeks before first frost"
+    }
+   },
+   "crops": [
+    "carrot"
+   ],
+   "where": {
+    "fallAfter": "bean",
+    "bed": "W"
+   },
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "08-01",
+    "anchor": "firstFrost",
+    "offsetDays": -96,
+    "relative": "about 14 weeks before first frost"
+   }
+  },
+  {
+   "id": "aug-plant-collards-cabbage",
+   "month": 8,
+   "title": "Set out collards and cabbage",
+   "how": "Make room as the summer crops finish. Tomato-row west bed: pull the tomatoes, basil and marigolds; the peppers stay until frost, so plant around them. Set 16 cabbage along the north edge where the tomatoes stood (from Aug 20). East bed: pull the cucumbers and squash and plant 11 collards. Spare transplants go in the east bed.",
+   "window": {
+    "start": {
+     "md": "08-15",
+     "anchor": "firstFrost",
+     "offsetDays": -82,
+     "relative": "about 12 weeks before first frost"
+    },
+    "end": {
+     "md": "08-31",
+     "anchor": "firstFrost",
+     "offsetDays": -66,
+     "relative": "about 9 weeks before first frost"
+    }
+   },
+   "crops": [
+    "collards",
+    "cabbage"
+   ],
+   "where": {
+    "fallAfter": "tomato",
+    "bed": "both"
+   },
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "08-15",
+    "anchor": "firstFrost",
+    "offsetDays": -82,
+    "relative": "about 12 weeks before first frost"
+   }
+  },
+  {
+   "id": "aug-sow-turnips",
+   "month": 8,
+   "title": "Sow turnips and mustard",
+   "how": "Pull the southern peas, then sow 4 rows of turnips and mustard across the bean-row east bed.",
+   "window": {
+    "start": {
+     "md": "08-15",
+     "anchor": "firstFrost",
+     "offsetDays": -82,
+     "relative": "about 12 weeks before first frost"
+    },
+    "end": {
+     "md": "08-31",
+     "anchor": "firstFrost",
+     "offsetDays": -66,
+     "relative": "about 9 weeks before first frost"
+    }
+   },
+   "crops": [
+    "turnip",
+    "mustard"
+   ],
+   "where": {
+    "fallAfter": "bean",
+    "bed": "E"
+   },
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "08-15",
+    "anchor": "firstFrost",
+    "offsetDays": -82,
+    "relative": "about 12 weeks before first frost"
+   }
+  },
+  {
+   "id": "aug-sow-rb1",
+   "month": 8,
+   "title": "Sow spinach and radishes in raised bed 1",
+   "how": "Sow in their 2-ft blocks.",
+   "window": {
+    "start": {
+     "md": "08-15",
+     "anchor": "firstFrost",
+     "offsetDays": -82,
+     "relative": "about 12 weeks before first frost"
+    },
+    "end": {
+     "md": "08-31",
+     "anchor": "firstFrost",
+     "offsetDays": -66,
+     "relative": "about 9 weeks before first frost"
+    }
+   },
+   "crops": [
+    "spinach",
+    "radish"
+   ],
+   "where": {
+    "bed": "RB1"
+   },
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "08-15",
+    "anchor": "firstFrost",
+    "offsetDays": -82,
+    "relative": "about 12 weeks before first frost"
+   }
+  },
+  {
+   "id": "aug-order",
+   "month": 8,
+   "title": "Order garlic, onions and strawberry plugs",
+   "how": "Order about 1.5 lb seed garlic (about 68 cloves), 100 onion sets or plants, and 32 Chandler strawberry plugs.",
+   "window": {
+    "start": {
+     "md": "08-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "08-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "garlic",
+    "onion",
+    "strawberry"
+   ],
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "08-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "sep-set-broccoli-kale",
+   "month": 9,
+   "title": "Set out broccoli and kale",
+   "how": "Plant 11 broccoli along the front of the tomato-row west bed, where the basil and marigolds were (the peppers stay until frost), and 17 kale in the east bed. Spare transplants go in the east bed. Leftover collards and kale go along the south front of the sweet-potato-row east bed; trim back sweet potato vines there and let the okra keep going on the north edge. If pole beans or okra still shade a bed, plant its north half first.",
+   "window": {
+    "start": {
+     "md": "09-01",
+     "anchor": "firstFrost",
+     "offsetDays": -65,
+     "relative": "about 9 weeks before first frost"
+    },
+    "end": {
+     "md": "09-15",
+     "anchor": "firstFrost",
+     "offsetDays": -51,
+     "relative": "about 7 weeks before first frost"
+    }
+   },
+   "crops": [
+    "broccoli",
+    "kale",
+    "collards"
+   ],
+   "where": {
+    "fallAfter": "tomato",
+    "bed": "both"
+   },
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "09-01",
+    "anchor": "firstFrost",
+    "offsetDays": -65,
+    "relative": "about 9 weeks before first frost"
+   }
+  },
+  {
+   "id": "sep-sow-lettuce",
+   "month": 9,
+   "title": "Sow lettuce in raised bed 1",
+   "how": "Sow in its 2-ft block.",
+   "window": {
+    "start": {
+     "md": "09-01",
+     "anchor": "firstFrost",
+     "offsetDays": -65,
+     "relative": "about 9 weeks before first frost"
+    },
+    "end": {
+     "md": "09-15",
+     "anchor": "firstFrost",
+     "offsetDays": -51,
+     "relative": "about 7 weeks before first frost"
+    }
+   },
+   "crops": [
+    "lettuce"
+   ],
+   "where": {
+    "bed": "RB1"
+   },
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "09-01",
+    "anchor": "firstFrost",
+    "offsetDays": -65,
+    "relative": "about 9 weeks before first frost"
+   }
+  },
+  {
+   "id": "sep-dig-sweet-potatoes",
+   "month": 9,
+   "title": "Dig sweet potatoes",
+   "how": "Dig the west bed by Sep 30 so the onions can go in Oct 1; the east bed can wait until late October. Dig carefully with a fork, then cure somewhere warm for 7-10 days before storing.",
+   "window": {
+    "start": {
+     "md": "09-10",
+     "anchor": "firstFrost",
+     "offsetDays": -56,
+     "relative": "8 weeks before first frost"
+    },
+    "end": {
+     "md": "10-25",
+     "anchor": "firstFrost",
+     "offsetDays": -11,
+     "relative": "11 days before first frost"
+    }
+   },
+   "crops": [
+    "sweet_potato"
+   ],
+   "where": {
+    "group": "sweetPotato",
+    "season": "summer",
+    "bed": "both"
+   },
+   "kind": "harvest",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "09-10",
+    "anchor": "firstFrost",
+    "offsetDays": -56,
+    "relative": "8 weeks before first frost"
+   }
+  },
+  {
+   "id": "sep-plant-strawberries",
+   "month": 9,
+   "title": "Plant strawberries",
+   "how": "Plant 32 Chandler plugs 1 ft apart in raised bed 2, then close the lid.",
+   "window": {
+    "start": {
+     "md": "09-20",
+     "anchor": "firstFrost",
+     "offsetDays": -46,
+     "relative": "about 7 weeks before first frost"
+    },
+    "end": {
+     "md": "10-10",
+     "anchor": "firstFrost",
+     "offsetDays": -26,
+     "relative": "about 4 weeks before first frost"
+    }
+   },
+   "crops": [
+    "strawberry"
+   ],
+   "where": {
+    "bed": "RB2"
+   },
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "09-20",
+    "anchor": "firstFrost",
+    "offsetDays": -46,
+    "relative": "about 7 weeks before first frost"
+   }
+  },
+  {
+   "id": "oct-plant-onions",
+   "month": 10,
+   "title": "Plant onions",
+   "how": "Once the sweet potatoes are dug, set 100 onion plants or sets 4 in apart in the sweet-potato-row west bed.",
+   "window": {
+    "start": {
+     "md": "10-01",
+     "anchor": "firstFrost",
+     "offsetDays": -35,
+     "relative": "5 weeks before first frost"
+    },
+    "end": {
+     "md": "10-15",
+     "anchor": "firstFrost",
+     "offsetDays": -21,
+     "relative": "3 weeks before first frost"
+    }
+   },
+   "crops": [
+    "onion"
+   ],
+   "where": {
+    "fallAfter": "sweetPotato",
+    "bed": "W"
+   },
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "10-01",
+    "anchor": "firstFrost",
+    "offsetDays": -35,
+    "relative": "5 weeks before first frost"
+   }
+  },
+  {
+   "id": "oct-plant-garlic",
+   "month": 10,
+   "title": "Plant garlic",
+   "how": "Plant about 68 cloves pointed end up, 2 in deep and 6 in apart, beside the onions.",
+   "window": {
+    "start": {
+     "md": "10-15",
+     "anchor": "firstFrost",
+     "offsetDays": -21,
+     "relative": "3 weeks before first frost"
+    },
+    "end": {
+     "md": "11-10",
+     "anchor": "firstFrost",
+     "offsetDays": 5,
+     "relative": "5 days after first frost"
+    }
+   },
+   "crops": [
+    "garlic"
+   ],
+   "where": {
+    "fallAfter": "sweetPotato",
+    "bed": "W"
+   },
+   "fromYear": 2027,
+   "category": "plant",
+   "notifyOn": {
+    "md": "10-15",
+    "anchor": "firstFrost",
+    "offsetDays": -21,
+    "relative": "3 weeks before first frost"
+   }
+  },
+  {
+   "id": "oct-soil-test",
+   "month": 10,
+   "title": "Soil test",
+   "how": "Get a box from the Harnett County Extension office and mail a sample. Free Apr 1-Nov 30.",
+   "window": {
+    "start": {
+     "md": "10-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "10-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "every2to3Years": true,
+   "intervalYears": 2,
+   "fromYear": 2029,
+   "note": "The reset took a test in April 2027. Free season: Apr 1-Nov 30.",
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "10-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "nov-last-harvest",
+   "month": 11,
+   "title": "Pick the last peppers and okra",
+   "how": "Pick everything before the first frost.",
+   "window": {
+    "start": {
+     "md": "10-25",
+     "anchor": "firstFrost",
+     "offsetDays": -11,
+     "relative": "11 days before first frost"
+    },
+    "end": {
+     "md": "11-05",
+     "anchor": "firstFrost",
+     "offsetDays": 0,
+     "relative": "on the first frost date"
+    }
+   },
+   "crops": [
+    "pepper",
+    "okra"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "10-25",
+    "anchor": "firstFrost",
+    "offsetDays": -11,
+    "relative": "11 days before first frost"
+   }
+  },
+  {
+   "id": "nov-mulch-garlic",
+   "month": 11,
+   "title": "Mulch garlic and onions",
+   "how": "Spread 2-3 in of straw over the garlic and onions.",
+   "window": {
+    "start": {
+     "md": "11-10",
+     "anchor": "firstFrost",
+     "offsetDays": 5,
+     "relative": "5 days after first frost"
+    },
+    "end": {
+     "md": "11-20",
+     "anchor": "firstFrost",
+     "offsetDays": 15,
+     "relative": "about 2 weeks after first frost"
+    }
+   },
+   "crops": [
+    "garlic",
+    "onion"
+   ],
+   "where": {
+    "fallAfter": "sweetPotato",
+    "bed": "W"
+   },
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "11-10",
+    "anchor": "firstFrost",
+    "offsetDays": 5,
+    "relative": "5 days after first frost"
+   }
+  },
+  {
+   "id": "nov-drain",
+   "month": 11,
+   "title": "Drain the hoses and timer",
+   "how": "Drain and store the soaker hoses, leader hose and timer before hard freezes. The motion sprinkler comes in by Nov 1 (cat-proofing check).",
+   "window": {
+    "start": {
+     "md": "11-01",
+     "anchor": "firstFrost",
+     "offsetDays": -4,
+     "relative": "4 days before first frost"
+    },
+    "end": {
+     "md": "11-15",
+     "anchor": "firstFrost",
+     "offsetDays": 10,
+     "relative": "10 days after first frost"
+    }
+   },
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "11-01",
+    "anchor": "firstFrost",
+    "offsetDays": -4,
+    "relative": "4 days before first frost"
+   }
+  },
+  {
+   "id": "dec-harvest-greens",
+   "month": 12,
+   "title": "Pick greens",
+   "how": "Pick collards, kale, cabbage, broccoli, turnips and carrots as they are ready.",
+   "window": {
+    "start": {
+     "md": "12-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "12-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "collards",
+    "kale",
+    "cabbage",
+    "broccoli",
+    "turnip",
+    "carrot"
+   ],
+   "kind": "harvest",
+   "fromYear": 2027,
+   "category": "harvest",
+   "notifyOn": {
+    "md": "12-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "dec-shift-rotation",
+   "month": 12,
+   "title": "Shift the rotation",
+   "how": "Each group moves one row south for next year; the south row's group wraps to the north row. Check next year's map.",
+   "window": {
+    "start": {
+     "md": "12-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "12-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "fromYear": 2028,
+   "note": "No shift in December 2027: the first fall already set the rows up for 2028.",
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "12-15",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "dec-order-seeds",
+   "month": 12,
+   "title": "Order seeds for next year",
+   "how": "Check leftover seed and order what's missing.",
+   "window": {
+    "start": {
+     "md": "12-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "12-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "12-15",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "pick-03-15-L",
+   "month": 3,
+   "title": "Ready to pick: radishes",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "03-15",
+     "anchor": "lastFrost",
+     "offsetDays": -17,
+     "relative": "about 2 weeks before last frost"
+    },
+    "end": {
+     "md": "03-21",
+     "anchor": "lastFrost",
+     "offsetDays": -11,
+     "relative": "11 days before last frost"
+    }
+   },
+   "crops": [
+    "radish"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "radish.springHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "03-15",
+    "anchor": "lastFrost",
+    "offsetDays": -17,
+    "relative": "about 2 weeks before last frost"
+   }
+  },
+  {
+   "id": "pick-03-25-L",
+   "month": 3,
+   "title": "Ready to pick: turnips and mustard greens",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "03-25",
+     "anchor": "lastFrost",
+     "offsetDays": -7,
+     "relative": "1 week before last frost"
+    },
+    "end": {
+     "md": "03-31",
+     "anchor": "lastFrost",
+     "offsetDays": -1,
+     "relative": "1 days before last frost"
+    }
+   },
+   "crops": [
+    "turnip",
+    "mustard"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "turnip.springHarvest",
+    "mustard.springHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "03-25",
+    "anchor": "lastFrost",
+    "offsetDays": -7,
+    "relative": "1 week before last frost"
+   }
+  },
+  {
+   "id": "pick-04-01-L",
+   "month": 4,
+   "title": "Ready to pick: lettuce",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "04-01",
+     "anchor": "lastFrost",
+     "offsetDays": 0,
+     "relative": "on the last frost date"
+    },
+    "end": {
+     "md": "04-07",
+     "anchor": "lastFrost",
+     "offsetDays": 6,
+     "relative": "6 days after last frost"
+    }
+   },
+   "crops": [
+    "lettuce"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "lettuce.springHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "04-01",
+    "anchor": "lastFrost",
+    "offsetDays": 0,
+    "relative": "on the last frost date"
+   }
+  },
+  {
+   "id": "pick-04-05-L",
+   "month": 4,
+   "title": "Ready to pick: spinach",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "04-05",
+     "anchor": "lastFrost",
+     "offsetDays": 4,
+     "relative": "4 days after last frost"
+    },
+    "end": {
+     "md": "04-11",
+     "anchor": "lastFrost",
+     "offsetDays": 10,
+     "relative": "10 days after last frost"
+    }
+   },
+   "crops": [
+    "spinach"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "spinach.springHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "04-05",
+    "anchor": "lastFrost",
+    "offsetDays": 4,
+    "relative": "4 days after last frost"
+   }
+  },
+  {
+   "id": "pick-04-20-L",
+   "month": 4,
+   "title": "Ready to pick: swiss chard",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "04-20",
+     "anchor": "lastFrost",
+     "offsetDays": 19,
+     "relative": "about 3 weeks after last frost"
+    },
+    "end": {
+     "md": "04-26",
+     "anchor": "lastFrost",
+     "offsetDays": 25,
+     "relative": "about 4 weeks after last frost"
+    }
+   },
+   "crops": [
+    "chard"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "chard.harvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "04-20",
+    "anchor": "lastFrost",
+    "offsetDays": 19,
+    "relative": "about 3 weeks after last frost"
+   }
+  },
+  {
+   "id": "pick-05-10-L",
+   "month": 5,
+   "title": "Ready to pick: cabbage and broccoli",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "05-10",
+     "anchor": "lastFrost",
+     "offsetDays": 39,
+     "relative": "about 6 weeks after last frost"
+    },
+    "end": {
+     "md": "05-16",
+     "anchor": "lastFrost",
+     "offsetDays": 45,
+     "relative": "about 6 weeks after last frost"
+    }
+   },
+   "crops": [
+    "cabbage",
+    "broccoli"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "cabbage.springHarvest",
+    "broccoli.springHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "05-10",
+    "anchor": "lastFrost",
+    "offsetDays": 39,
+    "relative": "about 6 weeks after last frost"
+   }
+  },
+  {
+   "id": "pick-06-01-L",
+   "month": 6,
+   "title": "Ready to pick: basil, cucumbers and squash",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "06-01",
+     "anchor": "lastFrost",
+     "offsetDays": 61,
+     "relative": "about 9 weeks after last frost"
+    },
+    "end": {
+     "md": "06-07",
+     "anchor": "lastFrost",
+     "offsetDays": 67,
+     "relative": "about 10 weeks after last frost"
+    }
+   },
+   "crops": [
+    "basil",
+    "cucumber",
+    "squash"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "basil.harvest",
+    "cucumber.harvest",
+    "squash.harvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "06-01",
+    "anchor": "lastFrost",
+    "offsetDays": 61,
+    "relative": "about 9 weeks after last frost"
+   }
+  },
+  {
+   "id": "pick-06-01-X",
+   "month": 6,
+   "title": "Ready to pick: blueberries",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "06-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "06-07",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "blueberry"
+   ],
+   "kind": "harvest",
+   "fromYear": 2029,
+   "harvestWindows": [
+    "blueberry.harvest"
+   ],
+   "note": "Young plants bear lightly the first year or two.",
+   "category": "harvest",
+   "notifyOn": {
+    "md": "06-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "pick-07-01-L",
+   "month": 7,
+   "title": "Ready to pick: tomatoes and okra",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "07-01",
+     "anchor": "lastFrost",
+     "offsetDays": 91,
+     "relative": "13 weeks after last frost"
+    },
+    "end": {
+     "md": "07-07",
+     "anchor": "lastFrost",
+     "offsetDays": 97,
+     "relative": "about 14 weeks after last frost"
+    }
+   },
+   "crops": [
+    "tomato",
+    "okra"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "tomato.harvest",
+    "okra.harvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "07-01",
+    "anchor": "lastFrost",
+    "offsetDays": 91,
+    "relative": "13 weeks after last frost"
+   }
+  },
+  {
+   "id": "pick-07-15-L",
+   "month": 7,
+   "title": "Ready to pick: peppers",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "07-15",
+     "anchor": "lastFrost",
+     "offsetDays": 105,
+     "relative": "15 weeks after last frost"
+    },
+    "end": {
+     "md": "07-21",
+     "anchor": "lastFrost",
+     "offsetDays": 111,
+     "relative": "about 16 weeks after last frost"
+    }
+   },
+   "crops": [
+    "pepper"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "pepper.harvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "07-15",
+    "anchor": "lastFrost",
+    "offsetDays": 105,
+    "relative": "15 weeks after last frost"
+   }
+  },
+  {
+   "id": "pick-07-25-L",
+   "month": 7,
+   "title": "Ready to pick: pole and butter beans, bush beans and southern peas",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "07-25",
+     "anchor": "lastFrost",
+     "offsetDays": 115,
+     "relative": "about 16 weeks after last frost"
+    },
+    "end": {
+     "md": "07-31",
+     "anchor": "lastFrost",
+     "offsetDays": 121,
+     "relative": "about 17 weeks after last frost"
+    }
+   },
+   "crops": [
+    "pole_bean",
+    "bush_bean",
+    "southern_pea"
+   ],
+   "kind": "harvest",
+   "fromYear": 2028,
+   "harvestWindows": [
+    "pole_bean.harvest",
+    "bush_bean.harvest",
+    "southern_pea.harvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "07-25",
+    "anchor": "lastFrost",
+    "offsetDays": 115,
+    "relative": "about 16 weeks after last frost"
+   }
+  },
+  {
+   "id": "pick-08-20-X",
+   "month": 8,
+   "title": "Ready to pick: muscadines",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "08-20",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "08-26",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "crops": [
+    "muscadine"
+   ],
+   "kind": "harvest",
+   "fromYear": 2029,
+   "harvestWindows": [
+    "muscadine.harvest"
+   ],
+   "note": "Young plants bear lightly the first year or two.",
+   "category": "harvest",
+   "notifyOn": {
+    "md": "08-20",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "pick-09-15-F",
+   "month": 9,
+   "title": "Ready to pick: radishes",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "09-15",
+     "anchor": "firstFrost",
+     "offsetDays": -51,
+     "relative": "about 7 weeks before first frost"
+    },
+    "end": {
+     "md": "09-21",
+     "anchor": "firstFrost",
+     "offsetDays": -45,
+     "relative": "about 6 weeks before first frost"
+    }
+   },
+   "crops": [
+    "radish"
+   ],
+   "kind": "harvest",
+   "fromYear": 2027,
+   "harvestWindows": [
+    "radish.fallHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "09-15",
+    "anchor": "firstFrost",
+    "offsetDays": -51,
+    "relative": "about 7 weeks before first frost"
+   }
+  },
+  {
+   "id": "pick-10-01-F",
+   "month": 10,
+   "title": "Ready to pick: turnips and mustard greens",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "10-01",
+     "anchor": "firstFrost",
+     "offsetDays": -35,
+     "relative": "5 weeks before first frost"
+    },
+    "end": {
+     "md": "10-07",
+     "anchor": "firstFrost",
+     "offsetDays": -29,
+     "relative": "about 4 weeks before first frost"
+    }
+   },
+   "crops": [
+    "turnip",
+    "mustard"
+   ],
+   "kind": "harvest",
+   "fromYear": 2027,
+   "harvestWindows": [
+    "turnip.fallHarvest",
+    "mustard.fallHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "10-01",
+    "anchor": "firstFrost",
+    "offsetDays": -35,
+    "relative": "5 weeks before first frost"
+   }
+  },
+  {
+   "id": "pick-10-10-F",
+   "month": 10,
+   "title": "Ready to pick: spinach",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "10-10",
+     "anchor": "firstFrost",
+     "offsetDays": -26,
+     "relative": "about 4 weeks before first frost"
+    },
+    "end": {
+     "md": "10-16",
+     "anchor": "firstFrost",
+     "offsetDays": -20,
+     "relative": "about 3 weeks before first frost"
+    }
+   },
+   "crops": [
+    "spinach"
+   ],
+   "kind": "harvest",
+   "fromYear": 2027,
+   "harvestWindows": [
+    "spinach.fallHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "10-10",
+    "anchor": "firstFrost",
+    "offsetDays": -26,
+    "relative": "about 4 weeks before first frost"
+   }
+  },
+  {
+   "id": "pick-10-15-F",
+   "month": 10,
+   "title": "Ready to pick: collards, kale and lettuce",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "10-15",
+     "anchor": "firstFrost",
+     "offsetDays": -21,
+     "relative": "3 weeks before first frost"
+    },
+    "end": {
+     "md": "10-21",
+     "anchor": "firstFrost",
+     "offsetDays": -15,
+     "relative": "about 2 weeks before first frost"
+    }
+   },
+   "crops": [
+    "collards",
+    "kale",
+    "lettuce"
+   ],
+   "kind": "harvest",
+   "fromYear": 2027,
+   "harvestWindows": [
+    "collards.fallHarvest",
+    "kale.fallHarvest",
+    "lettuce.fallHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "10-15",
+    "anchor": "firstFrost",
+    "offsetDays": -21,
+    "relative": "3 weeks before first frost"
+   }
+  },
+  {
+   "id": "pick-11-01-F",
+   "month": 11,
+   "title": "Ready to pick: cabbage and broccoli",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "11-01",
+     "anchor": "firstFrost",
+     "offsetDays": -4,
+     "relative": "4 days before first frost"
+    },
+    "end": {
+     "md": "11-07",
+     "anchor": "firstFrost",
+     "offsetDays": 2,
+     "relative": "2 days after first frost"
+    }
+   },
+   "crops": [
+    "cabbage",
+    "broccoli"
+   ],
+   "kind": "harvest",
+   "fromYear": 2027,
+   "harvestWindows": [
+    "cabbage.fallHarvest",
+    "broccoli.fallHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "11-01",
+    "anchor": "firstFrost",
+    "offsetDays": -4,
+    "relative": "4 days before first frost"
+   }
+  },
+  {
+   "id": "pick-11-01-F-from2029",
+   "month": 11,
+   "title": "Ready to pick: carrots",
+   "how": "Start picking now. Pick often and rinse everything before eating.",
+   "window": {
+    "start": {
+     "md": "11-01",
+     "anchor": "firstFrost",
+     "offsetDays": -4,
+     "relative": "4 days before first frost"
+    },
+    "end": {
+     "md": "11-07",
+     "anchor": "firstFrost",
+     "offsetDays": 2,
+     "relative": "2 days after first frost"
+    }
+   },
+   "crops": [
+    "carrot"
+   ],
+   "kind": "harvest",
+   "fromYear": 2029,
+   "harvestWindows": [
+    "carrot.fallHarvest"
+   ],
+   "category": "harvest",
+   "notifyOn": {
+    "md": "11-01",
+    "anchor": "firstFrost",
+    "offsetDays": -4,
+    "relative": "4 days before first frost"
+   }
+  }
+ ],
+ "rawRule": {
+  "until": "2029-03-01",
+  "judgedBy": "harvest start date",
+  "text": "Anything eaten raw (lettuce, radishes, carrots, spinach, strawberries) stays in the raised beds until spring 2029. Before then, only cooked crops go in the ground.",
+  "appliesTo": [
+   "carrot",
+   "lettuce",
+   "spinach",
+   "radish",
+   "chard",
+   "strawberry"
+  ]
+ },
+ "yearOverrides": [
+  {
+   "year": 2027,
+   "task": "jul-preserve",
+   "action": "skip",
+   "reason": "Garden is still being solarized."
+  },
+  {
+   "year": 2027,
+   "task": "aug-sow-carrots",
+   "action": "skip",
+   "reason": "The north-west bed gets kale instead (see First fall, 2027), since raw crops stay out of the ground until spring 2029."
+  },
+  {
+   "year": 2027,
+   "task": "sep-dig-sweet-potatoes",
+   "action": "skip",
+   "reason": "No summer crop in 2027."
+  },
+  {
+   "year": 2027,
+   "task": "nov-last-harvest",
+   "action": "skip",
+   "reason": "No summer crop in 2027."
+  },
+  {
+   "year": 2027,
+   "task": "jul-start-kale",
+   "action": "skip",
+   "seedStarts": [
+    {
+     "crop": "kale",
+     "count": 50
+    }
+   ],
+   "reason": "Covered by the one-time reset task on Jul 17, 2027: 50 kale, the usual 30 plus 20 for the north-west bed."
+  },
+  {
+   "year": 2027,
+   "task": "aug-plant-collards-cabbage",
+   "action": "replaceHow",
+   "how": "First fall: the beds are new, so there is nothing to pull. Plant 11 collards in the south-row east bed and 11 in the middle-row east bed. Set 16 cabbage in the south-row west bed (from Aug 20)."
+  },
+  {
+   "year": 2027,
+   "task": "sep-set-broccoli-kale",
+   "action": "replaceHow",
+   "how": "First fall: plant 11 broccoli in the south-row west bed with the cabbage, 17 kale in the south-row east bed, 13 kale in the middle-row east bed, and 20 kale in the north-row west bed (in place of carrots)."
+  },
+  {
+   "year": 2027,
+   "task": "aug-sow-turnips",
+   "action": "replaceHow",
+   "how": "First fall: sow 4 rows of turnips and mustard across the north-row east bed."
+  },
+  {
+   "year": 2027,
+   "task": "oct-plant-onions",
+   "action": "replaceHow",
+   "how": "First fall: set 100 onion plants or sets 4 in apart in the middle-row west bed."
+  },
+  {
+   "year": 2028,
+   "target": "bedPlans.tomato.spring",
+   "action": "replace",
+   "reason": "Until spring 2029, anything eaten raw grows only in the raised beds. The west bed still holds last fall's kale (in place of carrots) until Apr 15, so the quick greens go in the east bed only.",
+   "W": [],
+   "E": [
+    {
+     "crop": "mustard",
+     "plant": "springPlant",
+     "harvest": [
+      "springHarvest"
+     ],
+     "zone": "all",
+     "outBy": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     }
+    },
+    {
+     "crop": "turnip",
+     "plant": "springPlant",
+     "harvest": [
+      "springHarvest"
+     ],
+     "zone": "all",
+     "outBy": {
+      "md": "04-15",
+      "anchor": "lastFrost",
+      "offsetDays": 14,
+      "relative": "2 weeks after last frost"
+     }
+    }
+   ],
+   "moveToRB1": [
+    "radish",
+    "lettuce"
+   ]
+  },
+  {
+   "year": 2028,
+   "task": "feb-sow-quick-greens",
+   "action": "replaceHow",
+   "title": "Sow mustard and turnips in the tomato row",
+   "how": "This year only: sow mustard and turnips in the east bed of the tomato row; radishes and lettuce go in raised bed 1. The west bed keeps last fall's kale until Apr 15. Everything is out by Apr 15.",
+   "crops": [
+    "mustard",
+    "turnip"
+   ],
+   "where": {
+    "group": "tomato",
+    "season": "spring",
+    "bed": "E"
+   }
+  },
+  {
+   "year": 2029,
+   "target": "bedPlans.tomato.spring.W",
+   "action": "replace",
+   "reason": "The west bed still holds the 2028 fall kale (planted in place of carrots) until Apr 15.",
+   "W": []
+  },
+  {
+   "year": 2029,
+   "task": "feb-sow-quick-greens",
+   "action": "replaceHow",
+   "how": "Sow radishes, mustard and leaf lettuce in the east bed of this year's tomato row. The west bed keeps last fall's kale until Apr 15. Everything is out by Apr 15.",
+   "where": {
+    "group": "tomato",
+    "season": "spring",
+    "bed": "E"
+   }
+  },
+  {
+   "year": 2028,
+   "task": "may-plant-peppers-basil",
+   "action": "howAppend",
+   "how": "2028 only: cook the basil from the ground; pick basil to eat raw from raised bed 1. Mulch under the tomatoes, peppers and cucumbers and rinse the fruit; they grow above the soil."
+  },
+  {
+   "year": 2028,
+   "target": "bedPlans.bean.fall.W",
+   "action": "replace",
+   "reason": "Carrots would be dug Nov 2028–Jan 2029, before raw crops are allowed in the ground (spring 2029).",
+   "W": [
+    {
+     "crop": "kale",
+     "plant": "fallPlant",
+     "harvest": [
+      "fallHarvest",
+      "+1:winterHarvest"
+     ],
+     "zone": "all",
+     "count": 20,
+     "seedCount": 20,
+     "note": "In place of carrots this year"
+    }
+   ]
+  },
+  {
+   "year": 2028,
+   "task": "aug-sow-carrots",
+   "action": "skip",
+   "reason": "Kale goes in this bed instead (planted in September), since raw crops stay out of the ground until spring 2029."
+  },
+  {
+   "year": 2028,
+   "task": "jul-start-kale",
+   "action": "seedCounts",
+   "seedStarts": [
+    {
+     "crop": "kale",
+     "count": 50
+    }
+   ],
+   "how": "Sow 50 kale: the usual 30 plus 20 for the bean-row west bed, which gets kale instead of carrots this year."
+  },
+  {
+   "year": 2028,
+   "task": "sep-set-broccoli-kale",
+   "action": "howAppend",
+   "how": "This year also plant 20 kale in the bean-row west bed (in place of carrots)."
+  },
+  {
+   "year": 2028,
+   "task": "jan-harvest",
+   "action": "howReplace",
+   "how": "Pick collards and kale (no carrots this winter)."
+  },
+  {
+   "year": 2029,
+   "task": "jan-harvest",
+   "action": "howReplace",
+   "how": "Pick collards and kale (no carrots this winter; fall 2028 grew kale instead)."
+  },
+  {
+   "year": 2027,
+   "task": "dec-harvest-greens",
+   "action": "howReplace",
+   "how": "Pick collards, kale, cabbage, broccoli and turnips as they are ready (no carrots this year)."
+  },
+  {
+   "year": 2028,
+   "task": "dec-harvest-greens",
+   "action": "howReplace",
+   "how": "Pick collards, kale, cabbage, broccoli and turnips as they are ready (no carrots this year)."
+  },
+  {
+   "year": 2027,
+   "task": "jul-start-fall-brassicas",
+   "action": "skip",
+   "reason": "Covered by the one-time reset task on Jul 3, 2027."
+  },
+  {
+   "year": 2027,
+   "task": "aug-order",
+   "action": "skip",
+   "reason": "Covered by the one-time reset task on Aug 7, 2027."
+  }
+ ],
+ "firstFall2027": {
+  "year": 2027,
+  "note": "One-time hand-off after the reset. The rows are already set up for 2028; each row grows the fall crops that would follow last summer's group.",
+  "rows": {
+   "N": {
+    "group2028": "tomato",
+    "actsAs": "bean",
+    "W": [
+     {
+      "crop": "kale",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "all",
+      "count": 20,
+      "seedCount": 20,
+      "note": "In place of carrots, since raw crops stay out of the ground until spring 2029"
+     }
+    ],
+    "E": [
+     {
+      "crop": "turnip",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest"
+      ],
+      "zone": "all",
+      "note": "4 rows shared with mustard"
+     },
+     {
+      "crop": "mustard",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest"
+      ],
+      "zone": "all",
+      "note": "4 rows shared with turnips"
+     }
+    ]
+   },
+   "M": {
+    "group2028": "bean",
+    "actsAs": "sweetPotato",
+    "W": [
+     {
+      "crop": "garlic",
+      "plant": "plant",
+      "harvest": [
+       "+1:harvest"
+      ],
+      "zone": "all",
+      "count": 68
+     },
+     {
+      "crop": "onion",
+      "plant": "plant",
+      "harvest": [
+       "+1:harvest"
+      ],
+      "zone": "all",
+      "count": 100
+     }
+    ],
+    "E": [
+     {
+      "crop": "collards",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "all",
+      "count": 11,
+      "note": "The rest of the collard seedlings, for the freezer"
+     },
+     {
+      "crop": "kale",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "all",
+      "count": 13,
+      "note": "The rest of the kale seedlings, for the freezer"
+     }
+    ]
+   },
+   "S": {
+    "group2028": "sweetPotato",
+    "actsAs": "tomato",
+    "W": [
+     {
+      "crop": "cabbage",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest"
+      ],
+      "zone": "all",
+      "count": 16,
+      "seedCount": 20
+     },
+     {
+      "crop": "broccoli",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest"
+      ],
+      "zone": "all",
+      "count": 11,
+      "seedCount": 14
+     }
+    ],
+    "E": [
+     {
+      "crop": "collards",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "all",
+      "count": 11,
+      "seedCount": 22
+     },
+     {
+      "crop": "kale",
+      "plant": "fallPlant",
+      "harvest": [
+       "fallHarvest",
+       "+1:winterHarvest"
+      ],
+      "zone": "all",
+      "count": 17,
+      "seedCount": 30
+     }
+    ]
+   }
+  },
+  "RB1": [
+   {
+    "crop": "lettuce",
+    "plant": "fallPlant",
+    "harvest": [
+     "fallHarvest"
+    ],
+    "zone": "block-lettuce"
+   },
+   {
+    "crop": "spinach",
+    "plant": "fallPlant",
+    "harvest": [
+     "fallHarvest"
+    ],
+    "zone": "block-spinach"
+   },
+   {
+    "crop": "radish",
+    "plant": "fallPlant",
+    "harvest": [
+     "fallHarvest"
+    ],
+    "zone": "block-radish"
+   }
+  ],
+  "RB2": [
+   {
+    "crop": "strawberry",
+    "plant": "plant",
+    "harvest": [
+     "+1:harvest"
+    ],
+    "zone": "all",
+    "count": 32
+   }
+  ],
+  "julySeedStarts": [
+   {
+    "crop": "cabbage",
+    "count": 20
+   },
+   {
+    "crop": "broccoli",
+    "count": 14
+   },
+   {
+    "crop": "collards",
+    "count": 22
+   },
+   {
+    "crop": "kale",
+    "count": 50
+   }
+  ],
+  "table": [
+   {
+    "bed": "North-West",
+    "plant": "Kale, the 20 extra seedlings (instead of carrots)",
+    "window": "Sep 1–15",
+    "pick": "Oct 15 on"
+   },
+   {
+    "bed": "North-East",
+    "plant": "Turnips and mustard, from seed",
+    "window": "Aug 15–Sep 15",
+    "pick": "Oct 1–Dec 15"
+   },
+   {
+    "bed": "Middle-West",
+    "plant": "About 68 garlic cloves and 100 onions",
+    "window": "Onions Oct 1–15, garlic Oct 15–Nov 10",
+    "pick": "Late May–early Jun 2028"
+   },
+   {
+    "bed": "Middle-East",
+    "plant": "11 collards and 13 kale (the rest of the seedlings), for the freezer",
+    "window": "Collards Aug 15–31, kale Sep 1–15",
+    "pick": "Oct 15 on"
+   },
+   {
+    "bed": "South-West",
+    "plant": "16 cabbage and 11 broccoli",
+    "window": "Aug 20–Sep 15",
+    "pick": "Nov 1–Dec 31"
+   },
+   {
+    "bed": "South-East",
+    "plant": "11 collards and 17 kale",
+    "window": "Collards Aug 15–31, kale Sep 1–15",
+    "pick": "Oct 15 on"
+   },
+   {
+    "bed": "Raised bed 1",
+    "plant": "Spinach and radishes, then lettuce",
+    "window": "Aug 15–Sep 15, lettuce Sep 1–15",
+    "pick": "Sep 15 on"
+   },
+   {
+    "bed": "Raised bed 2",
+    "plant": "32 'Chandler' strawberries, 1 ft apart",
+    "window": "Sep 20–Oct 10",
+    "pick": "Apr–May 2028"
+   }
+  ],
+  "tableNotes": [
+   "Parasite eggs can survive up to 18 months in moist soil, so until spring 2029 anything eaten raw grows only in the raised beds.",
+   "March 2028: put up the 3 cattle-panel trellises on the north edge of the North-West, North-East and Middle-West beds.",
+   "From here, follow the Yearly Garden Plan."
+  ],
+  "takeoverDate": "2027-08-14",
+  "takeoverNote": "After Aug 14, 2027 the Yearly Garden Plan takes over (Aug-Dec 2027 months)."
+ },
+ "seedStartSchedule": [
+  {
+   "when": "mid-January",
+   "taskId": "jan-start-brassicas",
+   "items": [
+    {
+     "crop": "broccoli",
+     "count": 14
+    },
+    {
+     "crop": "cabbage",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "when": "mid-February",
+   "taskId": "feb-start-tomatoes",
+   "items": [
+    {
+     "crop": "tomato",
+     "count": 14
+    },
+    {
+     "crop": "marigold",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "when": "Mar 1",
+   "taskId": "mar-start-peppers",
+   "items": [
+    {
+     "crop": "pepper",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "when": "mid-March",
+   "taskId": "mar-start-basil",
+   "items": [
+    {
+     "crop": "basil",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "when": "July",
+   "taskIds": [
+    "jul-start-fall-brassicas",
+    "jul-start-kale"
+   ],
+   "items": [
+    {
+     "crop": "cabbage",
+     "count": 20
+    },
+    {
+     "crop": "broccoli",
+     "count": 14
+    },
+    {
+     "crop": "collards",
+     "count": 22
+    },
+    {
+     "crop": "kale",
+     "count": 30
+    }
+   ],
+   "note": "About 86 seedlings: use two 72-cell trays. 2027 and 2028: 50 kale (see overrides)."
+  }
+ ],
+ "catproof": [
+  {
+   "id": "cp-jan-1",
+   "month": 1,
+   "title": "Push heaved staples back in",
+   "how": "After hard freezes, walk the beds. Push lifted staples back down and re-pin any loose netting.",
+   "window": {
+    "start": {
+     "md": "01-10",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "01-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "01-10",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "cp-feb-1",
+   "month": 2,
+   "title": "Re-pin after spring sowing",
+   "how": "When you sow the Feb 15 greens, cut a slot for each seeded row and re-pin the netting the same day.",
+   "window": {
+    "start": {
+     "md": "02-15",
+     "anchor": "lastFrost",
+     "offsetDays": -45,
+     "relative": "about 6 weeks before last frost"
+    },
+    "end": {
+     "md": "02-28",
+     "anchor": "lastFrost",
+     "offsetDays": -32,
+     "relative": "about 5 weeks before last frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "02-15",
+    "anchor": "lastFrost",
+    "offsetDays": -45,
+    "relative": "about 6 weeks before last frost"
+   }
+  },
+  {
+   "id": "cp-mar-1",
+   "month": 3,
+   "title": "Motion sprinkler back on",
+   "how": "Put in fresh batteries, hook it to the splitter, aim the sensor at the side the cats use, then walk past to test it.",
+   "window": {
+    "start": {
+     "md": "03-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "03-07",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "03-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "cp-mar-2",
+   "month": 3,
+   "title": "Move the trellises",
+   "how": "Lift the netting only where the T-posts go in, set the panels, and re-pin the same day.",
+   "window": {
+    "start": {
+     "md": "03-01",
+     "anchor": "lastFrost",
+     "offsetDays": -31,
+     "relative": "about 4 weeks before last frost"
+    },
+    "end": {
+     "md": "03-31",
+     "anchor": "lastFrost",
+     "offsetDays": -1,
+     "relative": "1 days before last frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "03-01",
+    "anchor": "lastFrost",
+    "offsetDays": -31,
+    "relative": "about 4 weeks before last frost"
+   }
+  },
+  {
+   "id": "cp-mar-3",
+   "month": 3,
+   "title": "Check both raised-bed lids",
+   "how": "Hinges tight, handle solid, no gaps at the edges and no holes in the hardware cloth. Patch holes with a scrap and wire.",
+   "window": {
+    "start": {
+     "md": "03-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "03-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "03-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "cp-apr-1",
+   "month": 4,
+   "title": "Planting day, about Apr 15",
+   "how": "Cut an opening at each transplant, fold the sharp wire ends under, and re-pin before you leave.",
+   "window": {
+    "start": {
+     "md": "04-15",
+     "anchor": "lastFrost",
+     "offsetDays": 14,
+     "relative": "2 weeks after last frost"
+    },
+    "end": {
+     "md": "04-30",
+     "anchor": "lastFrost",
+     "offsetDays": 29,
+     "relative": "about 4 weeks after last frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "04-15",
+    "anchor": "lastFrost",
+    "offsetDays": 14,
+    "relative": "2 weeks after last frost"
+   }
+  },
+  {
+   "id": "cp-may-1",
+   "month": 5,
+   "title": "Greens out, okra and slips in",
+   "how": "When the collards and kale come out, re-pin the netting over that bed the same day, then plant through it.",
+   "window": {
+    "start": {
+     "md": "05-01",
+     "anchor": "lastFrost",
+     "offsetDays": 30,
+     "relative": "about 4 weeks after last frost"
+    },
+    "end": {
+     "md": "05-31",
+     "anchor": "lastFrost",
+     "offsetDays": 60,
+     "relative": "about 9 weeks after last frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "05-01",
+    "anchor": "lastFrost",
+    "offsetDays": 30,
+    "relative": "about 4 weeks after last frost"
+   }
+  },
+  {
+   "id": "cp-jun-1",
+   "month": 6,
+   "title": "Dig garlic and onions, then re-pin",
+   "how": "Lift the netting, dig, and re-pin it before you sow the beans and southern peas.",
+   "window": {
+    "start": {
+     "md": "06-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "06-15",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "06-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "cp-jun-2",
+   "month": 6,
+   "title": "Keep raised bed 2 shut",
+   "how": "The strawberry plants come out after harvest. The bed sits empty until late September, so keep its lid closed.",
+   "window": {
+    "start": {
+     "md": "06-01",
+     "anchor": "lastFrost",
+     "offsetDays": 61,
+     "relative": "about 9 weeks after last frost"
+    },
+    "end": {
+     "md": "06-15",
+     "anchor": "lastFrost",
+     "offsetDays": 75,
+     "relative": "about 11 weeks after last frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "06-01",
+    "anchor": "lastFrost",
+    "offsetDays": 61,
+    "relative": "about 9 weeks after last frost"
+   }
+  },
+  {
+   "id": "cp-jul-1",
+   "month": 7,
+   "title": "Midsummer walk",
+   "how": "Look for digging or droppings. Fix loose staples and lid gaps. Raise or move the sprinkler if plants now block its sensor.",
+   "window": {
+    "start": {
+     "md": "07-10",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "07-20",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "07-10",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "cp-aug-1",
+   "month": 8,
+   "title": "Fall changeover, Aug 15 to 31",
+   "how": "As each summer crop comes out, re-pin the netting over that bed the same day. Never leave soil bare overnight.",
+   "window": {
+    "start": {
+     "md": "08-15",
+     "anchor": "firstFrost",
+     "offsetDays": -82,
+     "relative": "about 12 weeks before first frost"
+    },
+    "end": {
+     "md": "08-31",
+     "anchor": "firstFrost",
+     "offsetDays": -66,
+     "relative": "about 9 weeks before first frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "08-15",
+    "anchor": "firstFrost",
+    "offsetDays": -82,
+    "relative": "about 12 weeks before first frost"
+   }
+  },
+  {
+   "id": "cp-sep-1",
+   "month": 9,
+   "title": "Sweet potato dig",
+   "how": "Lift the netting, dig the sweet potatoes, and re-pin the same day.",
+   "window": {
+    "start": {
+     "md": "09-10",
+     "anchor": "firstFrost",
+     "offsetDays": -56,
+     "relative": "8 weeks before first frost"
+    },
+    "end": {
+     "md": "09-30",
+     "anchor": "firstFrost",
+     "offsetDays": -36,
+     "relative": "about 5 weeks before first frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "09-10",
+    "anchor": "firstFrost",
+    "offsetDays": -56,
+    "relative": "8 weeks before first frost"
+   }
+  },
+  {
+   "id": "cp-oct-1",
+   "month": 10,
+   "title": "Top up the path chips",
+   "how": "Add fresh wood chips wherever the paths are thin or the cardboard shows.",
+   "window": {
+    "start": {
+     "md": "10-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "10-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "10-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  },
+  {
+   "id": "cp-oct-2",
+   "month": 10,
+   "title": "Garlic and onions go in",
+   "how": "Plant through slots in the netting and re-pin anything you lifted.",
+   "window": {
+    "start": {
+     "md": "10-01",
+     "anchor": "firstFrost",
+     "offsetDays": -35,
+     "relative": "5 weeks before first frost"
+    },
+    "end": {
+     "md": "10-31",
+     "anchor": "firstFrost",
+     "offsetDays": -5,
+     "relative": "5 days before first frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "10-01",
+    "anchor": "firstFrost",
+    "offsetDays": -35,
+    "relative": "5 weeks before first frost"
+   }
+  },
+  {
+   "id": "cp-nov-1",
+   "month": 11,
+   "title": "Drain and store the sprinkler by Nov 1",
+   "how": "Unhook it, drain it and its hose, take the batteries out, and store it inside before the first freeze.",
+   "window": {
+    "start": {
+     "md": "10-25",
+     "anchor": "firstFrost",
+     "offsetDays": -11,
+     "relative": "11 days before first frost"
+    },
+    "end": {
+     "md": "11-01",
+     "anchor": "firstFrost",
+     "offsetDays": -4,
+     "relative": "4 days before first frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "10-25",
+    "anchor": "firstFrost",
+    "offsetDays": -11,
+    "relative": "11 days before first frost"
+   }
+  },
+  {
+   "id": "cp-nov-2",
+   "month": 11,
+   "title": "Straw over the garlic",
+   "how": "Mulch the garlic with straw right on top of the netting.",
+   "window": {
+    "start": {
+     "md": "11-10",
+     "anchor": "firstFrost",
+     "offsetDays": 5,
+     "relative": "5 days after first frost"
+    },
+    "end": {
+     "md": "11-20",
+     "anchor": "firstFrost",
+     "offsetDays": 15,
+     "relative": "about 2 weeks after first frost"
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2027,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "11-10",
+    "anchor": "firstFrost",
+    "offsetDays": 5,
+    "relative": "5 days after first frost"
+   }
+  },
+  {
+   "id": "cp-dec-1",
+   "month": 12,
+   "title": "Rotation shift",
+   "how": "As you clear finished beds, lift and re-pin the netting the same day so no bed sits bare over winter.",
+   "window": {
+    "start": {
+     "md": "12-01",
+     "anchor": "fixed",
+     "offsetDays": null
+    },
+    "end": {
+     "md": "12-31",
+     "anchor": "fixed",
+     "offsetDays": null
+    }
+   },
+   "kind": "catproof",
+   "fromYear": 2028,
+   "category": "upkeep",
+   "notifyOn": {
+    "md": "12-01",
+    "anchor": "fixed",
+    "offsetDays": null
+   }
+  }
+ ],
+ "resetPhases": [
+  {
+   "name": "Winter: clear and smother",
+   "intro": "Get the bed cut, cleaned and covered. The tarp kills the weeds by spring and keeps the cats out."
+  },
+  {
+   "name": "Late spring: swap tarps",
+   "intro": "The black tarp comes off and the bed gets prepped so the clear plastic goes on within two days."
+  },
+  {
+   "name": "Summer: solarize, and get ready",
+   "intro": "About 10 weeks under clear plastic. In lab tests, toxoplasma eggs died within two days at 113°F and within two hours at 122°F. Solarizing heats the top 4–6 inches and also kills weed seeds."
+  },
+  {
+   "name": "Mid-August: set up the beds",
+   "intro": "The plastic comes off and the permanent layout goes in: six 4×17 ft beds running east–west in three rows, with 2-ft paths all around."
+  }
+ ],
+ "reset2027": [
+  {
+   "id": "reset-2026-12-12-clear-clean-and-cover",
+   "date": "2026-12-12",
+   "weekday": "Saturday",
+   "year": 2026,
+   "phase": "Winter: clear and smother",
+   "title": "Clear, clean and cover",
+   "steps": [
+    {
+     "text": "Put on gloves, eye protection and a dust mask. Cutting a bed cats have used kicks up dust.",
+     "pageId": "c1"
+    },
+    {
+     "text": "Pick up any droppings you can see, bag them and put them in the trash.",
+     "pageId": "c2"
+    },
+    {
+     "text": "Weed-whack everything down to the ground.",
+     "pageId": "c3"
+    },
+    {
+     "text": "Rake off the clippings. Bag or burn them, but don't compost them for the garden.",
+     "pageId": "c4"
+    },
+    {
+     "text": "Scrape the top 1–2 inches off the cats' favorite spots and bag it for the trash.",
+     "pageId": "c5"
+    },
+    {
+     "text": "Cover the bed with the 20×50 ft black silage tarp and weigh the edges every few feet.",
+     "pageId": "c6"
+    }
+   ],
+   "notes": [
+    "Burning the pile: plants from your own yard only. Most NC counties need a free NC Forest Service permit for burns before 4 p.m. Check for burn bans first."
+   ],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2026-12-12"
+   },
+   "pageIds": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-01-02-tarp-check",
+   "date": "2027-01-02",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Winter: clear and smother",
+   "title": "Tarp check",
+   "steps": [
+    {
+     "text": "Fix loose edges so light and cats stay out. Check after big storms too.",
+     "pageId": "t1"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-01-02"
+   },
+   "pageIds": [
+    "t1"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-02-06-tarp-check",
+   "date": "2027-02-06",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Winter: clear and smother",
+   "title": "Tarp check",
+   "steps": [
+    {
+     "text": "Fix loose edges so light and cats stay out. Check after big storms too.",
+     "pageId": "t2"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-02-06"
+   },
+   "pageIds": [
+    "t2"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-03-06-tarp-check",
+   "date": "2027-03-06",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Winter: clear and smother",
+   "title": "Tarp check",
+   "steps": [
+    {
+     "text": "Fix loose edges so light and cats stay out. Check after big storms too.",
+     "pageId": "t3"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-03-06"
+   },
+   "pageIds": [
+    "t3"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-04-01-pick-up-a-soil-test-box",
+   "date": "2027-04-01",
+   "weekday": "Thursday",
+   "year": 2027,
+   "phase": "Winter: clear and smother",
+   "title": "Pick up a soil test box",
+   "steps": [
+    {
+     "text": "Get a box and form from the Harnett County Extension office. Tests are free from today ($5 per sample before April 1).",
+     "pageId": "c7"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-04-01"
+   },
+   "pageIds": [
+    "c7"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-04-03-take-the-soil-sample",
+   "date": "2027-04-03",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Winter: clear and smother",
+   "title": "Take the soil sample",
+   "steps": [
+    {
+     "text": "Wearing gloves, lift the tarp a section at a time and take soil from several spots, following the box's instructions.",
+     "pageId": "c8"
+    },
+    {
+     "text": "Use crop code 024 (Vegetable Garden), then mail it or drop it off.",
+     "pageId": "c9"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-04-03"
+   },
+   "pageIds": [
+    "c8",
+    "c9"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-04-03-tarp-check",
+   "date": "2027-04-03",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Winter: clear and smother",
+   "title": "Tarp check",
+   "steps": [
+    {
+     "text": "Fix loose edges so light and cats stay out. Check after big storms too.",
+     "pageId": "t4"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-04-03"
+   },
+   "pageIds": [
+    "t4"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-04-17-order-summer-supplies",
+   "date": "2027-04-17",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Winter: clear and smother",
+   "title": "Order summer supplies",
+   "steps": [
+    {
+     "text": "Clear 6-mil UV greenhouse film, 24×50 ft, so you can bury the edges.",
+     "pageId": "c10"
+    },
+    {
+     "text": "A broadfork.",
+     "pageId": "c11"
+    },
+    {
+     "text": "A soil thermometer and a roll of clear repair tape.",
+     "pageId": "b1"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-04-17"
+   },
+   "pageIds": [
+    "c10",
+    "c11",
+    "b1"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-05-01-tarp-check",
+   "date": "2027-05-01",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Winter: clear and smother",
+   "title": "Tarp check",
+   "steps": [
+    {
+     "text": "Fix loose edges so light and cats stay out. Check after big storms too.",
+     "pageId": "t5"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-05-01"
+   },
+   "pageIds": [
+    "t5"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-05-15-read-the-soil-report",
+   "date": "2027-05-15",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Late spring: swap tarps",
+   "title": "Read the soil report",
+   "steps": [
+    {
+     "text": "Buy lime or fertilizer only if the report calls for it.",
+     "pageId": "c12"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-05-15"
+   },
+   "pageIds": [
+    "c12"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-05-29-pull-the-black-tarp-and-prep-the-bed",
+   "date": "2027-05-29",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Late spring: swap tarps",
+   "title": "Pull the black tarp and prep the bed",
+   "steps": [
+    {
+     "text": "Wearing gloves, pull the tarp, rake off the dead plants and bag them.",
+     "pageId": "c13"
+    },
+    {
+     "text": "Spread lime or fertilizer if the report called for it.",
+     "pageId": "c14"
+    },
+    {
+     "text": "Loosen the soil with the broadfork, not a tiller, so the top inch stays on top where solarizing gets hottest.",
+     "pageId": "c15"
+    },
+    {
+     "text": "Pick out sticks and rocks, then rake the surface smooth.",
+     "pageId": "c16"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-05-29"
+   },
+   "pageIds": [
+    "c13",
+    "c14",
+    "c15",
+    "c16"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-05-30-water-the-bed-deeply",
+   "date": "2027-05-30",
+   "weekday": "Sunday",
+   "year": 2027,
+   "phase": "Late spring: swap tarps",
+   "title": "Water the bed deeply",
+   "steps": [
+    {
+     "text": "Soak it the day before the plastic goes on. Moist soil carries heat down better.",
+     "pageId": "c17"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-05-30"
+   },
+   "pageIds": [
+    "c17"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-05-31-lay-the-clear-plastic",
+   "date": "2027-05-31",
+   "weekday": "Monday",
+   "year": 2027,
+   "phase": "Late spring: swap tarps",
+   "title": "Lay the clear plastic",
+   "steps": [
+    {
+     "text": "Pull it tight against the soil.",
+     "pageId": "c18"
+    },
+    {
+     "text": "Dig a trench all the way around and bury the edges.",
+     "pageId": "c19"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-05-31"
+   },
+   "pageIds": [
+    "c18",
+    "c19"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-06-05-plastic-check",
+   "date": "2027-06-05",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w1"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-06-05"
+   },
+   "pageIds": [
+    "w1"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-06-12-plastic-check",
+   "date": "2027-06-12",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w2"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-06-12"
+   },
+   "pageIds": [
+    "w2"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-06-19-plastic-check",
+   "date": "2027-06-19",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w3"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-06-19"
+   },
+   "pageIds": [
+    "w3"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-06-26-plastic-check",
+   "date": "2027-06-26",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w4"
+    }
+   ],
+   "notes": [
+    "Once in late June, on a sunny afternoon, check the soil temperature 2 inches down through a small slit, then tape the slit shut. 113°F or higher is the goal."
+   ],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-06-26"
+   },
+   "pageIds": [
+    "w4"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-07-03-start-fall-seedlings-indoors",
+   "date": "2027-07-03",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Start fall seedlings indoors",
+   "steps": [
+    {
+     "text": "Sow 20 cabbage, 14 broccoli and 22 collards in a 72-cell tray, on the heat mat under the lights.",
+     "pageId": "b2"
+    }
+   ],
+   "notes": [
+    "The full how-to is in the Yearly Garden Plan, under July."
+   ],
+   "category": "seeds",
+   "notifyOn": {
+    "date": "2027-07-03"
+   },
+   "pageIds": [
+    "b2"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-07-03-plastic-check",
+   "date": "2027-07-03",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w5"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-07-03"
+   },
+   "pageIds": [
+    "w5"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-07-10-build-the-raised-beds",
+   "date": "2027-07-10",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Build the raised beds",
+   "steps": [
+    {
+     "text": "Build both 4×8 ft raised beds outside the garden and fill them with raised-bed soil mix, about 2 cubic yards for both.",
+     "pageId": "c20"
+    },
+    {
+     "text": "Build a hinged hardware-cloth lid for each bed and keep them closed. How-to: Cat-Proofing Plan.",
+     "pageId": "c21"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-07-10"
+   },
+   "pageIds": [
+    "c20",
+    "c21"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-07-10-plastic-check",
+   "date": "2027-07-10",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w6"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-07-10"
+   },
+   "pageIds": [
+    "w6"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-07-17-start-kale-indoors",
+   "date": "2027-07-17",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Start kale indoors",
+   "steps": [
+    {
+     "text": "Sow 50 kale in a second 72-cell tray: the usual 30, plus 20 for the north-west bed, which gets kale instead of carrots this first fall.",
+     "pageId": "b3"
+    }
+   ],
+   "notes": [],
+   "category": "seeds",
+   "notifyOn": {
+    "date": "2027-07-17"
+   },
+   "pageIds": [
+    "b3"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-07-17-plastic-check",
+   "date": "2027-07-17",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w7"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-07-17"
+   },
+   "pageIds": [
+    "w7"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-07-24-order-bed-setup-supplies",
+   "date": "2027-07-24",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Order bed-setup supplies",
+   "steps": [
+    {
+     "text": "Compost, about 2.5 cubic yards, delivered by Aug 13. Bulk beats bags.",
+     "pageId": "b4"
+    },
+    {
+     "text": "Wood chips, about 4 cubic yards, free through ChipDrop or a local tree crew. Start saving cardboard boxes too.",
+     "pageId": "b5"
+    },
+    {
+     "text": "Mason line and about 24 stakes for marking the beds.",
+     "pageId": "b6"
+    },
+    {
+     "text": "Six 50-ft soaker hoses, a hose timer, a manifold with 6 shutoff outlets and a 50-ft leader hose.",
+     "pageId": "b7"
+    },
+    {
+     "text": "Three rolls of 1-inch poultry netting (48 in × 50 ft) and 200 six-inch landscape staples.",
+     "pageId": "b8"
+    },
+    {
+     "text": "A motion-activated sprinkler and a 2-way hose splitter.",
+     "pageId": "b9"
+    }
+   ],
+   "notes": [
+    "The trellis panels and T-posts can wait until February 2028."
+   ],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-07-24"
+   },
+   "pageIds": [
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-07-24-plastic-check",
+   "date": "2027-07-24",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w8"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-07-24"
+   },
+   "pageIds": [
+    "w8"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-07-31-plastic-check",
+   "date": "2027-07-31",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w9"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-07-31"
+   },
+   "pageIds": [
+    "w9"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-08-07-order-fall-plants-and-seed",
+   "date": "2027-08-07",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Order fall plants and seed",
+   "steps": [
+    {
+     "text": "About 1.5 lb of seed garlic, around 68 cloves. Softneck types do well here.",
+     "pageId": "c22"
+    },
+    {
+     "text": "100 onion sets or transplants.",
+     "pageId": "b10"
+    },
+    {
+     "text": "32 'Chandler' strawberry plugs, shipped to arrive by late September.",
+     "pageId": "b11"
+    },
+    {
+     "text": "Turnip, mustard, radish, spinach and lettuce seed.",
+     "pageId": "c24"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-08-07"
+   },
+   "pageIds": [
+    "c22",
+    "b10",
+    "b11",
+    "c24"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-08-07-plastic-check",
+   "date": "2027-08-07",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Summer: solarize, and get ready",
+   "title": "Plastic check",
+   "steps": [
+    {
+     "text": "Look for tears and patch them with clear tape.",
+     "pageId": "w10"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-08-07"
+   },
+   "pageIds": [
+    "w10"
+   ],
+   "recurring": true,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-08-14-pull-the-plastic-mark-and-feed-the-beds",
+   "date": "2027-08-14",
+   "weekday": "Saturday",
+   "year": 2027,
+   "phase": "Mid-August: set up the beds",
+   "title": "Pull the plastic, mark and feed the beds",
+   "steps": [
+    {
+     "text": "Pull the plastic. Don't till: it would bring up unheated soil and buried weed seeds.",
+     "pageId": "c25"
+    },
+    {
+     "text": "Mark the six beds with stakes and mason line, using the measurements below.",
+     "pageId": "b12"
+    },
+    {
+     "text": "Spread 2 inches of compost on the beds only and rake it in lightly.",
+     "pageId": "c26"
+    },
+    {
+     "text": "Pin poultry netting flat over all six beds the same day, with a staple every 2 ft. Bare soil draws cats.",
+     "pageId": "c27"
+    }
+   ],
+   "notes": [
+    "Measure from the north-west corner. North to south, the bed rows run 2–6 ft, 8–12 ft and 14–18 ft from the north edge. West to east, the west beds run 2–19 ft and the east beds 21–38 ft from the west edge. Everything else is 2-ft path."
+   ],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-08-14"
+   },
+   "pageIds": [
+    "c25",
+    "b12",
+    "c26",
+    "c27"
+   ],
+   "recurring": false,
+   "oneTime": true
+  },
+  {
+   "id": "reset-2027-08-15-paths-water-and-the-sprinkler",
+   "date": "2027-08-15",
+   "weekday": "Sunday",
+   "year": 2027,
+   "phase": "Mid-August: set up the beds",
+   "title": "Paths, water and the sprinkler",
+   "steps": [
+    {
+     "text": "Lay cardboard on every path, overlapping the edges, and cover it with about 3 inches of wood chips.",
+     "pageId": "b13"
+    },
+    {
+     "text": "Lay one 50-ft soaker hose per bed, down and back, and hook all six to the manifold and timer.",
+     "pageId": "b14"
+    },
+    {
+     "text": "Set the motion sprinkler in the center path, aimed down both sides.",
+     "pageId": "b15"
+    }
+   ],
+   "notes": [],
+   "category": "upkeep",
+   "notifyOn": {
+    "date": "2027-08-15"
+   },
+   "pageIds": [
+    "b13",
+    "b14",
+    "b15"
+   ],
+   "recurring": false,
+   "oneTime": true
+  }
+ ]
+}

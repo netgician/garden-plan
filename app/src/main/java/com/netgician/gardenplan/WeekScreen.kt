@@ -1,0 +1,157 @@
+package com.netgician.gardenplan
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+
+data class DatedJob(val job: Occurrence, val label: String)
+
+data class WeekData(
+    val banner: String?,
+    val today: List<Occurrence>,
+    val week: List<DatedJob>,
+    val coming: List<DatedJob>,
+    val ready: List<String>,
+)
+
+/** All jobs around [today], across the year boundary. */
+fun jobsAround(garden: Garden, today: LocalDate): List<Occurrence> =
+    (today.year - 1..today.year + 1).flatMap { garden.occurrences(it) }.distinctBy { it.key }
+
+fun buildWeek(garden: Garden, user: UserState, today: LocalDate): WeekData {
+    val jobs = jobsAround(garden, today)
+    val done = user.checked
+    val snoozedToday = user.snoozed.filterValues { it == today }.keys
+    val todayJobs = jobs.filter { it.start == today || (it.key in snoozedToday && it.key !in done) }
+    val todayKeys = todayJobs.map { it.key }.toSet()
+    val weekEnd = today.plusDays(6)
+    val week = ArrayList<DatedJob>()
+    // Missed in the last two weeks, still open.
+    jobs.filter { it.key !in done && it.key !in todayKeys && it.end < today && it.end >= today.minusDays(14) }
+        .forEach { week += DatedJob(it, "Missed") }
+    // Started earlier, still open.
+    jobs.filter { it.key !in done && it.key !in todayKeys && it.start < today && it.end >= today }
+        .sortedBy { it.end }
+        .forEach { week += DatedJob(it, "By ${it.end.short()}") }
+    jobs.filter { it.start > today && it.start <= weekEnd }
+        .forEach { week += DatedJob(it, it.start.format(WEEKDAY_NUM)) }
+    val coming = jobs.filter { it.start > weekEnd && it.start <= today.plusDays(21) }
+        .map { DatedJob(it, it.start.format(SHORT_DAY)) }
+    return WeekData(banner(garden, today), todayJobs, week, coming, garden.readyToPick(today))
+}
+
+fun banner(garden: Garden, today: LocalDate): String? {
+    val ff = garden.plan.firstFall
+    if (ff != null && garden.plan.reset.isNotEmpty() && today < ff.takeover) {
+        return "Garden reset in progress. The beds go in ${ff.takeover.short()}, ${ff.takeover.year}."
+    }
+    if (today.monthValue == 12) return "Rotation shifts this month. Next year's beds are on the Beds tab."
+    val lf = garden.lastFrost(today.year)
+    val toLast = ChronoUnit.DAYS.between(today, lf)
+    if (toLast in 1..120) return "Last frost about ${lf.short()}: $toLast days away"
+    if (toLast == 0L) return "Last frost is about today. Warm crops go in two weeks from now."
+    val fst = garden.firstFrost(today.year)
+    val toFirst = ChronoUnit.DAYS.between(today, fst)
+    if (toFirst in 1..60) return "First frost about ${fst.short()}: $toFirst days away"
+    return null
+}
+
+@Composable
+fun WeekScreen(
+    garden: Garden,
+    user: UserState,
+    today: LocalDate,
+    onToggle: (String) -> Unit,
+    onSettings: () -> Unit,
+    updateBanner: String? = null,
+    onUpdateBanner: () -> Unit = {},
+) {
+    val g = LocalGarden.current
+    val data = buildWeek(garden, user, today)
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item { ScreenHeader("This week", subtitle = today.format(LONG_DATE), onSettings = onSettings) }
+        if (updateBanner != null) item {
+            Column(Modifier.fillMaxWidth().card(g).padding(4.dp)) {
+                SettingsRow(updateBanner, onClick = onUpdateBanner)
+            }
+        }
+        data.banner?.let { b -> item { Banner(b) } }
+
+        item { SectionLabel("Today") }
+        if (data.today.isEmpty()) item { Text("Nothing due today.", fontSize = g.fsS, color = g.muted, modifier = Modifier.padding(4.dp)) }
+        data.today.forEach { job ->
+            item(key = "t-" + job.key) {
+                JobRow(job, job.key in user.checked, { onToggle(job.key) }, showChips = true, modifier = Modifier.card(g))
+            }
+        }
+        if (data.ready.isNotEmpty()) item {
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = g.ink)) { append("Ready to pick: ") }
+                    append(Garden.listText(data.ready.map { it.lowercase() }))
+                },
+                fontSize = g.fsS, color = g.muted, modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+            )
+        }
+
+        item { SectionLabel("This week") }
+        if (data.week.isEmpty()) item { Text("Nothing else this week.", fontSize = g.fsS, color = g.muted, modifier = Modifier.padding(4.dp)) }
+        else item {
+            JobGroup {
+                data.week.forEachIndexed { i, d ->
+                    if (i > 0) Divider()
+                    JobRow(d.job, d.job.key in user.checked, { onToggle(d.job.key) }, dayLabel = d.label)
+                }
+            }
+        }
+
+        if (data.coming.isNotEmpty()) {
+            item { SectionLabel("Coming up") }
+            data.coming.forEach { d -> item(key = "c-" + d.job.key) { ComingRow(d) } }
+        }
+    }
+}
+
+@Composable
+private fun ComingRow(d: DatedJob) {
+    val g = LocalGarden.current
+    Row(
+        Modifier.fillMaxWidth()
+            .drawBehind {
+                drawRoundRect(
+                    color = g.line, cornerRadius = CornerRadius(g.radius.toPx()),
+                    style = Stroke(width = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))),
+                )
+            }
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Text(d.label, fontSize = g.fsS, fontWeight = FontWeight.Bold, color = g.ink)
+        Text(d.job.title, fontSize = g.fsS, color = g.muted, modifier = Modifier.weight(1f))
+    }
+}
