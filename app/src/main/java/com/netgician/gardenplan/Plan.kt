@@ -97,6 +97,8 @@ data class PlanTask(
     val notifyOn: Endpoint?,
     /** Weekdays a repeating task falls on inside its window (e.g. a twice-weekly bug check). */
     val repeatDays: Set<DayOfWeek>,
+    /** Runs all window long (picking strawberries, canning): shown without a checkbox, never missed. */
+    val ongoing: Boolean = false,
 )
 
 data class YearOverride(
@@ -300,6 +302,7 @@ class Plan(
                 note = o.str("note"),
                 notifyOn = endpoint(o["notifyOn"]),
                 repeatDays = o.obj("repeat")?.arr("daysOfWeek")?.mapNotNull { it.prim()?.let(::dayOfWeek) }?.toSet() ?: emptySet(),
+                ongoing = o.bool("ongoing") == true,
             )
         }
 

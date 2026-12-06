@@ -38,6 +38,8 @@ data class WeekData(
     val week: List<DatedJob>,
     val coming: List<DatedJob>,
     val ready: List<String>,
+    /** Ongoing activities (picking, canning) whose window is open today. No checkbox, never missed. */
+    val going: List<Occurrence> = emptyList(),
 )
 
 /** All jobs around [today], across the year boundary. */
@@ -56,7 +58,12 @@ fun nextOfEachSeries(jobs: List<Occurrence>, done: Set<String>, today: LocalDate
 fun buildWeek(garden: Garden, user: UserState, today: LocalDate): WeekData {
     val done = user.checked
     // "Ready to pick" notices aren't jobs; they only feed the Ready-to-pick line and a notification.
-    val jobs = nextOfEachSeries(jobsAround(garden, today), done, today).filterNot { it.info }
+    // Ongoing activities (picking, canning) aren't jobs either: they get their own "Going on now" list.
+    val all = nextOfEachSeries(jobsAround(garden, today), done, today).filterNot { it.info }
+    val going = all.filter { it.ongoing && it.start <= today && it.end >= today }
+    val upcomingOngoing = all.filter { it.ongoing && it.start > today && it.start <= today.plusDays(21) }
+        .map { DatedJob(it, it.start.format(SHORT_DAY)) }
+    val jobs = all.filter { it.checkable }
     val snoozedToday = user.snoozed.filterValues { it == today }.keys
     val todayJobs = jobs.filter { it.on == today || (it.key in snoozedToday && it.key !in done) }
     val todayKeys = todayJobs.map { it.key }.toSet()
@@ -71,9 +78,10 @@ fun buildWeek(garden: Garden, user: UserState, today: LocalDate): WeekData {
         .forEach { week += DatedJob(it, "By ${it.end.short()}") }
     jobs.filter { it.on > today && it.on <= weekEnd }
         .forEach { week += DatedJob(it, it.on.format(WEEKDAY_NUM)) }
-    val coming = jobs.filter { it.on > weekEnd && it.on <= today.plusDays(21) }
-        .map { DatedJob(it, it.on.format(SHORT_DAY)) }
-    return WeekData(banner(garden, today), todayJobs, missed, week, coming, garden.readyToPick(today))
+    val coming = (jobs.filter { it.on > weekEnd && it.on <= today.plusDays(21) }
+        .map { DatedJob(it, it.on.format(SHORT_DAY)) } + upcomingOngoing)
+        .sortedBy { it.job.on }
+    return WeekData(banner(garden, today), todayJobs, missed, week, coming, garden.readyToPick(today), going)
 }
 
 fun banner(garden: Garden, today: LocalDate): String? {
@@ -136,6 +144,17 @@ fun WeekScreen(
                 if (showMissed) data.missed.forEach { job ->
                     Divider()
                     JobRow(job, job.key in user.checked, { onToggle(job.key) }, dayLabel = job.end.short(), inset = true)
+                }
+            }
+        }
+        if (data.going.isNotEmpty()) {
+            item { SectionLabel("Going on now") }
+            item {
+                JobGroup {
+                    data.going.forEachIndexed { i, job ->
+                        if (i > 0) Divider()
+                        OngoingRow(job)
+                    }
                 }
             }
         }

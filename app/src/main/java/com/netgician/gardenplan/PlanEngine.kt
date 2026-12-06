@@ -55,7 +55,12 @@ data class Occurrence(
     val info: Boolean = false,
     /** A job that happens once (the reset, first-year planting) rather than every year. */
     val oneTime: Boolean = false,
-)
+    /** Goes on all window long (picking, canning): no checkbox, never missed, shown under "Going on now". */
+    val ongoing: Boolean = false,
+) {
+    /** Only real jobs get a checkbox and can be missed. */
+    val checkable: Boolean get() = !info && !ongoing
+}
 
 data class BedItem(val planting: Planting, val crop: Crop, val plantYear: Int, val carried: Boolean)
 
@@ -375,6 +380,7 @@ class Garden(val plan: Plan, val frost: Frost) {
                 on = on,
                 info = t.id.startsWith("pick-"),
                 oneTime = t.onlyYear != null,
+                ongoing = t.ongoing,
             )
         }
         val upkeepFrom = ff?.year ?: plan.firstPlanYear

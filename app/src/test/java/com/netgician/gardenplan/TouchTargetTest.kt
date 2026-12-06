@@ -19,6 +19,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performTouchInput
@@ -159,6 +161,29 @@ class TouchTargetTest {
     @Test fun week() = check(Tab.WEEK) { WeekScreen(garden, UserState(), day, {}, {}) }
 
     @Test fun weekInApril() = check(Tab.WEEK) { WeekScreen(garden, UserState(), LocalDate.of(2028, 4, 3), {}, {}) }
+
+    @Test fun weekInAprilWithOngoing() = check(Tab.WEEK) { WeekScreen(garden, UserState(), LocalDate.of(2028, 4, 10), {}, {}) }
+
+    /** The "Show more" links are real targets: found, at least 48 dp, and tapping one never checks the card. */
+    @Test fun showMoreLinksAreBigEnough() {
+        var toggled = false
+        rule.setContent {
+            GardenTheme(dark = false) { WeekScreen(garden, UserState(), LocalDate.of(2028, 4, 5), { toggled = true }, {}) }
+        }
+        rule.waitForIdle()
+        val links = rule.onAllNodes(hasClickAction() and hasText("Show more")).fetchSemanticsNodes()
+        assertTrue("No Show more links found", links.isNotEmpty())
+        val density = rule.density.density
+        for (n in links) {
+            val w = n.size.width / density
+            val h = n.size.height / density
+            assertTrue("Show more is %.1f x %.1f dp".format(w, h), w >= 47.5f && h >= 47.5f)
+        }
+        rule.onAllNodes(hasClickAction() and hasText("Show more"))[0].performClick()
+        rule.waitForIdle()
+        assertTrue("Show more toggled the card", !toggled)
+        assertTrue(rule.onAllNodes(hasClickAction() and hasText("Show less")).fetchSemanticsNodes().isNotEmpty())
+    }
 
     @Test fun weekDuringReset() = check(Tab.WEEK) { WeekScreen(garden, UserState(), LocalDate.of(2026, 12, 10), {}, {}) }
 

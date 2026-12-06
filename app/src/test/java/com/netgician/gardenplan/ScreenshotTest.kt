@@ -90,6 +90,14 @@ class ScreenshotTest {
         WeekScreen(garden, user, LocalDate.of(2028, 4, 3), {}, {})
     }
 
+    @Test fun aprilWeek10() = shot("13-week-apr10-2028", Tab.WEEK) {
+        WeekScreen(garden, user, LocalDate.of(2028, 4, 10), {}, {})
+    }
+
+    @Test fun calendarApril() = shot("14-calendar-apr-2028", Tab.CALENDAR) {
+        CalendarScreen(garden, user, LocalDate.of(2028, 4, 10), {}, {}, initialMonth = YearMonth.of(2028, 4))
+    }
+
     @Test fun resetWeek() = shot("10-week-dec-2026", Tab.WEEK) {
         WeekScreen(garden, user, LocalDate.of(2026, 12, 10), {}, {})
     }

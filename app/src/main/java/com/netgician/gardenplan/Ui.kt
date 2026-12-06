@@ -38,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -175,9 +176,9 @@ fun JobRow(
                 )
                 if (dayLabel != null) Text(dayLabel, fontSize = g.fsS, fontWeight = FontWeight.SemiBold, color = g.muted)
             }
-            if (job.how.isNotBlank()) Text(job.how, fontSize = g.fsS, color = g.muted, lineHeight = g.fsS * 1.35f)
+            if (job.how.isNotBlank()) ExpandableText(job.how, key = job.key + "/how")
             if (job.steps.isNotEmpty()) Steps(job)
-            job.note?.let { Text(it, fontSize = g.fsC, color = g.muted, lineHeight = g.fsC * 1.35f) }
+            job.note?.let { ExpandableText(it, key = job.key + "/note", small = true) }
             if (showChips && job.chips.isNotEmpty()) {
                 FlowRow(
                     Modifier.padding(top = 6.dp),
@@ -185,6 +186,58 @@ fun JobRow(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) { job.chips.forEach { Pill(it) } }
             }
+        }
+    }
+}
+
+/**
+ * Text cut to [maxLines] lines, with a "Show more" / "Show less" link when it doesn't fit.
+ * The link is its own 48-dp target, so tapping it never toggles the card around it.
+ */
+@Composable
+fun ExpandableText(text: String, key: String, maxLines: Int = 3, small: Boolean = false) {
+    val g = LocalGarden.current
+    var expanded by remember(key) { mutableStateOf(false) }
+    var cut by remember(key) { mutableStateOf(false) }
+    val size = if (small) g.fsC else g.fsS
+    Column {
+        Text(
+            text, fontSize = size, color = g.muted, lineHeight = size * 1.35f,
+            maxLines = if (expanded) Int.MAX_VALUE else maxLines,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { if (!expanded) cut = it.hasVisualOverflow },
+        )
+        if (cut || expanded) {
+            Box(
+                Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button, onClickLabel = if (expanded) "Show less" else "Show more") { expanded = !expanded }
+                    .padding(horizontal = 4.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(if (expanded) "Show less" else "Show more", fontSize = g.fsS, fontWeight = FontWeight.Bold, color = g.accent)
+            }
+        }
+    }
+}
+
+/** Something that goes on all window long (picking, canning): no checkbox, its how-line folded to one line. */
+@Composable
+fun OngoingRow(job: Occurrence, modifier: Modifier = Modifier) {
+    val g = LocalGarden.current
+    Row(
+        modifier.fillMaxWidth().padding(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+            Icon(GardenIcons.Leaf, contentDescription = null, tint = g.accent, modifier = Modifier.size(24.dp))
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(job.title, fontSize = g.fsT, fontWeight = FontWeight.Bold, lineHeight = g.fsT * 1.3f, color = g.ink,
+                    modifier = Modifier.weight(1f))
+                Text("Until ${job.end.short()}", fontSize = g.fsS, fontWeight = FontWeight.SemiBold, color = g.muted)
+            }
+            if (job.how.isNotBlank()) ExpandableText(job.how, key = job.key + "/how", maxLines = 1)
         }
     }
 }

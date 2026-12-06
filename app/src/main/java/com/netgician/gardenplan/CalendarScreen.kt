@@ -3,6 +3,8 @@ package com.netgician.gardenplan
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -61,8 +63,9 @@ fun CalendarScreen(
     val jobs = remember(month, garden) {
         (month.year - 1..month.year + 1).flatMap { garden.occurrences(it) }.distinctBy { it.key }.filterNot { it.info }
     }
-    val byDay = jobs.groupBy { it.on }
-    val bars = remember(month, garden) { garden.monthBars(month) }
+    // Only real jobs get a dot on their day; ongoing activities (picking, canning) show as bars.
+    val byDay = jobs.filter { it.checkable }.groupBy { it.on }
+    val bars = remember(month, garden) { ongoingBars(jobs, month) + garden.monthBars(month) }
     val monthName = month.month.getDisplayName(TextStyle.FULL, Locale.US)
 
     LazyColumn(
@@ -107,7 +110,7 @@ fun CalendarScreen(
         item { SectionLabel("In $monthName") }
         if (bars.isEmpty()) item { Text("Nothing growing this month.", fontSize = g.fsS, color = g.muted) }
         bars.forEach { b -> item { BarRow(b, month) } }
-        item { Legend() }
+        item { Legend(ongoing = bars.any { it.type == 'O' }) }
     }
 }
 
@@ -233,9 +236,10 @@ private fun BarRow(b: Bar, month: YearMonth) {
     val (bg, fg, border) = when (b.type) {
         'S' -> Triple(g.start, g.onStart, g.startBorder)
         'P' -> Triple(g.plant, g.onPlant, g.plant)
+        'O' -> Triple(g.accent, g.onAccent, g.accent)
         else -> Triple(g.harvest, g.onHarvest, g.harvest)
     }
-    val label = when (b.type) { 'S' -> "Start"; 'P' -> "Plant"; else -> "Pick" }
+    val label = when (b.type) { 'S' -> "Start"; 'P' -> "Plant"; 'O' -> "Ongoing"; else -> "Pick" }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(b.label, Modifier.width(118.dp), fontSize = g.fsS, fontWeight = FontWeight.SemiBold, color = g.ink,
             lineHeight = g.fsS * 1.2f, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -255,12 +259,18 @@ private fun BarRow(b: Bar, month: YearMonth) {
 }
 
 @Composable
-private fun Legend() {
+@OptIn(ExperimentalLayoutApi::class)
+private fun Legend(ongoing: Boolean = false) {
     val g = LocalGarden.current
-    Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    FlowRow(
+        Modifier.padding(top = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         LegendItem("Start indoors", Modifier.background(g.start).border(2.dp, g.startBorder, RoundedCornerShape(4.dp)))
         LegendItem("Plant outside", Modifier.background(g.plant))
         LegendItem("Pick", Modifier.background(g.harvest))
+        if (ongoing) LegendItem("Ongoing", Modifier.background(g.accent))
     }
 }
 
@@ -271,4 +281,13 @@ private fun LegendItem(text: String, swatch: Modifier) {
         Box(Modifier.size(14.dp).clip(RoundedCornerShape(4.dp)).then(swatch))
         Text(text, fontSize = g.fsC, color = g.muted)
     }
+}
+
+/** Ongoing activities (picking strawberries, canning) as bars over the days they run in [month]. */
+fun ongoingBars(jobs: List<Occurrence>, month: YearMonth): List<Bar> {
+    val first = month.atDay(1)
+    val last = month.atEndOfMonth()
+    return jobs.filter { it.ongoing && it.end >= first && it.start <= last }
+        .distinctBy { it.title to it.start }
+        .map { Bar(it.title, 'O', maxOf(it.start, first), minOf(it.end, last)) }
 }

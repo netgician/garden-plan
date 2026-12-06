@@ -9,6 +9,7 @@ import java.io.File
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.MonthDay
+import java.time.YearMonth
 
 class PlanEngineTest {
     private val plan = Plan.parse(File("src/main/assets/plan.json").readText())
@@ -207,6 +208,41 @@ class PlanEngineTest {
         assertTrue(week.missed.all { it.end < today && it.end >= today.minusDays(14) })
         assertTrue(week.week.none { it.label == "Missed" })
         assertTrue(week.missed.none { it.key == "mar-start-peppers@2028" }) // window ended Mar 7, over 14 days ago
+    }
+
+    @Test fun ongoingTasksAreNotCheckableOrMissed() {
+        val straw = garden.occurrences(2028).first { it.key == "apr-strawberries@2028" }
+        assertTrue(straw.ongoing)
+        assertFalse(straw.checkable)
+        assertEquals(setOf("jan-harvest", "apr-strawberries", "jul-preserve", "dec-harvest-greens"),
+            plan.tasks.filter { it.ongoing }.map { it.id }.toSet())
+
+        // While its window is open it is listed under "Going on now", never as a job.
+        val apr10 = buildWeek(garden, UserState(), LocalDate.of(2028, 4, 10))
+        assertTrue(apr10.going.any { it.key == "apr-strawberries@2028" })
+        val jobs = apr10.today + apr10.missed + apr10.week.map { it.job }
+        assertTrue(jobs.none { it.ongoing })
+
+        // After its window ends it is gone, and never counted as missed.
+        val jun5 = buildWeek(garden, UserState(), LocalDate.of(2028, 6, 5))
+        assertTrue(jun5.going.none { it.key == "apr-strawberries@2028" })
+        assertTrue(jun5.missed.none { it.ongoing })
+        val aug1 = buildWeek(garden, UserState(), LocalDate.of(2028, 8, 1))
+        assertTrue(aug1.going.any { it.key == "jul-preserve@2028" })
+        assertTrue(buildWeek(garden, UserState(), LocalDate.of(2028, 9, 10)).missed.none { it.ongoing })
+
+        // Starting soon: shown in Coming up (no checkbox there), not in This week.
+        val mar20 = buildWeek(garden, UserState(), LocalDate.of(2028, 3, 20))
+        assertTrue(mar20.coming.any { it.job.key == "apr-strawberries@2028" })
+        assertTrue(mar20.week.none { it.job.ongoing })
+
+        // One reminder, when it starts; no "closing soon" nudge.
+        assertTrue(Reminders.dueToday(garden, UserState(), LocalDate.of(2028, 4, 1)).any { it.key == "apr-strawberries@2028" })
+        assertTrue(Reminders.dueToday(garden, UserState(), LocalDate.of(2028, 5, 28)).none { it.key == "apr-strawberries@2028" })
+
+        // In the calendar they are bars, not day dots.
+        val bars = ongoingBars(garden.occurrences(2028), YearMonth.of(2028, 4))
+        assertTrue(bars.any { it.type == 'O' && it.label == "Pick strawberries" && it.start == LocalDate.of(2028, 4, 1) && it.end == LocalDate.of(2028, 4, 30) })
     }
 
     @Test fun resetSessionsKeepTheirSteps() {

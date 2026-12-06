@@ -94,7 +94,8 @@ object Reminders {
             when {
                 snoozedTo != null -> snoozedTo == today
                 j.on == today -> true
-                j.series == null && ChronoUnit.DAYS.between(j.on, j.end) >= 7 && j.end == today.plusDays(3) -> true
+                // Ongoing activities (picking, canning) get one reminder, when they start.
+                !j.ongoing && j.series == null && ChronoUnit.DAYS.between(j.on, j.end) >= 7 && j.end == today.plusDays(3) -> true
                 else -> false
             }
         }
@@ -116,8 +117,8 @@ object Reminders {
                 .setContentIntent(openApp(context))
                 .setAutoCancel(true)
                 .setGroup(GROUP)
-            // "Ready to pick" notices are not jobs, so there is nothing to mark done.
-            if (!j.info) {
+            // "Ready to pick" notices and ongoing activities are not jobs, so there is nothing to mark done.
+            if (j.checkable) {
                 b.addAction(0, "Mark done", action(context, ACTION_DONE, j.key, id))
                 b.addAction(0, "Remind me tomorrow", action(context, ACTION_SNOOZE, j.key, id + 1))
             }
@@ -140,7 +141,7 @@ object Reminders {
         if (!canNotify(context) || !user.settings.weeklySummary) return
         val end = today.plusDays(7)
         val jobs = nextOfEachSeries(jobsAround(garden, today), user.checked, today)
-            .filter { !it.info && it.key !in user.checked && it.on > today && it.on <= end }
+            .filter { it.checkable && it.key !in user.checked && it.on > today && it.on <= end }
         if (jobs.isEmpty()) return
         val lines = jobs.map { "${it.on.format(WEEKDAY_NUM)}: ${it.title}" }
         val n = NotificationCompat.Builder(context, CH_WEEKLY)

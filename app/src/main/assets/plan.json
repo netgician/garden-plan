@@ -2894,7 +2894,8 @@
     "md": "01-01",
     "anchor": "fixed",
     "offsetDays": null
-   }
+   },
+   "ongoing": true
   },
   {
    "id": "feb-start-tomatoes",
@@ -3562,7 +3563,8 @@
     "anchor": "lastFrost",
     "offsetDays": 0,
     "relative": "on the last frost date"
-   }
+   },
+   "ongoing": true
   },
   {
    "id": "may-plant-peppers-basil",
@@ -4044,7 +4046,8 @@
     "md": "07-01",
     "anchor": "fixed",
     "offsetDays": null
-   }
+   },
+   "ongoing": true
   },
   {
    "id": "jul-turn-compost",
@@ -4880,7 +4883,8 @@
     "md": "12-01",
     "anchor": "fixed",
     "offsetDays": null
-   }
+   },
+   "ongoing": true
   },
   {
    "id": "dec-shift-rotation",
