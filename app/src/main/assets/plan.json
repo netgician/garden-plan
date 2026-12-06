@@ -3198,7 +3198,7 @@
    "id": "mar-sprout-slips",
    "month": 3,
    "title": "Sprout sweet potato slips",
-   "how": "Half-bury the 4 saved sweet potatoes in moist potting mix on the heat mat (75-80°F). Snap off sprouts at 6-8 in and root them in water. You need 28 by Jun 1.",
+   "how": "Half-bury the 4 saved roots in moist mix on the heat mat. Root the 6-8 in sprouts in water; 28 needed by Jun 1.",
    "window": {
     "start": {
      "md": "03-20",
@@ -3261,7 +3261,7 @@
    "id": "mar-net-brassicas",
    "month": 3,
    "title": "Net the spring cabbage and broccoli",
-   "how": "The same day you set them out: push hoops into the west bed of this year's sweet-potato row every 3-4 ft, pull insect netting over them and weigh the edges down. Keep it on until harvest.",
+   "how": "Same day: hoops every 3-4 ft, insect netting over, edges weighed down. Leave it on until harvest.",
    "window": {
     "start": {
      "md": "03-01",
@@ -4111,7 +4111,7 @@
    "id": "aug-plant-collards-cabbage",
    "month": 8,
    "title": "Set out collards and cabbage",
-   "how": "As summer crops finish: in the tomato-row west bed, pull the tomatoes, basil and marigolds and set 16 cabbage along the north edge (from Aug 20); the peppers stay until frost. East bed: pull the cucumbers and squash, plant 11 collards. Spares go in the east bed.",
+   "how": "West bed: pull the tomatoes, basil and marigolds and set 16 cabbage along the north edge (from Aug 20); peppers stay until frost. East bed: pull the cucumbers and squash; plant 11 collards and any spares.",
    "window": {
     "start": {
      "md": "08-15",
@@ -4218,7 +4218,7 @@
    "id": "aug-order",
    "month": 8,
    "title": "Order onions, and strawberry plugs if needed",
-   "how": "Order 100 onion sets or plants (no seed garlic: you saved your own). Order 32 strawberry plugs only if you didn't root runners or your plants had leaf spots.",
+   "how": "100 onion sets or plants, plus 32 strawberry plugs only if you didn't root your own runners.",
    "window": {
     "start": {
      "md": "08-01",
@@ -4248,7 +4248,7 @@
    "id": "aug-net-fall-brassicas",
    "month": 8,
    "title": "Net the fall cabbage family",
-   "how": "The day each bed is planted, set hoops every 3-4 ft, cover with insect netting and weigh the edges down: both tomato-row beds and the sweet-potato-row east bed. Keep it on all fall.",
+   "how": "Net both tomato-row beds and the sweet-potato-row east bed as each is planted; keep it on all fall.",
    "window": {
     "start": {
      "md": "08-15",
@@ -4318,7 +4318,7 @@
    "id": "aug-save-tomato-seed",
    "month": 8,
    "title": "Save tomato seed",
-   "how": "Heirloom tomatoes only: ferment the seeds of 2 ripe fruits from your best plant in a jar of water for 3 days, rinse, dry on a plate and jar them.",
+   "how": "Heirloom only: ferment seeds from 2 ripe fruits of your best plant in water 3 days; rinse, dry, jar.",
    "window": {
     "start": {
      "md": "08-01",
@@ -4347,7 +4347,7 @@
    "id": "aug-save-bean-seed",
    "month": 8,
    "title": "Save bean and pea seed",
-   "how": "Leave a few of the best bean and pea plants unpicked. Shell the dry brown pods, dry the seeds a week, freeze 3 days (kills weevils) and jar them.",
+   "how": "Let pods on a few of the best plants dry brown; shell, dry a week, freeze 3 days (weevils), jar.",
    "window": {
     "start": {
      "md": "08-20",
@@ -5663,7 +5663,7 @@
    "year": 2027,
    "task": "aug-plant-collards-cabbage",
    "action": "replaceHow",
-   "how": "First fall: the beds are new, so there is nothing to pull. Plant 11 collards in the south-row east bed and 11 in the middle-row east bed. Set 16 cabbage in the south-row west bed (from Aug 20)."
+   "how": "First fall: 11 collards each in the south-row and middle-row east beds; 16 cabbage in the south-row west bed."
   },
   {
    "year": 2027,
@@ -5842,7 +5842,7 @@
    "year": 2027,
    "task": "aug-net-fall-brassicas",
    "action": "replaceHow",
-   "how": "Net both south-row beds, the middle-row east bed and the north-row west bed, each the day it's planted."
+   "how": "Net both south-row beds, the middle-row east bed and the north-row west bed as each is planted."
   },
   {
    "year": 2027,
@@ -6383,7 +6383,7 @@
    "id": "cp-jun-2",
    "month": 6,
    "title": "Keep raised bed 2 shut",
-   "how": "The strawberry plants come out after harvest. The bed sits empty until late September, so keep its lid closed.",
+   "how": "After harvest the strawberry plants come out, except any you keep for runners. Keep the lid closed until the new plants go in late September.",
    "window": {
     "start": {
      "md": "06-01",
