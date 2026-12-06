@@ -4,11 +4,13 @@ plugins {
     id("io.github.takahirom.roborazzi")
 }
 
-// Version comes from the git tag on release builds (v1.2.3 -> 1.2.3 / 10203).
+// Version comes from APP_VERSION (set by the release job from version.txt), or from
+// the git tag on tag builds (v1.2.3 -> 1.2.3 / 10203). Everything else is "dev".
 val tagName: String? = System.getenv("GITHUB_REF_TYPE")
     ?.takeIf { it == "tag" }
     ?.let { System.getenv("GITHUB_REF_NAME") }
-val appVersionName: String = tagName?.removePrefix("v") ?: "dev"
+val appVersionName: String = System.getenv("APP_VERSION")?.takeIf { it.isNotBlank() }
+    ?: tagName?.removePrefix("v") ?: "dev"
 val appVersionCode: Int = appVersionName.split(".").mapNotNull { it.toIntOrNull() }
     .let { if (it.size == 3) it[0] * 10000 + it[1] * 100 + it[2] else 1 }
 
