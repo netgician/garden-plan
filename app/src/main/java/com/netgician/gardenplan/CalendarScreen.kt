@@ -61,7 +61,7 @@ fun CalendarScreen(
     val jobs = remember(month, garden) {
         (month.year - 1..month.year + 1).flatMap { garden.occurrences(it) }.distinctBy { it.key }
     }
-    val byDay = jobs.groupBy { it.start }
+    val byDay = jobs.groupBy { it.on }
     val bars = remember(month, garden) { garden.monthBars(month) }
     val monthName = month.month.getDisplayName(TextStyle.FULL, Locale.US)
 
@@ -94,12 +94,12 @@ fun CalendarScreen(
         picked?.let { day ->
             item { SectionLabel("On ${day.format(SHORT_DAY)}") }
             val list = byDay[day].orEmpty()
-            if (list.isEmpty()) item { Text("Nothing starts this day.", fontSize = g.fsS, color = g.muted) }
+            if (list.isEmpty()) item { Text("Nothing due this day.", fontSize = g.fsS, color = g.muted) }
             else item {
                 JobGroup {
                     list.forEachIndexed { i, j ->
                         if (i > 0) Divider()
-                        JobRow(j, j.key in user.checked, { onToggle(j.key) }, dayLabel = if (j.end > j.start) "By ${j.end.short()}" else null, inset = true)
+                        JobRow(j, j.key in user.checked, { onToggle(j.key) }, dayLabel = if (j.end > j.on) "By ${j.end.short()}" else null, inset = true)
                     }
                 }
             }
@@ -139,11 +139,11 @@ private fun YearStrip(garden: Garden, month: YearMonth) {
             for (d in listOf(lf, ff)) {
                 Box(
                     Modifier.offset(x = w * ((d.dayOfYear - 1) / days) - 1.5.dp, y = (-3).dp)
-                        .width(3.dp).height(36.dp).clip(RoundedCornerShape(2.dp)).background(g.ink),
+                        .width(3.dp).height(34.dp).clip(RoundedCornerShape(2.dp)).background(g.ink),
                 )
             }
         }
-        BoxWithConstraints(Modifier.fillMaxWidth().height(20.dp).padding(top = 4.dp)) {
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {
             val w = maxWidth
             Text("Last frost ${lf.short()}", fontSize = g.fsC, color = g.muted, maxLines = 1,
                 modifier = Modifier.offset(x = w * ((lf.dayOfYear - 1) / days)))

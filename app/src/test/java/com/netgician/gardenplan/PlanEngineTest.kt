@@ -134,6 +134,9 @@ class PlanEngineTest {
         assertTrue(todayKeys.toString(), "feb-sow-rb1@2028" in todayKeys)
         assertTrue(week.ready.containsAll(listOf("Collards", "Kale")))
         assertTrue(week.week.any { it.job.key == "feb-plant-blueberries@2028" && it.label == "By Feb 28" })
+        // Tomatoes are reminded on Feb 18 (notifyOn), not the window start.
+        assertTrue(week.week.map { it.job.key to it.label }.toString(),
+            week.week.any { it.job.key == "feb-start-tomatoes@2028" && it.label == "Fri 18" })
         assertEquals("Last frost about Apr 1: 46 days away", banner(garden, LocalDate.of(2028, 2, 15)))
     }
 
@@ -144,6 +147,43 @@ class PlanEngineTest {
         assertTrue(labels.toString(), labels.any { it.startsWith("P:Blueberries") })
         assertTrue(labels.toString(), "H:Collards, kale" in labels)
         assertTrue(labels.toString(), "S:Cabbage, broccoli" in labels)
+    }
+
+    @Test fun repeatingJobsFallOnTheirWeekdays() {
+        val json = """
+            {"tasks":[{"id":"bug-check","title":"Bug check","how":"Look under leaves.","category":"upkeep","fromYear":2028,
+              "window":{"start":{"md":"04-01","anchor":"lastFrost"},"end":{"md":"10-31","anchor":"fixed"}},
+              "repeat":{"daysOfWeek":["WED","SAT"]}}]}
+        """.trimIndent()
+        val g = Garden(Plan.parse(json), Settings().frost)
+        val bugs = g.occurrences(2028).filter { it.series == "bug-check" }
+        assertEquals(61, bugs.size)
+        assertEquals(LocalDate.of(2028, 4, 1), bugs.first().on) // a Saturday
+        assertEquals(LocalDate.of(2028, 4, 5), bugs.first { it.on.dayOfWeek == DayOfWeek.WEDNESDAY }.on)
+        assertTrue(bugs.all { it.on.dayOfWeek == DayOfWeek.WEDNESDAY || it.on.dayOfWeek == DayOfWeek.SATURDAY })
+        assertEquals(bugs.size, bugs.map { it.key }.toSet().size)
+        assertTrue(bugs.all { it.category == Category.UPKEEP })
+        // Only the next open day shows on This week.
+        val monday = LocalDate.of(2028, 4, 3)
+        val week = buildWeek(g, UserState(), monday)
+        val listed = week.today.map { it.key } + week.week.map { it.job.key } + week.coming.map { it.job.key }
+        assertEquals(listOf("bug-check@2028-04-05"), listed.filter { it.startsWith("bug-check") })
+        assertEquals("Wed 5", week.week.first { it.job.key == "bug-check@2028-04-05" }.label)
+        // Checking it off moves the list on to Saturday.
+        val after = buildWeek(g, UserState(checked = setOf("bug-check@2028-04-05")), monday)
+        assertTrue(after.week.any { it.job.key == "bug-check@2028-04-08" })
+        // A later frost date moves the start of the window.
+        val late = Garden(Plan.parse(json), Frost(MonthDay.of(4, 11), MonthDay.of(11, 5)))
+        assertEquals(LocalDate.of(2028, 4, 12), late.occurrences(2028).first().on)
+    }
+
+    @Test fun realRepeatingJobsStayInsideTheirWindows() {
+        for (t in plan.tasks.filter { it.repeatDays.isNotEmpty() }) {
+            val (s, e) = garden.range(t.start, t.end, 2028)
+            val occ = garden.occurrences(2028).filter { it.series == t.id }
+            assertTrue(t.id, occ.isNotEmpty())
+            assertTrue(t.id, occ.all { it.on in s..e && it.on.dayOfWeek in t.repeatDays })
+        }
     }
 
     @Test fun versionParsing() {

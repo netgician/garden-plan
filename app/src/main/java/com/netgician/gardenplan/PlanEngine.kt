@@ -33,7 +33,10 @@ enum class Season(val key: String, val label: String) {
     SPRING("spring", "Spring"), SUMMER("summer", "Summer"), FALL("fall", "Fall")
 }
 
-/** One job on one date range in one year. [key] identifies it for checkmarks. */
+/**
+ * One job in one year. [key] identifies it for checkmarks. [on] is the day it is due and
+ * reminded (inside start..end). Repeating jobs give one occurrence per day, sharing [series].
+ */
 data class Occurrence(
     val key: String,
     val title: String,
@@ -43,6 +46,8 @@ data class Occurrence(
     val category: Category,
     val chips: List<String>,
     val year: Int,
+    val on: LocalDate = start,
+    val series: String? = null,
 )
 
 data class BedItem(val planting: Planting, val crop: Crop, val plantYear: Int, val carried: Boolean)
@@ -263,6 +268,7 @@ class Garden(val plan: Plan, val frost: Frost) {
         val trellis = bedId in trellisBeds(year)
         val title = bedTitle(bedId)
         val label = items.filterNot { it.crop.isFlower }.map { shortName(it.crop) }.distinct().take(2).joinToString(" · ")
+            .replace("Pole beans · Bush beans", "Pole + bush beans")
             .ifEmpty {
                 when {
                     year < (plan.firstFall?.year ?: plan.firstPlanYear) -> "Reset"
@@ -325,24 +331,41 @@ class Garden(val plan: Plan, val frost: Frost) {
             var how = t.how
             var crops = t.crops
             var seeds = t.seedStarts
+            var taskWhere = t.where
             for (o in ovs) when (o.action) {
                 "seedCounts" -> { seeds = o.seedStarts ?: seeds; o.how?.let { how = it } }
                 "howAppend" -> o.how?.let { how = "$how $it" }
-                "replaceHow" -> { o.title?.let { title = it }; o.how?.let { how = it }; o.crops?.let { crops = it } }
+                "replaceHow" -> {
+                    o.title?.let { title = it }; o.how?.let { how = it }; o.crops?.let { crops = it }; o.where?.let { taskWhere = it }
+                }
                 "howReplace" -> o.how?.let { how = it }
             }
             val (s, e) = range(t.start, t.end, year)
             // The reset schedule covers everything up to the bed setup in 2027.
             if (ff != null && year == ff.year && plan.reset.isNotEmpty() && s < ff.takeover) continue
-            val where = whereChip(t.where, year)
+            val where = whereChip(taskWhere, year)
+            val chips = crops.mapNotNull { plan.crop(it)?.let(::shortName) }.take(4) + listOfNotNull(where)
+            val category = categoryOf(t, seeds)
+            if (t.repeatDays.isNotEmpty()) {
+                var d = s
+                while (d <= e) {
+                    if (d.dayOfWeek in t.repeatDays) {
+                        out += Occurrence("${t.id}@$d", localize(title, year), localize(how, year), d, d, category, chips, year, d, t.id)
+                    }
+                    d = d.plusDays(1)
+                }
+                continue
+            }
+            val on = t.notifyOn?.let { date(it, year) }?.coerceIn(s, e) ?: s
             out += Occurrence(
                 key = "${t.id}@$year",
                 title = localize(title, year),
                 how = localize(how, year),
                 start = s, end = e,
-                category = categoryOf(t, seeds),
-                chips = crops.mapNotNull { plan.crop(it)?.let(::shortName) }.take(4) + listOfNotNull(where),
+                category = category,
+                chips = chips,
                 year = year,
+                on = on,
             )
         }
         val upkeepFrom = ff?.year ?: plan.firstPlanYear
@@ -350,16 +373,18 @@ class Garden(val plan: Plan, val frost: Frost) {
             if (year < (u.fromYear ?: upkeepFrom)) continue
             val (s, e) = range(u.start, u.end, year)
             if (ff != null && year == ff.year && s < ff.takeover) continue
+            val on = u.notifyOn?.let { date(it, year) }?.coerceIn(s, e) ?: s
             out += Occurrence("cp:${u.id}@$year", localize(u.title, year), localize(u.how, year), s, e,
-                Category.from(u.category) ?: Category.UPKEEP, listOf("Cat-proofing"), year)
+                Category.from(u.category) ?: Category.UPKEEP, listOf("Cat-proofing"), year, on)
         }
         for (f in plan.reset) {
             if (f.start.year != year) continue
             out += Occurrence("reset:${f.id}", f.title, f.how, f.start, f.end,
                 Category.from(f.category) ?: Category.UPKEEP, listOf("Garden reset"), year)
         }
-        out += pickOccurrences(year, out)
-        return out.sortedWith(compareBy<Occurrence>({ it.start }, { it.category.ordinal }, { it.title }))
+        // plan.json may carry its own "Ready to pick" jobs; otherwise work them out from the harvest windows.
+        if (plan.tasks.none { it.id.startsWith("pick-") }) out += pickOccurrences(year, out)
+        return out.sortedWith(compareBy<Occurrence>({ it.on }, { it.category.ordinal }, { it.title }))
     }
 
     /** "Start picking ..." jobs when a harvest window opens, unless a harvest job already covers it. */

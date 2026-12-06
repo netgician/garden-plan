@@ -93,8 +93,8 @@ object Reminders {
             val snoozedTo = user.snoozed[j.key]
             when {
                 snoozedTo != null -> snoozedTo == today
-                j.start == today -> true
-                ChronoUnit.DAYS.between(j.start, j.end) >= 7 && j.end == today.plusDays(3) -> true
+                j.on == today -> true
+                j.series == null && ChronoUnit.DAYS.between(j.on, j.end) >= 7 && j.end == today.plusDays(3) -> true
                 else -> false
             }
         }
@@ -105,7 +105,7 @@ object Reminders {
         val nm = NotificationManagerCompat.from(context)
         for (j in due) {
             val id = j.key.hashCode()
-            val closing = j.start != today && user.snoozed[j.key] != today
+            val closing = j.on != today && user.snoozed[j.key] != today
             val title = if (closing) "${j.title} (by ${j.end.short()})" else j.title
             val n = NotificationCompat.Builder(context, CH_JOBS)
                 .setSmallIcon(R.drawable.ic_notify)
@@ -135,9 +135,10 @@ object Reminders {
     fun postWeekly(context: Context, garden: Garden, user: UserState, today: LocalDate) {
         if (!canNotify(context) || !user.settings.weeklySummary) return
         val end = today.plusDays(7)
-        val jobs = jobsAround(garden, today).filter { it.key !in user.checked && it.start > today && it.start <= end }
+        val jobs = nextOfEachSeries(jobsAround(garden, today), user.checked, today)
+            .filter { it.key !in user.checked && it.on > today && it.on <= end }
         if (jobs.isEmpty()) return
-        val lines = jobs.map { "${it.start.format(WEEKDAY_NUM)}: ${it.title}" }
+        val lines = jobs.map { "${it.on.format(WEEKDAY_NUM)}: ${it.title}" }
         val n = NotificationCompat.Builder(context, CH_WEEKLY)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle("This week: ${jobs.size} ${if (jobs.size == 1) "job" else "jobs"}")

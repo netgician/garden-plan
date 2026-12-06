@@ -38,25 +38,34 @@ data class WeekData(
 fun jobsAround(garden: Garden, today: LocalDate): List<Occurrence> =
     (today.year - 1..today.year + 1).flatMap { garden.occurrences(it) }.distinctBy { it.key }
 
+/** For a repeating job (like the twice-weekly bug check), only its next open day is listed. */
+fun nextOfEachSeries(jobs: List<Occurrence>, done: Set<String>, today: LocalDate): List<Occurrence> {
+    val (series, single) = jobs.partition { it.series != null }
+    val next = series.groupBy { it.series }.values.mapNotNull { list ->
+        list.filter { it.on == today || (it.on > today && it.key !in done) }.minByOrNull { it.on }
+    }
+    return (single + next).sortedWith(compareBy({ it.on }, { it.category.ordinal }, { it.title }))
+}
+
 fun buildWeek(garden: Garden, user: UserState, today: LocalDate): WeekData {
-    val jobs = jobsAround(garden, today)
     val done = user.checked
+    val jobs = nextOfEachSeries(jobsAround(garden, today), done, today)
     val snoozedToday = user.snoozed.filterValues { it == today }.keys
-    val todayJobs = jobs.filter { it.start == today || (it.key in snoozedToday && it.key !in done) }
+    val todayJobs = jobs.filter { it.on == today || (it.key in snoozedToday && it.key !in done) }
     val todayKeys = todayJobs.map { it.key }.toSet()
     val weekEnd = today.plusDays(6)
     val week = ArrayList<DatedJob>()
     // Missed in the last two weeks, still open.
     jobs.filter { it.key !in done && it.key !in todayKeys && it.end < today && it.end >= today.minusDays(14) }
         .forEach { week += DatedJob(it, "Missed") }
-    // Started earlier, still open.
-    jobs.filter { it.key !in done && it.key !in todayKeys && it.start < today && it.end >= today }
+    // Due earlier, still open, window not over yet.
+    jobs.filter { it.key !in done && it.key !in todayKeys && it.on < today && it.end >= today }
         .sortedBy { it.end }
         .forEach { week += DatedJob(it, "By ${it.end.short()}") }
-    jobs.filter { it.start > today && it.start <= weekEnd }
-        .forEach { week += DatedJob(it, it.start.format(WEEKDAY_NUM)) }
-    val coming = jobs.filter { it.start > weekEnd && it.start <= today.plusDays(21) }
-        .map { DatedJob(it, it.start.format(SHORT_DAY)) }
+    jobs.filter { it.on > today && it.on <= weekEnd }
+        .forEach { week += DatedJob(it, it.on.format(WEEKDAY_NUM)) }
+    val coming = jobs.filter { it.on > weekEnd && it.on <= today.plusDays(21) }
+        .map { DatedJob(it, it.on.format(SHORT_DAY)) }
     return WeekData(banner(garden, today), todayJobs, week, coming, garden.readyToPick(today))
 }
 

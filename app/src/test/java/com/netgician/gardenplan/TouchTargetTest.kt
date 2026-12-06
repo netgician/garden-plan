@@ -2,15 +2,22 @@ package com.netgician.gardenplan
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -46,6 +53,12 @@ class TouchTargetTest {
     private val day = LocalDate.of(2028, 2, 15)
 
     private fun check(tab: Tab?, content: @Composable () -> Unit) {
+        val (checked, problems) = collect(tab, content)
+        assertTrue("No tappable elements found", checked > 0)
+        assertTrue("Touch target problems:\n" + problems.joinToString("\n"), problems.isEmpty())
+    }
+
+    private fun collect(tab: Tab?, content: @Composable () -> Unit): Pair<Int, Set<String>> {
         rule.setContent {
             GardenTheme(dark = false) {
                 Column(Modifier.fillMaxSize().background(LocalGarden.current.bg)) {
@@ -66,8 +79,7 @@ class TouchTargetTest {
             scroll[0].performTouchInput { swipeUp() }
             rule.waitForIdle()
         }
-        assertTrue("No tappable elements found", checked > 0)
-        assertTrue("Touch target problems:\n" + problems.joinToString("\n"), problems.isEmpty())
+        return checked to problems
     }
 
     private fun label(n: SemanticsNode): String {
@@ -126,6 +138,18 @@ class TouchTargetTest {
             if (gap < 7.5f) out += "Less than 8 dp apart (%.1f dp): %s  <>  %s".format(gap, label(nodes[i]), label(nodes[j]))
         }
         return out
+    }
+
+    /** The checker itself must catch a too-small, too-close pair of buttons. */
+    @Test fun checkerCatchesBadTargets() {
+        val (_, problems) = collect(null) {
+            Row(Modifier.padding(40.dp)) {
+                Box(Modifier.size(30.dp).clickable(onClickLabel = "a") {}.semantics { contentDescription = "Small A" })
+                Box(Modifier.padding(start = 2.dp).size(48.dp).clickable {}.semantics { contentDescription = "Close B" })
+            }
+        }
+        assertTrue(problems.toString(), problems.any { it.startsWith("Smaller than 48 dp") && it.contains("Small A") })
+        assertTrue(problems.toString(), problems.any { it.startsWith("Less than 8 dp apart") && it.contains("Close B") })
     }
 
     @Test fun week() = check(Tab.WEEK) { WeekScreen(garden, UserState(), day, {}, {}) }

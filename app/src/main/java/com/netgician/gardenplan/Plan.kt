@@ -10,6 +10,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.MonthDay
 
@@ -92,6 +93,10 @@ data class PlanTask(
     val onlyYear: Int?,
     val intervalYears: Int?,
     val note: String?,
+    /** The day the reminder fires (defaults to the window start). */
+    val notifyOn: Endpoint?,
+    /** Weekdays a repeating task falls on inside its window (e.g. a twice-weekly bug check). */
+    val repeatDays: Set<DayOfWeek>,
 )
 
 data class YearOverride(
@@ -105,6 +110,7 @@ data class YearOverride(
     val seedStarts: List<SeedStart>?,
     val west: List<Planting>?,
     val east: List<Planting>?,
+    val where: TaskWhere?,
 )
 
 /** A task with fixed calendar dates (the 2026–27 reset, or anything else one-off). */
@@ -126,6 +132,7 @@ data class UpkeepTask(
     val end: Endpoint,
     val category: String?,
     val fromYear: Int?,
+    val notifyOn: Endpoint?,
 )
 
 data class Bed(
@@ -282,16 +289,24 @@ class Plan(
                 end = end,
                 crops = o.arr("crops").mapNotNull { it.prim() },
                 seedStarts = seedStarts(o["seedStarts"]),
-                where = o.obj("where")?.let {
-                    TaskWhere(it.str("group"), it.str("season"), it.str("bed"), it.str("fallAfter"), it.bool("trellis") ?: false)
-                },
+                where = o.obj("where")?.let(::parseWhere),
                 kind = o.str("kind"),
                 category = o.str("category"),
                 fromYear = o.int("fromYear") ?: 2028,
                 onlyYear = o.int("onlyYear"),
                 intervalYears = o.int("intervalYears") ?: if (o.bool("every2to3Years") == true) 2 else null,
                 note = o.str("note"),
+                notifyOn = endpoint(o["notifyOn"]),
+                repeatDays = o.obj("repeat")?.arr("daysOfWeek")?.mapNotNull { it.prim()?.let(::dayOfWeek) }?.toSet() ?: emptySet(),
             )
+        }
+
+        private fun parseWhere(o: JsonObject) =
+            TaskWhere(o.str("group"), o.str("season"), o.str("bed"), o.str("fallAfter"), o.bool("trellis") ?: false)
+
+        private fun dayOfWeek(s: String): DayOfWeek? {
+            val k = s.trim().uppercase().take(2)
+            return DayOfWeek.entries.firstOrNull { it.name.startsWith(k) && k.length == 2 }
         }
 
         private fun seedStarts(e: JsonElement?): List<SeedStart> =
@@ -310,6 +325,7 @@ class Plan(
             seedStarts = (o["seedStarts"] as? JsonArray)?.let { seedStarts(it) },
             west = (o["W"] as? JsonArray)?.let { plantings(it) },
             east = (o["E"] as? JsonArray)?.let { plantings(it) },
+            where = o.obj("where")?.let(::parseWhere),
         )
 
         private fun parseBed(o: JsonObject): Bed {
@@ -356,6 +372,7 @@ class Plan(
                 end = end,
                 category = o.str("category") ?: "upkeep",
                 fromYear = o.int("fromYear"),
+                notifyOn = endpoint(o["notifyOn"]),
             )
         }
 
@@ -363,8 +380,9 @@ class Plan(
         private fun parseFixed(o: JsonObject, index: Int): List<FixedTask> {
             val id = o.str("id") ?: "reset-$index"
             val title = o.str("title") ?: return emptyList()
-            val how = o.str("how") ?: o.str("detail")
-                ?: o.arr("steps").mapNotNull { it.prim() }.joinToString("\n").ifBlank { null } ?: ""
+            val steps = o.arr("steps").mapNotNull { s -> s.prim() ?: (s as? JsonObject)?.str("text") }
+            val notes = o.arr("notes").mapNotNull { s -> s.prim() ?: (s as? JsonObject)?.str("text") }
+            val how = o.str("how") ?: o.str("detail") ?: (steps + notes).joinToString("\n").trim()
             val category = o.str("category")
             val dates = o.arr("dates").mapNotNull { it.prim()?.let(::isoDate) }
             if (dates.isNotEmpty()) {
@@ -380,7 +398,7 @@ class Plan(
         private fun endpoint(e: JsonElement?): Endpoint? = when (e) {
             null, is JsonNull -> null
             is JsonPrimitive -> e.prim()?.let { Endpoint(md(it), Anchor.FIXED, null, null) }
-            is JsonObject -> e.str("md")?.let {
+            is JsonObject -> (e.str("md") ?: e.str("date")?.takeLast(5))?.let {
                 Endpoint(
                     md = md(it),
                     anchor = when (e.str("anchor")) {
