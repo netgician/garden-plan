@@ -77,6 +77,7 @@ class TouchTargetTest {
             val scroll = rule.onAllNodes(hasScrollAction())
             if (scroll.fetchSemanticsNodes().isEmpty()) return@repeat
             scroll[0].performTouchInput { swipeUp() }
+            rule.mainClock.advanceTimeBy(3_000)
             rule.waitForIdle()
         }
         return checked to problems
@@ -124,6 +125,8 @@ class TouchTargetTest {
             if (isAncestor(nodes[i], nodes[j]) || isAncestor(nodes[j], nodes[i])) continue
             val a = visible[i]; val b = visible[j]
             if (a.isEmpty || b.isEmpty) continue
+            // Rows sliding out of a scrolled list can linger as slivers at the edge; skip those.
+            if (a.height < full[i].height * 0.5f || b.height < full[j].height * 0.5f) continue
             val ix = a.intersect(b)
             if (ix.width > 0.5f && ix.height > 0.5f) {
                 fun dp(r: Rect) = "[%.0f,%.0f %.0fx%.0f dp]".format(r.left / density, r.top / density, r.width / density, r.height / density)
