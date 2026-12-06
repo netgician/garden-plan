@@ -17,7 +17,12 @@ val releaseKeystore = rootProject.file("release.jks")
 
 android {
     namespace = "com.netgician.gardenplan"
-    compileSdk = 36
+    // Current AndroidX libraries need the Android 17 (API 37.1) SDK to compile against.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.netgician.gardenplan"
