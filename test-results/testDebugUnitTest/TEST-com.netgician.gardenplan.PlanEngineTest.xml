@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.netgician.gardenplan.PlanEngineTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-07T00:17:37.319Z" hostname="runnervm5g69j" time="0.798">
+  <properties/>
+  <testcase name="calendarBarsForFebruary2028" classname="com.netgician.gardenplan.PlanEngineTest" time="0.169"/>
+  <testcase name="firstFall2027" classname="com.netgician.gardenplan.PlanEngineTest" time="0.033"/>
+  <testcase name="defaultDatesMatchThePlan" classname="com.netgician.gardenplan.PlanEngineTest" time="0.023"/>
+  <testcase name="rawRuleFall2028" classname="com.netgician.gardenplan.PlanEngineTest" time="0.017"/>
+  <testcase name="jobsUseThisYearsRowNames" classname="com.netgician.gardenplan.PlanEngineTest" time="0.129"/>
+  <testcase name="leapYearKeepsCalendarDates" classname="com.netgician.gardenplan.PlanEngineTest" time="0.02"/>
+  <testcase name="bugCheckInThePlan" classname="com.netgician.gardenplan.PlanEngineTest" time="0.032"/>
+  <testcase name="versionParsing" classname="com.netgician.gardenplan.PlanEngineTest" time="0.011"/>
+  <testcase name="resetScheduleIsDatedAndEndsAtBedSetup" classname="com.netgician.gardenplan.PlanEngineTest" time="0.012"/>
+  <testcase name="kaleSeedCountIn2027And2028" classname="com.netgician.gardenplan.PlanEngineTest" time="0.021"/>
+  <testcase name="resetSessionsKeepTheirSteps" classname="com.netgician.gardenplan.PlanEngineTest" time="0.015"/>
+  <testcase name="pickNoticesAreNotJobsAndMissedJobsFold" classname="com.netgician.gardenplan.PlanEngineTest" time="0.068"/>
+  <testcase name="rotationFollowsTheTable" classname="com.netgician.gardenplan.PlanEngineTest" time="0.012"/>
+  <testcase name="customFrostDatesShiftTheirAnchors" classname="com.netgician.gardenplan.PlanEngineTest" time="0.01"/>
+  <testcase name="repeatingJobsFallOnTheirWeekdays" classname="com.netgician.gardenplan.PlanEngineTest" time="0.015"/>
+  <testcase name="chardStaysInRaisedBed1" classname="com.netgician.gardenplan.PlanEngineTest" time="0.018"/>
+  <testcase name="rawRuleSpring2028" classname="com.netgician.gardenplan.PlanEngineTest" time="0.015"/>
+  <testcase name="realRepeatingJobsStayInsideTheirWindows" classname="com.netgician.gardenplan.PlanEngineTest" time="0.022"/>
+  <testcase name="noRawCropInTheGroundBeforeTheRuleEnds" classname="com.netgician.gardenplan.PlanEngineTest" time="0.019"/>
+  <testcase name="weekOfFeb15_2028" classname="com.netgician.gardenplan.PlanEngineTest" time="0.028"/>
+  <testcase name="ongoingTasksAreNotCheckableOrMissed" classname="com.netgician.gardenplan.PlanEngineTest" time="0.099"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

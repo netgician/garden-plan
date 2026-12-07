@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.netgician.gardenplan.ScreenshotTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-07T00:17:38.300Z" hostname="runnervm5g69j" time="17.284">
+  <properties/>
+  <testcase name="aprilWeek10" classname="com.netgician.gardenplan.ScreenshotTest" time="7.685"/>
+  <testcase name="aprilWeek" classname="com.netgician.gardenplan.ScreenshotTest" time="0.605"/>
+  <testcase name="bedsSpring" classname="com.netgician.gardenplan.ScreenshotTest" time="0.545"/>
+  <testcase name="bedsSummer" classname="com.netgician.gardenplan.ScreenshotTest" time="0.547"/>
+  <testcase name="calendar" classname="com.netgician.gardenplan.ScreenshotTest" time="0.758"/>
+  <testcase name="week" classname="com.netgician.gardenplan.ScreenshotTest" time="0.517"/>
+  <testcase name="crops" classname="com.netgician.gardenplan.ScreenshotTest" time="0.468"/>
+  <testcase name="notification" classname="com.netgician.gardenplan.ScreenshotTest" time="0.358"/>
+  <testcase name="resetWeekJan" classname="com.netgician.gardenplan.ScreenshotTest" time="0.432"/>
+  <testcase name="cropDetail" classname="com.netgician.gardenplan.ScreenshotTest" time="0.434"/>
+  <testcase name="bedsFall" classname="com.netgician.gardenplan.ScreenshotTest" time="0.432"/>
+  <testcase name="settings" classname="com.netgician.gardenplan.ScreenshotTest" time="0.458"/>
+  <testcase name="calendarApril" classname="com.netgician.gardenplan.ScreenshotTest" time="0.639"/>
+  <testcase name="resetWeek" classname="com.netgician.gardenplan.ScreenshotTest" time="0.401"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
