@@ -61,6 +61,10 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             val user = store.current()
             Reminders.schedule(this@MainActivity, user.settings)
+            // After an update is installed, the saved "update available" notice is stale: clear it.
+            if (user.update != null && Updater.stillNewer(user.update, BuildConfig.VERSION_CODE) == null) {
+                store.saveUpdateCheck(user.lastUpdateCheck, null)
+            }
             // Quiet background update check, at most once a day.
             if (System.currentTimeMillis() - user.lastUpdateCheck > 24 * 3600 * 1000L) {
                 runCatching { Updater.check(BuildConfig.VERSION_CODE) }.onSuccess { found ->
@@ -106,7 +110,7 @@ fun GardenApp(store: Store, openSettingsRequest: Boolean, onSettingsOpened: () -
     var update by remember { mutableStateOf(UpdateUi(BuildConfig.VERSION_NAME, checkedText(u.lastUpdateCheck))) }
     LaunchedEffect(openSettingsRequest) { if (openSettingsRequest) { showSettings = true; onSettingsOpened() } }
     LaunchedEffect(u.update, u.lastUpdateCheck) {
-        update = update.copy(available = u.update, status = if (update.busy) update.status else checkedText(u.lastUpdateCheck))
+        update = update.copy(available = Updater.stillNewer(u.update, BuildConfig.VERSION_CODE), status = if (update.busy) update.status else checkedText(u.lastUpdateCheck))
     }
 
     // First launch: one line of explanation, then the system permission prompt.

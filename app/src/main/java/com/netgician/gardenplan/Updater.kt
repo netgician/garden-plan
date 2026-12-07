@@ -49,6 +49,10 @@ object Updater {
         return UpdateInfo(tag, code, url)
     }
 
+    /** A saved "update available" notice only counts while it is newer than the installed build. */
+    fun stillNewer(saved: UpdateInfo?, installedCode: Int): UpdateInfo? =
+        saved?.takeIf { it.versionCode > installedCode }
+
     /** Returns the newest release if it is newer than this build, null if up to date. Throws on network errors. */
     suspend fun check(installedCode: Int): UpdateInfo? = withContext(Dispatchers.IO) {
         val conn = (URL(LATEST).openConnection() as HttpURLConnection).apply {

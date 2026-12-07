@@ -258,6 +258,12 @@ class PlanEngineTest {
         assertEquals(10000, Updater.versionCode("1.0.0"))
         assertNull(Updater.versionCode("v1.2"))
         assertNull(Updater.versionCode("v1.2.x"))
+        // A saved notice for the version now installed (or older) no longer counts.
+        val saved = UpdateInfo("v1.0.1", 10001, "https://example.invalid/garden-plan.apk")
+        assertNull(Updater.stillNewer(saved, 10001))
+        assertNull(Updater.stillNewer(saved, 10002))
+        assertEquals(saved, Updater.stillNewer(saved, 10000))
+        assertNull(Updater.stillNewer(null, 10000))
         val json = """{"tag_name":"v1.0.4","assets":[{"name":"garden-plan.apk","browser_download_url":"https://example.com/a.apk"}]}"""
         assertEquals(UpdateInfo("v1.0.4", 10004, "https://example.com/a.apk"), Updater.parseLatest(json))
     }
